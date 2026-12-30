@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forever Atlas</title>
+<meta name="description" content="Fan-made guides for World of Warcraft: Forever: dungeons, gear, leveling and classes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Grenze+Gotisch:wght@500;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230a1e29'/%3E%3Cpath d='M20 3l4 17-4 17-4-17z' fill='%23f48cba'/%3E%3Cpath d='M3 20l17-3 17 3-17 3z' fill='%23f0ecdc'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="map">
+<header id="rail"></header>
+<main class="strip">
+  <section class="world pan" id="map" data-name="Map">
+    <form class="helm" onsubmit="return false">
+      <h1>Where to go at level <span class="lvl">28</span></h1>
+      <p>Guides for World of Warcraft: Forever. Set your character and the map lights up where to quest and which dungeons to run.</p>
+      <fieldset><legend class="sr">Class</legend><div id="cls"></div></fieldset>
+      <div class="level"><button type="button" id="less" aria-label="One level down">−</button><label class="sr" for="lvl">Level</label><input type="range" id="lvl" min="1" max="60" value="28"><button type="button" id="more" aria-label="One level up">+</button></div>
+      <fieldset class="seg"><legend class="sr">Faction</legend><label><input type="radio" name="side" id="side-a" value="A" checked><span>Alliance</span></label><label><input type="radio" name="side" id="side-h" value="H"><span>Horde</span></label></fieldset>
+      <button type="button" class="go jump">Walk the road from level <span class="lvl">28</span></button>
+    </form>
+    <svg id="chart" viewBox="40 46 1130 630" role="img" aria-label="Map of Azeroth with quest zones and dungeons for the chosen level"></svg>
+  </section>
+
+  <section class="road pan" id="road" data-name="Road 1 to 60">
+    <div class="plate"><h2>The road from 1 to 60</h2><p><b></b> New dungeons in Forever<br>Paper signs are the old ones</p><button type="button" class="go jump">Go to level <span class="lvl">28</span></button></div>
+    <svg id="land" preserveAspectRatio="xMinYMax meet" aria-hidden="true"></svg>
+    <div class="you" id="you"><b>You, level <span class="lvl">28</span></b></div>
+    <div id="signs"></div>
+    <div class="flag" style="--lo:14"><p><strong>Level 14</strong><br><a href="quests.html#sleepingbag">Get the Cozy Sleeping Bag</a>, up to 3% more experience.</p></div>
+    <div class="flag" style="--lo:40"><p><strong>Level 40</strong><br>First mount for 90 gold, dual spec for 50.</p></div>
+    <div class="flag" style="--lo:62.200"><p><strong>Level 60</strong><br>Epic mount for 900 gold. <a href="quests.html#tier05">Work on Tier 0.5</a> before raids.</p></div>
+    <div id="soils"></div>
+  </section>
+
+  <section class="gates" id="raids" data-name="Raids">
+    <a href="quests.html#brooch"><svg data-raid="barrow" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div><b>10</b><h3>Barrow Deeps</h3>New. Under Mount Hyjal. See how to open the door to the last three bosses.</div></a>
+    <a href="quests.html#hyjal"><svg data-raid="hyjal" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div><b>20</b><h3>Hyjal Summit</h3>New, no attunement. See the way into Mount Hyjal and its first quests.</div></a>
+    <a href="quests.html#onyxia"><svg data-raid="onyxia" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div><b>40</b><h3>Onyxia's Lair</h3>The classic dragon. Everyone needs the Drakefire Amulet. See the whole questline.</div></a>
+  </section>
+
+  <section class="next pad" id="next" data-name="What's next">
+    <h2>What's next in Forever</h2>
+    <ol><li><h3>4 Nov 2026</h3>The game launched worldwide.</li><li><h3>9 Dec 2026</h3>The first three raids opened.</li><li class="open"><h3>4 Feb 2027</h3>Hardcore realms.<br><b id="days"></b></li><li class="open"><h3>Spring 2027</h3>Two raids, two dungeons and a legendary questline.</li><li class="open"><h3>Summer 2027</h3>Two raids, one of them a rebuilt classic, two dungeons and profession updates.</li></ol>
+  </section>
+
+  <section class="wall" id="classes" data-name="Classes">
+    <header><h2>Pick a class</h2><p class="key">Leveling, talents, rotation, stats, enchants and best gear for every spec.</p></header>
+    <div id="wall"></div>
+  </section>
+
+  <footer class="about pad" id="about" data-name="About">
+    <p><strong>Design preview.</strong> Dungeon levels come from Warcraft Wiki. Zone levels were checked against two Forever guides on 30 December 2026. Pins and borders on the map are approximate.</p>
+    <p>Forever Atlas is a fan site and is not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
+  </footer>
+</main>
+<nav id="dock" aria-label="Sections of this page"></nav>
+<script src="data.js"></script><script src="quests-data.js"></script><script src="base.js"></script><script src="site.js"></script><script src="art.js"></script><script src="road.js"></script><script src="map.js"></script>
+</body>
+</html>

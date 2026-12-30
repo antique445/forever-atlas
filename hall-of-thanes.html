@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hall of Thanes guide</title>
+<meta name="description" content="Hall of Thanes dungeon guide for World of Warcraft: Forever: entrance, bosses, loot and quests.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Grenze+Gotisch:wght@500;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230a1e29'/%3E%3Cpath d='M20 3l4 17-4 17-4-17z' fill='%23f48cba'/%3E%3Cpath d='M3 20l17-3 17 3-17 3z' fill='%23f0ecdc'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="road">
+<header id="rail"></header>
+<main class="strip">
+  <section class="scene" id="start" data-name="Hall of Thanes">
+    <svg id="hall" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A dwarven hall with a stone thane lit by forge fire"></svg>
+    <div class="over"><div><h1>Hall of Thanes</h1><p>A short, straight run under Ironforge. Ghosts of old dwarves guard the first half, Dark Iron raiders hold the second.</p></div>
+      <div class="facts"><div><strong>13–20</strong>Dungeon finder level</div><div><strong>4 bosses</strong>Five players</div><div><strong>Ironforge</strong>Under the High Seat</div><div><strong>5 quests</strong>Two of them for Horde</div></div></div>
+  </section>
+
+  <section class="slab pad" id="way" data-name="Way in" style="width:880px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 56px">
+      <div><h2>Way in</h2><ol class="steps"><li>Go to the High Seat in the middle of Ironforge, southwest of the Great Forge.</li><li>Turn left at Deliana, around 44.0, 51.8.</li><li>Take the stairs down. The portal is at the bottom.</li></ol><p class="key">Horde can enter, but the door sits next to the Alliance leader and his guards.</p></div>
+      <div><h2>Do these first</h2><ol class="steps"><li><b>Farsen's Watch</b>, level 13, from Kharanos</li><li><b>Nip 'Em in the Bud</b>, level 13</li><li><b>Underground Map</b>, level 15. Starts from a Dark Iron Map you loot.</li><li><b>Old Ironforge Incursion</b>, level 16. Finishes inside.</li></ol></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:22px;border-top:2px solid var(--line);padding-top:18px">
+      <div><p class="key" style="margin-bottom:6px">Light up tips for</p><fieldset class="seg"><legend class="sr">Your role</legend><label><input type="radio" name="role" id="r-all" value="" checked><span>Everyone</span></label><label><input type="radio" name="role" id="r-tank" value="Tank"><span>Tank</span></label><label><input type="radio" name="role" id="r-heal" value="Healer"><span>Healer</span></label><label><input type="radio" name="role" id="r-dps" value="Damage"><span>Damage</span></label></fieldset></div>
+      <div><p class="key" style="margin-bottom:6px">Show loot for</p><fieldset class="seg"><legend class="sr">Your armor</legend><label><input type="radio" name="arm" id="a-all" value="" checked><span>All</span></label><label><input type="radio" name="arm" id="a-cloth" value="Cloth"><span>Cloth</span></label><label><input type="radio" name="arm" id="a-leather" value="Leather"><span>Leather</span></label><label><input type="radio" name="arm" id="a-mail" value="Mail"><span>Mail</span></label></fieldset></div>
+    </div>
+  </section>
+
+  <section class="bay" id="faldrim" data-name="Faldrim"></section>
+
+  <section class="slab pad" id="trash" data-name="Dark Iron side" style="width:760px">
+    <h2>The Dark Iron side</h2><p class="key" style="margin-top:8px">Past Faldrim the ghosts end and the hard trash begins.</p>
+    <ul class="mobs">
+      <li><strong>Dark Iron Engineer</strong>Throws bombs at whoever has aggro and hits everyone nearby. The bomb lands where the target stood, so step aside.</li>
+      <li><strong>Dark Iron Summoner</strong>Hard Fireballs, and he calls a fire elemental. Interrupt or stun him, and pull around a corner to bring him close.</li>
+      <li><strong>Dark Iron Looter</strong>Poisoned daggers with heavy melee damage. Usually comes with friends.</li>
+      <li><strong>Lesser Stone Golem</strong>Runs faster than you, so don't try to flee. In the last pack, Polymorph the Summoner, then kill the Looter and the golem.</li>
+    </ul>
+  </section>
+
+  <section class="bay" id="magmatus" data-name="Magmatus"></section>
+  <section class="bay" id="plunder" data-name="Plunder"></section>
+  <section class="bay" id="durgen" data-name="Durgen"></section>
+
+  <section class="notes pad" id="quests" data-name="Quests">
+    <div><h2>Five quests to hand in</h2><p style="margin-top:6px">Together they give Alliance 13,300 experience. Horde gets 4,600 from the two marked for both sides. Your ticks are remembered.</p></div>
+    <ol id="qrows"></ol>
+  </section>
+
+  <footer class="about pad" id="about" data-name="Sources"><p><strong>Design preview.</strong> Facts gathered from <a href="https://warcraft.wiki.gg/wiki/Hall_of_Thanes_(instance)">Warcraft Wiki</a> and <a href="https://www.method.gg/wow-forever/dungeons/hall-of-thanes">Method</a>, both updated in November 2026. The wiki gives the level range as 13–18. Item stats come from Wowhead's Forever data; every drop is about one in three or four. Some role tips are our own reading of the boss abilities.</p><p>Forever Atlas is a fan site and is not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p></footer>
+</main>
+<nav id="dock" aria-label="Sections of this page"></nav>
+<script src="data.js"></script><script src="quests-data.js"></script><script src="base.js"></script><script src="site.js"></script><script src="art.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  FA.setClass(FA.store.get('hero', {}).cls || 'paladin');
+
+  // ---------- the hall ----------
+  const W = [150, 215, 300, 410, 555, 760], T = [70, 44, 12, -30, -84, -160], F = [352, 378, 412, 458, 522, 612];
+  const C = ['#6d4a43', '#4c4348', '#2f3f49', '#1d3340', '#122733', '#0a1a24'], E = ['#ffb27a', '#e88a5e', '#a86a58', '#5f5a60', '#35505c', '#1f3c49'];
+  const arch = (w, t, f, k = 0) => `M${720 - w - k} ${f}V${t + w * .5}L${720 - w * .5 - k * .5} ${t - k}H${720 + w * .5 + k * .5}L${720 + w + k} ${t + w * .5}V${f}`;
+  const fire = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="120" cy="-30" fill="url(#halo)"/><path d="M0-78c8 22 30 30 24 58C22-4 10 4 0 4s-22-8-24-24c-2-16 10-20 10-34 8 4 8 12 8 16 6-10 8-24 6-40z" fill="#ff7b3d"/><path d="M1-46c4 14 14 18 11 32C10-4 6 2 0 2s-10-6-11-14c0-8 5-12 6-18 5 4 6 8 6 10 2-8 1-18 0-26z" fill="#ffe0a0"/><path d="M-34 0h68L22 22H-22z" fill="#1b2a33"/><path d="M-34 0h68l-3 5h-62z" fill="#e88a5e"/><path d="M-7 22H7l5 66h-24z" fill="#14222b"/></g>`;
+  const thane = `<g transform="translate(720 352)"><path d="M-92 0h184l-10-26H-82z" fill="#3a2f35"/><path d="M-82-26H82l-3-6h-158z" fill="#ffb27a"/>
+    <path d="M-58-32l-10-92q-4-34 26-44l22-6h40l22 6q30 10 26 44L58-32z" fill="#4d3b3f"/><path d="M20-174l22 6q30 10 26 44L58-32H26z" fill="#33292f"/>
+    <path d="M-66-150q-20 4-24 30l8 42 24 4 4-60zM66-150q20 4 24 30l-8 42-24 4-4-60z" fill="#5d474a"/>
+    <path d="M-26-206q0-30 26-30t26 30v22h-52z" fill="#6f5554"/><path d="M-32-204l-18-34 24 14zM32-204l18-34-24 14z" fill="#8a6a62"/><path d="M-30-206h60v9h-60z" fill="#ffb27a"/>
+    <path d="M-26-190h52l6 40-14 44-18 26-18-26-14-44z" fill="#92705f"/><path d="M0-190h26l6 40-14 44L0-80z" fill="#6b5049"/><path d="M-12-184l-4 52 8 34M12-184l4 52-8 34M0-178v84" stroke="#4d3b3f" stroke-width="3" fill="none"/>
+    <path d="M-6-112H6v82H-6z" fill="#2b2329"/><path d="M-34-52h68v26h-68z" fill="#7d6058"/><path d="M-34-52h68v6h-68z" fill="#ffc796"/><path d="M-62-86l44-18 14 12-8 14-42 10zM62-86l-44-18-14 12 8 14 42 10z" fill="#7d5f58"/></g>`;
+  $('hall').innerHTML = `<defs><radialGradient id="forge"><stop offset="0" stop-color="#ffd9a0"/><stop offset=".45" stop-color="#f08a55"/><stop offset="1" stop-color="#7a3d3a"/></radialGradient><radialGradient id="halo"><stop offset="0" stop-color="#ff9a5a" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a5a" stop-opacity="0"/></radialGradient></defs>
+    <rect width="1440" height="620" fill="#0a1a24"/><ellipse cx="720" cy="190" rx="260" ry="230" fill="url(#forge)"/>${thane}
+    ${W.map((w, i) => `<path fill-rule="evenodd" d="M-400-400H1840V900H-400z${arch(w, T[i], F[i])}z" fill="${C[i]}"/>
+      <path d="${arch(w, T[i], F[i])}" fill="none" stroke="${E[i]}" stroke-width="${2.5 + i * .5}"/>
+      <path d="${arch(w, T[i], F[i], 14 + i * 5)}" fill="none" stroke="${E[i]}" stroke-opacity=".34" stroke-width="${9 + i * 4}" stroke-dasharray="${20 + i * 9} ${4 + i}"/>
+      <path d="M${720 - w} ${F[i]}H${720 + w}" stroke="${E[i]}" stroke-width="${3 + i * .8}"/>${i === 1 ? fire(720 - 262, 330, .5) + fire(720 + 262, 330, .5) : ''}${i === 3 ? fire(720 - 486, 372, .95) + fire(720 + 486, 372, .95) : ''}`).join('')}`;
+
+
+  // ---------- bosses: a lit niche, then the stone slab that explains it ----------
+  const bosses = [
+    { id: 'faldrim', n: 'Faldrim Anvilmar', t: 'First boss, undead dwarf', ab: [['Mind Blast', 'Shadow damage to one player.'], ["Anvilmar's Curse", 'A curse on his target.']],
+      tips: { Tank: 'He walks around his tomb with undead dwarves close by. Clear a safe spot, then pull him into it.', Healer: 'Mind Blast comes on top of his melee hits. Keep the target high.', Damage: 'Wait for the room to be clear. An extra pack is the real danger.' },
+      loot: [['Aetherwisp Bracers', 'Cloth', 'wrist', '3 spell power, 30 bonus armor'], ['Ephemeral Choker', '', 'Neck', '5 spirit'], ['Spiritwraith Drape', '', 'Cloak', '3 agility, 4 spirit']] },
+    { id: 'magmatus', n: 'Magmatus', t: 'Second boss, fire elemental', ab: [['Fire Nova', 'Instant fire damage to everyone close to him.'], ['Combust', 'Hits a random player.']],
+      tips: { Tank: 'Hold him well away from the group so Fire Nova only reaches you.', Healer: 'Combust picks anyone, so keep the whole party topped up.', Damage: 'Kill the Dark Iron Summoner patrolling nearby first. Ranged stay at range.' },
+      loot: [['Fang of Magmatus', '', 'Dagger', '4 intellect, 18 spell power'], ['Flamefist Grips', 'Leather', 'hands', '5 agility, 5 spirit'], ['Kindlegem Girdle', 'Mail', 'waist', '7 stamina']] },
+    { id: 'plunder', n: 'Plunder', t: 'Third boss, elemental guardian', ab: [['Knock Away', 'Throws a player back. It is his only ability.']],
+      tips: { Tank: 'Pull him into a corner with your back to the wall, away from other packs.', Healer: 'Check what is behind you before the pull.', Damage: 'Never stand where a knockback lands you in new enemies.' },
+      loot: [['Golemheart Stave', '', 'Staff', '18 spell power, 9 fire resistance'], ['Golemguard Chest', 'Mail', 'chest', '6 stamina, 60 bonus armor'], ['Treads of the Protector Golem', 'Mail', 'feet', '5 strength, 50 bonus armor']] },
+    { id: 'durgen', n: 'Durgen Dirgehammer', t: 'Last boss, with two Lesser Stone Golems', ab: [['Fear', 'Players run for 8 seconds.'], ['Rend', '44 physical damage every 3 seconds on the tank.']],
+      tips: { Tank: 'Clear the Looters around his platform first. Expect the boss and both golems on you at once.', Healer: 'The hardest healing of the run. Rend ticks while three enemies hit the tank.', Damage: 'Burn Durgen as fast as you can, then finish the golems.' },
+      loot: [["Durgen's Crescent Axe", '', 'One-hand axe', '4 strength, 12.3 damage per second'], ['Direhammer Leggings', 'Leather', 'legs', '4 agility, 7 stamina'], ['Robes of the Disgraced Thane', 'Cloth', 'chest', '4 spirit, 8 spell power']] }
+  ];
+  const pick = { role: FA.store.get('role', ''), arm: '' };
+  bosses.forEach(b => $(b.id).innerHTML = `<div class="niche">${FA.niche(b.id)}</div><div class="slab"><div><h2>${b.n}</h2><p>${b.t}</p></div><dl>${b.ab.map(a => `<dt>${a[0]}</dt><dd>${a[1]}</dd>`).join('')}</dl><div class="tips">${Object.entries(b.tips).map(([r, x]) => `<p data-r="${r}"><b>${r}</b><span>${x}</span></p>`).join('')}</div><ul class="drops">${b.loot.map(l => `<li data-a="${l[1]}"><span class="rare">${l[0]}<em>${l[3]}</em></span><small>${[l[1], l[2]].filter(Boolean).join(' ')}</small></li>`).join('')}</ul></div>`);
+  const paint = () => {
+    document.querySelectorAll('.tips p').forEach(p => { p.classList.toggle('hit', p.dataset.r === pick.role); p.classList.toggle('dim', !!pick.role && p.dataset.r !== pick.role); });
+    document.querySelectorAll('.drops li').forEach(l => l.classList.toggle('off', !!pick.arm && !!l.dataset.a && l.dataset.a !== pick.arm));
+  };
+  for (const k of ['role', 'arm']) document.querySelectorAll(`[name=${k}]`).forEach(r => {
+    r.checked = r.value === pick[k];
+    r.addEventListener('change', () => { pick[k] = r.value; if (k === 'role') FA.store.set('role', r.value); paint(); });
+  });
+  paint();
+
+  // ---------- quests ----------
+  const quests = [
+    ['heirlooms', 'Important Heirlooms', 'Alliance', 'Thom Filch, Old Ironforge', "Dwarven Tome or Tomb Robber's Gloves"],
+    ['restless', 'The Restless Dead', 'Both sides', 'Afadra Dunwall, Old Ironforge', 'Cryptwalker Bracers or Dusty Belt'],
+    ['incursion', 'Old Ironforge Incursion', 'Alliance', 'Earthseer Farsen, Dun Morogh', 'Calibrated Blunderbuss, Deepblaze or Ironforge Greathammer'],
+    ['treaty', 'The Treaty of Understanding', 'Alliance', 'Inside the dungeon', 'Experience only, as far as we know'],
+    ['grudge', 'An Ancient Grudge', 'Both sides', 'Inside the dungeon', 'Catacomb Cloak or Deepgrave Trousers']
+  ];
+  const done = new Set(FA.store.get('thanes-quests', []));
+  $('qrows').innerHTML = quests.map(q => `<li><label><input class="check" type="checkbox" id="q-${q[0]}" value="${q[0]}" ${done.has(q[0]) ? 'checked' : ''}><h3>${q[1]}</h3><dl><dt>For</dt><dd>${q[2]}</dd><dt>Pick up</dt><dd>${q[3]}</dd><dt>Reward</dt><dd>${q[4]}</dd></dl></label></li>`).join('');
+  $('qrows').addEventListener('change', e => { done[e.target.checked ? 'add' : 'delete'](e.target.value); FA.store.set('thanes-quests', [...done]); });
+}
+</script>
+</body>
+</html>
