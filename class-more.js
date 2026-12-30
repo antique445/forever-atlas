@@ -1,0 +1,55 @@
+// More for every class: spells by level with their price, the pet finder for hunters and all trainers on the map. Loaded before class.js.
+{
+  const $ = id => document.getElementById(id), C = FA.coins, N = { A: 'Alliance', H: 'Horde' };
+  // a few summoned beasts have a strange range of levels
+  FA.pets.forEach(p => { if (p[2] - p[1] > 8) p[2] = p[1]; });
+  let cls = null, band = null, need = FA.store.get('spell-need', true), fam = '', pet = null, petAll = false, where = 'c', tsel = 0;
+  const cname = () => FA.classes.find(c => c.id === cls).name;
+
+  // ---------- spells ----------
+  const spells = () => {
+    const S = FA.classSpells[cls], L = FA.me().lvl, B = [[1, 10], [11, 20], [21, 30], [31, 40], [41, 50], [51, 60]]; band ??= Math.min(5, Math.floor((L - 1) / 10));
+    const cost = (a, b, all) => Object.entries(S).filter(([l]) => l >= a && l <= b).flatMap(x => x[1]).filter(s => all || s[5]).reduce((t, s) => t + s[4], 0), [a, b] = B[band];
+    const lv = Object.entries(S).filter(([l]) => l >= a && l <= b).map(([l, x]) => [l, x.filter(s => !need || s[5])]).filter(x => x[1].length);
+    $('spells').innerHTML = `<h2>Spells and what they cost</h2><p class="lead">Buying only the useful ones up to level 60 costs about <b class="gold">${C(cost(1, 60))}</b>. Everything together would be ${C(cost(1, 60, true))}.</p>
+      <div class="filters"><div class="seg" role="group" aria-label="Levels">${B.map((x, i) => `<label><input type="radio" name="band" value="${i}" ${i === band ? 'checked' : ''}><span>${x[0]}–${x[1]}</span></label>`).join('')}</div><label class="tick"><input type="checkbox" class="check" name="need" ${need ? 'checked' : ''}> Only what you need for leveling</label></div>
+      <div class="spellgrid">${lv.map(([l, x]) => `<section><h3>Level ${l}</h3><ul class="spells">${x.map(s => `<li class="${s[5] ? '' : 'skip'}"><a href="https://www.wowhead.com/forever/spell=${s[0]}">${FA.wow(s[2], 42)}<span><strong>${s[1]}</strong><small>${[s[3] ? `Rank ${s[3]}` : '', s[6] === 't' ? 'talent' : s[6] === 'q' ? 'from a quest' : s[6] === 'i' ? 'from a book' : '', s[4] ? C(s[4]) : 'free', s[5] ? '' : 'can wait'].filter(Boolean).join(', ')}</small></span></a></li>`).join('')}</ul></section>`).join('')}</div>
+      <p class="key">Levels ${a} to ${b} cost ${C(cost(a, b))} for the useful spells. Honored with your city makes everything 10% cheaper.</p>`;
+  };
+
+  // ---------- pets ----------
+  const FAM = {
+    Cat: ['Offensive', 'Prowl', 'sneaks up and hits 50% harder on the first bite', 'fish, meat'], Wolf: ['Balanced', 'Furious Howl', 'gives the whole group melee attack power for a minute', 'meat'], Boar: ['Defensive', 'Charge', 'runs to the enemy, holds it for a second and hits hard', 'everything'], Bear: ['Defensive', 'Swipe', 'hits three enemies at once', 'everything'],
+    Raptor: ['Offensive', 'Savage Rend', 'makes the enemy bleed', 'meat'], 'Wind Serpent': ['Offensive', 'Lightning Breath', 'nature damage from range that ignores armor', 'bread, cheese, fish'], Gorilla: ['Defensive', 'Thunderstomp', 'hits everything around, good for holding groups', 'bread, fruit, fungus'], Turtle: ['Defensive', 'Shell Shield', 'takes half damage for 12 seconds', 'bread, fish, fruit, fungus'],
+    Scorpid: ['Defensive', 'Scorpid Poison', 'poison that stacks five times', 'meat'], Spider: ['Offensive', 'Web', 'holds the enemy in place for 4 seconds', 'meat'], Crab: ['Defensive', 'Pinch', 'slows the enemy by half for 9 seconds', 'bread, fish, fruit, fungus'], Crocolisk: ['Defensive', 'Dismember', 'the enemy gets a quarter less healing', 'fish, meat'],
+    Bat: ['Offensive', 'Sonic Blast', 'enemy spells take 30% longer to cast', 'fruit, fungus'], 'Bird of Prey': ['Offensive', 'Mine!', 'takes the weapon out of the enemy\'s hands for 3 seconds', 'fish, meat'], 'Carrion Bird': ['Balanced', 'Demoralizing Screech', 'lowers melee attack power of all enemies near it', 'fish, meat'], Hyena: ['Balanced', 'Tendon Rip', 'bleeds and slows the enemy by half', 'meat'], Tallstrider: ['Defensive', 'Dust Cloud', 'lowers the armor of the enemy', 'bread, cheese, fruit, fungus']
+  };
+  const pets = () => {
+    const box = $('pets'); box.classList.toggle('none', cls !== 'hunter'); if (cls !== 'hunter') return;
+    const L = FA.me().lvl, P = FA.pets.map((p, i) => [p, i]).filter(([p]) => (!fam || p[3] === fam) && (petAll || p[1] <= L && p[2] >= L - 9)).sort((a, b) => b[0][2] - a[0][2] || (b[0][5] & 1) - (a[0][5] & 1)); if (!P.some(x => x[1] === pet)) pet = P.length ? P[0][1] : null;
+    const x = pet !== null && FA.pets[pet], f = x && FAM[x[3]], z = x && FA.zinfo[x[4]], rare = p => ['', 'rare', 'elite', 'rare elite'][p[5]];
+    box.innerHTML = `<h2>Pet finder</h2><div class="two"><div><p class="lead">Cats do the most damage while you level. Boars and bears hold enemies better. Wolves help the whole group.</p><ul class="ticks"><li>You can tame a beast of your level or lower. Humans, dragons and elementals do not count.</li><li>For fighting other players look for a fast cat: <b>Broken Tooth</b> in the Badlands attacks once a second. From level 57 you can call <b>Ta'shkal</b>, who is even faster.</li><li>A new pet learns to trust you. Feed it and fight with it, and it gets more training points.</li><li>Tame another beast that knows a skill, use the skill in fights, and you can teach it to your main pet.</li></ul></div><aside class="box"><h3>At level ${L}</h3><p>${FA.pets.filter(p => p[1] <= L && p[2] >= L - 9).length} kinds of beasts fit you. Put your current pet in a stable first.</p></aside></div>
+      <div class="filters gap"><label class="lvlbox">My level <input type="number" name="petlvl" min="10" max="60" value="${L}"></label><label class="lvlbox">Family <select name="fam"><option value="">all families</option>${Object.keys(FAM).map(k => `<option ${k === fam ? 'selected' : ''}>${k}</option>`).join('')}</select></label><label class="tick"><input type="checkbox" class="check" name="petall" ${petAll ? 'checked' : ''}> Every level</label></div>
+      ${x ? `<div class="maprow"><div class="stick">${FA.zmap({ z: x[4], areas: x[6].map((a, i) => [a[0], a[1], a[2], i ? '' : x[0]]) })}<div class="box farmbox"><h3>${x[0]}</h3><p class="meta"><span>Level ${x[1]}${x[2] > x[1] ? ` to ${x[2]}` : ''}${rare(x) ? `, ${rare(x)}` : ''}</span><span><a href="zones.html#${x[4]}">${z.n}</a></span>${FA.xy(x[4], x[6][0][0], x[6][0][1], x[0])}</p>${f ? `<p><b>${x[3]}</b>, ${f[0].toLowerCase()}. Special skill <b>${f[1]}</b>: ${f[2]}.</p><p>Eats ${f[3]}.</p>` : ''}<p><a href="https://www.wowhead.com/forever/npc=${x[7]}">See how it looks</a></p></div></div>
+      <div class="stops"><ul class="dotlist one tall">${P.slice(0, 120).map(([p, i]) => `<li><button type="button" data-pet="${i}" aria-pressed="${i === pet}"><b>${p[1]}${p[2] > p[1] ? `–${p[2]}` : ''}</b><span><strong>${p[0]}</strong><small>${p[3]}, ${FA.zinfo[p[4]].n}</small></span><em>${rare(p) ? `<span class="gold">${rare(p)}</span>` : ''}</em></button></li>`).join('')}</ul></div></div>` : '<p>No beast of this family near your level. Try every level.</p>'}
+      <h3>All families</h3><div class="scrollx"><table><thead><tr><th>Family</th><th>Type</th><th>Special skill</th><th>Eats</th></tr></thead><tbody>${Object.entries(FAM).map(([k, v]) => `<tr><td><b>${k}</b></td><td>${v[0]}</td><td><b>${v[1]}</b>, ${v[2]}</td><td>${v[3]}</td></tr>`).join('')}</tbody></table></div>`;
+  };
+
+  // ---------- trainers ----------
+  const WEAPON = { A: [['Woo Ping', 'stormwind', 63.8, 69, 'swords, daggers, staves, crossbows, polearms from level 20'], ['Buliwyf Stonehand', 'ironforge', 62.2, 89.6, 'axes, maces, guns, fist weapons'], ['Bixi Wobblebonk', 'ironforge', 62.2, 89.6, 'crossbows, daggers, thrown'], ['Ilyenia Moonfire', 'darnassus', 57.6, 46.7, 'bows, daggers, staves, fist weapons, thrown']], H: [['Sayoc', 'orgrimmar', 81.5, 19.6, 'bows, axes, daggers, staves, fist weapons, thrown'], ['Hanashi', 'orgrimmar', 81.5, 19.6, 'bows, axes, staves, thrown'], ['Ansekhwa', 'thunderbluff', 40.9, 62.7, 'maces, guns, staves'], ['Archibald', 'undercity', 57.3, 32.8, 'swords, daggers, crossbows, polearms from level 20']] };
+  const RIDE = { A: [['Human', 'elwynn', 84.3, 64.9], ['Night elf', 'darnassus', 38.2, 15.9], ['Dwarf', 'dunmorogh', 63.7, 50.1], ['Gnome', 'dunmorogh', 49.1, 48.2], ['Skyborne', 'zephras', 53.8, 81.3]], H: [['Orc', 'orgrimmar', 69.3, 13.2], ['Troll', 'durotar', 55.3, 75.5], ['Tauren', 'mulgore', 46.8, 61.9], ['Undead', 'tirisfal', 60.2, 52.5], ['Skyborne', 'zephras', 53.8, 81.3]] };
+  const train = () => {
+    const s = FA.me().side, T = where === 'c' ? FA.trainers.filter(t => t[0].includes(cname() + ' Trainer') && (!t[5] || t[5] === s)).map(t => [t[1], t[2], t[3], t[4], t[6]]) : where === 'p' ? FA.trainers.filter(t => t[0] === 'Pet Trainer' && (!t[5] || t[5] === s)).map(t => [t[1], t[2], t[3], t[4], t[6]]) : where === 'w' ? WEAPON[s] : RIDE[s].map(r => [r[0], r[1], r[2], r[3], '']);
+    $('train').innerHTML = `<h2>Trainers near you</h2><div class="filters"><div class="seg" role="group" aria-label="Faction"><label><input type="radio" name="tside" value="A" ${s === 'A' ? 'checked' : ''}><span>Alliance</span></label><label><input type="radio" name="tside" value="H" ${s === 'H' ? 'checked' : ''}><span>Horde</span></label></div></div>
+      <div class="picks">${[['c', cname()], ...(cls === 'hunter' ? [['p', 'Pets']] : []), ['w', 'Weapon skills'], ['r', 'Riding']].map(([k, t]) => `<button type="button" data-tw="${k}" aria-pressed="${k === where}">${t}</button>`).join('')}</div>${where === 'w' ? '<p>A weapon skill costs 10 silver, polearms 1 gold from level 20. Each weapon starts weak and gets better as you hit with it.</p>' : where === 'r' ? '<p>You learn riding from your own race at 40 for 100 gold. A short quest right there gives you the first mount for free, and again at 60.</p>' : ''}
+      ${FA.peopleMap(T, tsel)}`;
+  };
+
+  FA.classMore = c => { if (c !== cls) { band = null; tsel = 0; if (where === 'p' && c !== 'hunter') where = 'c'; } cls = c; spells(); pets(); train(); };
+  document.addEventListener('change', e => {
+    const t = e.target, n = t.name;
+    if (n === 'band') { band = +t.value; spells(); } else if (n === 'need') { need = t.checked; FA.store.set('spell-need', need); spells(); } else if (n === 'fam') { fam = t.value; pet = null; pets(); } else if (n === 'petall') { petAll = t.checked; pets(); }
+    else if (n === 'petlvl') { FA.setMe({ lvl: Math.min(60, Math.max(1, +t.value || 10)) }); pet = null; band = null; pets(); spells(); } else if (n === 'tside') { FA.setMe({ side: t.value }); tsel = 0; train(); }
+  });
+  document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.pet) { pet = +d.pet; pets(); const r = document.querySelector('#pets .stick').getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .7) document.querySelector('#pets .stick').scrollIntoView({ behavior: 'smooth', block: 'start' }); } else if (d.tw) { where = d.tw; tsel = 0; train(); } else if (d.tz) { tsel = +d.tz; train(); } });
+}

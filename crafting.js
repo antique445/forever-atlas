@@ -11,6 +11,9 @@
   const link = (id, s = 24) => { const m = mat(id); return `<a class="mt ${m.q}" href="${wh(id)}">${ic(m.i, s)}${m.n}</a>`; };
   const num = n => n.toLocaleString('en-US');
   const guide = id => FA.profs[P[id].key || id] || {};
+  const zoneId = n => Object.keys(FA.zinfo).find(i => FA.zinfo[i].n === n || FA.zinfo[i].n === n.replace(/ City$/, '')), RE = { herbalism: /Herbal/, mining: /^(Junior )?Min(er|ing)/, skinning: /Skinn/ };
+  let tsel = 0, allWrits = false; const node = {};
+  const people = () => { const l = (guide(cur).tr || {})[side] || []; if (l.length) return l.map(r => { const [x, y] = r[r.length - 1].split(', ').map(Number); return [r[0], zoneId(r[2]), x, y, [r[1], r[3]].filter(Boolean).join(', ')]; }).filter(x => x[1]); return RE[cur] ? FA.trainers.filter(t => RE[cur].test(t[0]) && (!t[5] || t[5] === side)).map(t => [t[1], t[2], t[3], t[4], t[6]]) : []; };
 
   // ---------- overview ----------
   const all = () => {
@@ -25,14 +28,24 @@
 
   // ---------- one profession ----------
   const over = p => {
-    const g = guide(cur), rows = (g.tr || {})[side] || [], hi = rows.filter(r => /Expert|Artisan/.test(r[1])), lo = rows.filter(r => !/Expert|Artisan/.test(r[1]));
-    const row = r => `<tr><td><b>${r[0]}</b>${r[1] ? `<br><span class="key">${r[1]}</span>` : ''}</td><td>${r.slice(2, -1).join(', ')}</td><td><button type="button" class="xy" data-xy="${r[r.length - 1].replace(', ', ' ')}" title="Copy as /way for TomTom">${r[r.length - 1]}</button></td></tr>`;
-    const seg = `<fieldset class="seg"><legend class="sr">Faction</legend><label><input type="radio" name="side" value="A" ${side === 'A' ? 'checked' : ''}><span>Alliance</span></label><label><input type="radio" name="side" value="H" ${side === 'H' ? 'checked' : ''}><span>Horde</span></label></fieldset>`;
-    const table = l => `<div class="scrollx"><table><tbody>${l.map(row).join('')}</tbody></table></div>`;
+    const T = people(), seg = `<fieldset class="seg"><legend class="sr">Faction</legend><label><input type="radio" name="side" value="A" ${side === 'A' ? 'checked' : ''}><span>Alliance</span></label><label><input type="radio" name="side" value="H" ${side === 'H' ? 'checked' : ''}><span>Horde</span></label></fieldset>`;
     FA.banner({ img: 'crafting', tint: '#d08840', over: '<a href="crafting.html">All professions</a>', title: `${ic(p.icon, 72)}${p.name}`, html: `<dl class="facts"><div><dt>Type</dt><dd>${p.type}</dd></div><div><dt>Makes</dt><dd>${p.makes}</dd></div></dl>` });
     $('over').innerHTML = `<div class="two"><div><h2>Good to know</h2><ul class="ticks">${p.tips.map(x => `<li>${x}</li>`).join('')}</ul>${p.gates ? `<h2>Two gates</h2><ul class="danger">${p.gates.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>
       <aside class="box"><h3>Goes well with</h3><p><a href="#${p.pair}">${P[p.pair].name}</a></p><h3>Best for</h3><p>${p.good}</p><h3>Camp buff</h3><p>${p.buff}</p></aside></div>
-      ${rows.length ? `<h2>Trainers</h2><div class="filters">${seg}<p>${hi.length ? 'Any city trainer teaches the first two ranks.' : 'Any of them teaches the first two ranks.'} Ask a guard for the way.</p></div>${hi.length ? table(hi) : ''}${lo.length ? `<details><summary>Every other trainer</summary>${table(lo)}</details>` : ''}` : ''}`;
+      ${T.length ? `<h2>Trainers</h2><div class="filters">${seg}<p>Any of them teaches the first two ranks. Expert and Artisan have their own trainers.</p></div>${FA.peopleMap(T, tsel)}` : ''}`;
+  };
+
+  // ---------- what it earns and where to gather ----------
+  const earn = p => {
+    const box = $('sell'), m = FA.me(), has = FA.sell[cur]; box.classList.toggle('none', !has); if (!has) return;
+    const l = FA.crafts2sell(cur, { skill: 300 }).slice(0, 10), cd = FA.cdRows(cur), w = FA.writs.some(x => x[1] === cur) ? FA.writsFor(cur, 60).filter(x => x[0][10] > 0) : [];
+    box.innerHTML = `<h2>What makes gold</h2>${FA.craftRows(cur, l)}<p class="key">Asking prices from US PvE realms on 23 December 2026. Check your own Auction House before you craft. <a href="gold.html#${cur}">Filter by skill and budget</a></p>${cd ? `<h3>Crafts with a cooldown</h3><ul class="cds">${cd}</ul>` : ''}${w.length ? `<h3>Orders that pay you</h3><p class="key">Craftsman's Writs. Each one works once for every character.</p><ul class="deals">${(allWrits ? w : w.slice(0, 6)).map(FA.writRow).join('')}</ul>${w.length > 6 ? `<p class="moreline"><button type="button" class="go ghost" data-allw>${allWrits ? 'Show fewer' : `Show all ${w.length}`}</button></p>` : ''}` : ''}`;
+  };
+  let farmSel = null;
+  const gather = () => {
+    const box = $('gather'), k = { herbalism: 'her', mining: 'ore' }[cur]; box.classList.toggle('none', !k && cur !== 'skinning' && cur !== 'fishing'); if (k) { box.innerHTML = `<h2>${k === 'her' ? 'Where every herb grows' : 'Where every vein is'}</h2><p class="key">The small number is the skill you need.</p><div id="nf"></div>`; const st = node[cur] ??= { skill: FA.skillAt(FA.me().lvl) }; return FA.nodeFinder($('nf'), k, st).then(FA.layout); }
+    if (cur !== 'skinning' && cur !== 'fishing') return; const L = FA.farmsFor(FA.me(), cur === 'fishing' ? 'fish' : 'skin', true).sort((a, b) => a[0][2] - b[0][2]); if (!L.some(x => x[1] === farmSel)) farmSel = (L.find(x => x[0][3] >= FA.me().lvl - 3) || L[0])[1];
+    box.innerHTML = `<h2>Best places</h2><div class="maprow"><div class="stick">${FA.farmMap(farmSel)}${FA.farmText(farmSel)}</div><div class="stops">${FA.farmRows(L, farmSel)}</div></div>`;
   };
 
   // ---------- the path, one rank at a time ----------
@@ -84,17 +97,18 @@
   $('conslist').addEventListener('click', e => { const b = e.target.closest('[data-cons]'); if (b) { consAt = +b.dataset.cons; cons(); } });
   const open = id => {
     if (!P[id]) return false;
-    if (id !== cur) rank = 0; cur = id; const p = P[id]; FA.store.set('craft', id); FA.face('one'); over(p); path(p); shop(p); made(p); FA.layout();
+    if (id !== cur) rank = 0; cur = id; const p = P[id]; FA.store.set('craft', id); FA.face('one'); tsel = 0; allWrits = false; over(p); path(p); shop(p); earn(p); gather(); made(p); FA.layout();
     document.title = `${p.name}, profession guide`;
     return true;
   };
-  $('over').addEventListener('change', e => { if (e.target.name === 'side') { side = e.target.value; FA.store.set('hero', { ...hero(), side }); over(P[cur]); } });
+  document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.tz) { tsel = +d.tz; const y = scrollY; over(P[cur]); scrollTo(0, y); } else if (d.node) { node[cur].n = d.node; node[cur].z = ''; gather(); } else if (d.nodez) { node[cur].z = d.nodez; gather(); } else if (d.farm && cur) { farmSel = +d.farm; gather(); } else if (d.allw !== undefined) { allWrits = !allWrits; earn(P[cur]); } });
+  $('over').addEventListener('change', e => { if (e.target.name === 'side') { tsel = 0; side = e.target.value; FA.store.set('hero', { ...hero(), side }); over(P[cur]); } });
   $('path').addEventListener('change', e => {
     if (e.target.name === 'rank') rank = +e.target.value;
     else { const d = new Set(FA.store.get('craft-' + cur, [])); d[e.target.checked ? 'add' : 'delete'](e.target.value); FA.store.set('craft-' + cur, [...d]); }
     path(P[cur]);
   });
-  document.addEventListener('click', e => { const b = e.target.closest('.xy'); if (!b) return; const t = '/way ' + b.dataset.xy; navigator.clipboard?.writeText(t).then(() => FA.notice(`Copied ${t}`), () => FA.notice(t)); });
+  document.addEventListener('click', e => { const b = e.target.closest('.xy[data-xy]'); if (!b) return; const t = '/way ' + b.dataset.xy; navigator.clipboard?.writeText(t).then(() => FA.notice(`Copied ${t}`), () => FA.notice(t)); });
 
   const route = () => { open(location.hash.slice(1)) || all(); scrollTo(0, 0); };
   route(); addEventListener('hashchange', route);

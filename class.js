@@ -100,7 +100,7 @@
     const l = k.level, qs = FA.classQuests[cls] || [];
     $('level').innerHTML = `<h2>Leveling</h2><p class="lead"><b>${l.spec}.</b> ${l.why}</p><ol class="track">${l.steps.map(s => `<li><b>${s[0]}</b>${spellPic(s[1], 56)}<strong>${s[1]}</strong><p>${s[2]}</p></li>`).join('')}</ol>
         <h3>Talents in this order</h3><ol class="stairs">${l.order.map(x => `<li>${x}</li>`).join('')}</ol>
-      <div class="thirds"><div><h2>Class quests</h2><ul class="cqlist">${qs.map(q => `<li><b>${q[0]}</b><div><strong>${q[1]}</strong><p>${q[2]}</p></div></li>`).join('')}</ul></div>
+      <div class="thirds"><div><h2>Class quests</h2><p><a href="quests.html#class-quests">All of them with maps</a></p><ul class="cqlist">${qs.map(q => `<li><b>${q[0]}</b><div><strong>${q[1]}</strong><p>${q[2]}</p></div></li>`).join('')}</ul></div>
       <div><h2>Race</h2><ul class="cqlist race">${k.races.map(r => `<li><div><strong>${r[0]}</strong><p>${r[1]}</p></div></li>`).join('')}</ul></div>
       <div><h2>Professions</h2><p>${k.prof}</p><p><a href="crafting.html">All professions</a></p></div></div>`;
   };
@@ -112,7 +112,7 @@
     spec = id; const cls = id.split('-')[0], s = id.slice(cls.length + 1), k = FA.know[cls], b = FA.build[id];
     FA.store.set('spec-' + cls, s); FA.store.set('spec', id); FA.setClass(cls);
     document.title = `${cap(s)} ${FA.classes.find(x => x.id === cls).name} guide`;
-    over(cls, s, k.specs[s]); gear(); play(k.specs[s]); prepare(k.specs[s], b); talents(b); farm(); level(cls, k);
+    over(cls, s, k.specs[s]); gear(); play(k.specs[s]); prepare(k.specs[s], b); talents(b); farm(); level(cls, k); FA.classMore(cls);
     $('upd').textContent = k.specs[s].upd;
     FA.layout();
     return true;
@@ -130,7 +130,7 @@
   $('farm').addEventListener('click', e => { const b = e.target.closest('[data-place]'); if (!b) return; place = +b.dataset.place; farm(); const p = document.querySelector('#farm .box').getBoundingClientRect(); if (p.top > innerHeight * .8) document.querySelector('#farm .box').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('top').addEventListener('click', e => { const a = e.target.closest('.faces a,.speccards a'); if (!a) return; e.preventDefault(); const id = a.hash.slice(1); open(id); history.replaceState(null, '', '#' + spec); });
 
-  const h = () => location.hash.slice(1), last = FA.store.get('spec', FA.store.get('hero', {}).cls || 'paladin-retribution');
+  const h = () => location.hash.slice(1).split('/')[0], sub = () => { const t = location.hash.split('/')[1]; if (t) setTimeout(() => FA.goTo(t, false), 60); return !!t; }, last = FA.store.get('spec', FA.store.get('hero', {}).cls || 'paladin-retribution');
   open(h()) || open(last) || open('paladin-retribution');
-  addEventListener('hashchange', () => { if (open(h())) scrollTo(0, 0); });
+  sub(); addEventListener('load', sub); addEventListener('hashchange', () => { if (open(h()) && !sub()) scrollTo(0, 0); });
 }

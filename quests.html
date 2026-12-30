@@ -15,17 +15,23 @@
 <main class="flow">
   <header id="top" class="banner"></header>
   <nav id="dock" aria-label="On this page"></nav>
-  <section class="list" id="list" data-name="All questlines" data-v="list"><div class="filters"><fieldset class="seg"><legend class="sr">Faction</legend><label><input type="radio" name="side" id="side-a" value="A" checked><span>Alliance</span></label><label><input type="radio" name="side" id="side-h" value="H"><span>Horde</span></label></fieldset></div><div id="groups"></div></section>
+  <section id="find" data-name="Find a quest" data-v="list"></section>
+  <section class="list" id="list" data-name="Questlines" data-v="list"><h2>Long questlines</h2><div class="filters"><fieldset class="seg"><legend class="sr">Faction</legend><label><input type="radio" name="side" id="side-a" value="A" checked><span>Alliance</span></label><label><input type="radio" name="side" id="side-h" value="H"><span>Horde</span></label></fieldset></div><div id="groups"></div></section>
   <section id="plan" data-name="Before you go" data-v="one"></section>
   <section id="steps" class="walk" data-name="Step by step" data-v="one"></section>
-  <section id="class-quests" data-name="Class quests" data-v="list"><h2>Quests your class should not skip</h2><p class="key">They unlock spells, pets, forms and free mounts. The number is the level you need.</p><div id="cq"></div></section>
+  <section id="quest" data-name="Quest" data-v="quest"></section>
+  <section id="chain" data-name="Whole story" data-v="quest"></section>
+  <section id="near" data-name="Nearby" data-v="quest"></section>
+  <section id="class-quests" data-name="Class quests" data-v="list"><div id="mycq"></div><h2>Quests your class should not skip</h2><p class="key">They unlock spells, pets, forms and free mounts. The number is the level you need.</p><div id="cq"></div></section>
   <footer class="about" id="about" data-name="About">
-    <p><strong>Checked on 30 December 2026.</strong> We compared guides with each other and looked up the quests in Wowhead's Forever data. Every questline says how sure we are.</p>
+    <p>Quests, places and rewards: <a href="https://foreverwiki.net/">Forever Wiki</a>, built on QuestieDB and CMaNGOS, read on 30 December 2026. We compared 1,437 quest givers with Wowhead's Forever data and 1,426 of them stand on the same spot.</p>
+    <p><strong>Questlines were checked on 30 December 2026.</strong> We compared guides with each other and looked up the quests in Wowhead's Forever data. Every questline says how sure we are.</p>
     <p>Class quests come from <a href="https://www.method.gg/wow-forever/all-class-quests-in-wow-forever-and-all-class-quest-rewards">Method</a>, updated in November 2026.</p>
     <p>Forever Atlas is a fan site and is not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
   </footer>
 
 </main>
-<script src="data.js"></script><script src="quests-data.js"></script><script src="base.js"></script><script src="site.js"></script><script src="mapbase.js"></script><script src="heroes.js"></script><script src="quests.js"></script>
+<script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script><script async src="https://wow.zamimg.com/js/tooltips.js"></script>
+<script src="data.js"></script><script src="zones-info.js"></script><script src="quests-data.js"></script><script src="db/quests.js"></script><script src="db/dunquests.js"></script><script src="base.js"></script><script src="site.js"></script><script src="atlas.js"></script><script src="mapbase.js"></script><script src="heroes.js"></script><script src="quests.js"></script>
 </body>
 </html>

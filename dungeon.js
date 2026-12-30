@@ -30,9 +30,8 @@
     FA.banner({ img: d.id, tint: TINT[d.id], over: '<a href="dungeon.html">All dungeons</a>', title: d.name, html: `<dl class="facts"><div><dt>Level</dt><dd>${d.lo}–${d.hi}</dd></div><div><dt>Bosses</dt><dd>${g.b.length}</dd></div>${g.t ? `<div><dt>Time</dt><dd>${g.t}</dd></div>` : ''}<div><dt>Zone</dt><dd>${d.zone}</dd></div></dl>` });
     $('plan').innerHTML = `<div class="two"><div><h2>Know before you go</h2><ul class="ticks">${g.know.map(x => `<li>${FA.em(x)}</li>`).join('')}</ul>
         ${g.trash.length ? `<h2>Dangerous on the way</h2><ul class="danger">${g.trash.map(x => `<li><strong>${x[0]}</strong>${FA.em(x[1])}</li>`).join('')}</ul>` : ''}</div>
-      <aside class="box"><h3>Way in</h3><p>${g.way}</p>
-        ${best.length ? `<h3>Best loot for</h3><ul class="chips">${best.map(([i]) => { const [s, k, id] = specOf(i); return `<li><a href="class.html#${id}">${FA.crest(k.id, 36)}<span>${s} ${k.name}</span></a></li>`; }).join('')}</ul>` : ''}
-        <h3>Quests</h3><p>${g.q.length} to pick up. <button type="button" class="link" data-to="quests">See them</button></p>${line ? `<a class="go" href="quests.html#${line.id}">Open the questline</a>` : ''}
+      <aside class="box">${best.length ? `<h3>Best loot for</h3><ul class="chips">${best.map(([i]) => { const [s, k, id] = specOf(i); return `<li><a href="class.html#${id}">${FA.crest(k.id, 36)}<span>${s} ${k.name}</span></a></li>`; }).join('')}</ul>` : ''}
+        <h3>Quests</h3><p>${FA.dunList(d.id, FA.me()).length} for you to pick up. <button type="button" class="link" data-to="quests">See them</button></p>${line ? `<a class="go" href="quests.html#${line.id}">Open the questline</a>` : ''}
         ${g.old ? '<p class="warn">Tactics here still come from Classic guides. Bosses in Forever can differ.</p>' : ''}</aside></div>`;
   };
 
@@ -46,18 +45,22 @@
     });
   };
 
+  // ---------- the way there ----------
+  const way = d => {
+    const g = FA.dun[d.id], w = FA.ways[d.id] || {}, z = {}; (w.d || []).forEach(p => (z[p[0]] ??= []).push(p)); const mine = side === 'H' ? 'H' : 'A', other = mine === 'A' ? 'H' : 'A', N = { A: 'Alliance', H: 'Horde' };
+    $('way').innerHTML = `<h2>How to get there</h2><div class="maprow"><div class="stick">${Object.entries(z).map(([id, l]) => FA.zmap({ z: id, pins: l.map((p, i) => ({ x: p[1], y: p[2], n: l.length > 1 ? i + 1 : '★', k: 'door', t: p[3] || d.name })) })).join('')}</div>
+      <div><ol class="stairs">${w[mine] ? `<li><b>${N[mine]}.</b> ${w[mine]}</li>` : ''}<li>${w.X || g.way}</li></ol>${(w.d || []).length ? `<p class="doors">${w.d.map((p, i) => `<span>${w.d.length > 1 ? `${i + 1}. ` : ''}${p[3] || 'Way in'} ${FA.xy(p[0], p[1], p[2], d.name)}</span>`).join('')}</p>` : ''}${w[other] ? `<p class="key"><b>${N[other]}:</b> ${w[other]}</p>` : ''}</div></div>`;
+  };
+
   // ---------- quests ----------
   const quests = d => {
-    const g = FA.dun[d.id], X = FA.dunQuests[d.id] || {}, l = g.q.filter(q => !q[1] || q[1] === side), other = g.q.length - l.length;
-    const xp = l.reduce((a, q) => a + (X[q[0]] ? X[q[0]][0][1] : 0), 0);
-    const card = q => { const x = X[q[0]]; return `<li><b>${q[2] || '?'}</b><div><strong>${x ? `<a href="https://www.wowhead.com/forever/quest=${x[0][0]}">${q[0]}</a>` : q[0]}</strong><p>${q[4]}</p><p class="src">${q[3]}${x && x[0][1] ? `. ${x[0][1].toLocaleString('en-US')} XP` : ''}</p></div></li>`; };
-    $('quests').innerHTML = `<h2>Pick these up first</h2><div class="filters"><div class="seg" role="group" aria-label="Faction"><label><input type="radio" name="side" value="A" ${side === 'A' ? 'checked' : ''}><span>Alliance</span></label><label><input type="radio" name="side" value="H" ${side === 'H' ? 'checked' : ''}><span>Horde</span></label></div>
-      <p>${l.length} ${l.length === 1 ? 'quest' : 'quests'} for you${xp ? `, together about <b>${xp.toLocaleString('en-US')}</b> experience` : ''}.${other ? ` ${other} more for the other side.` : ''}</p></div><ul class="qcards">${l.map(card).join('')}</ul><p class="key">The big number is the lowest level you can take it at.</p>`;
+    const m = { ...FA.me(), side }, l = FA.dunList(d.id, m), xp = l.reduce((a, x) => a + (FA.isDone(x.q.id) ? 0 : FA.qxp(x.q, m.lvl)), 0), n = l.filter(x => FA.isDone(x.q.id)).length;
+    $('quests').innerHTML = `<h2>Pick these up first</h2><div class="filters">${FA.meBar(FA.clsBar())}</div><p class="lead">${l.length} ${l.length === 1 ? 'quest' : 'quests'} for you${xp ? `, together about <b>${FA.znum(xp)}</b> experience at level ${m.lvl}` : ''}.${n ? ` ${n} done.` : ''}</p><p class="key">Sorted by the place where you begin. Click a quest for its steps, reward and map. Long stories start early, so begin those first.</p><div class="stops">${FA.dunView(d.id, m)}</div>`;
   };
 
   const open = id => {
     const d = D.find(x => x.id === id); if (!d) return false;
-    cur = d; FA.store.set('dungeon', id); FA.face('one'); plan(d); bosses(d); quests(d); FA.layout();
+    cur = d; FA.store.set('dungeon', id); FA.face('one'); plan(d); way(d); bosses(d); quests(d); FA.layout();
     document.title = `${d.name}, dungeon guide`;
     return true;
   };
@@ -65,7 +68,8 @@
   $('lvl').value = hero().lvl || 28;
   $('lvl').addEventListener('input', () => { FA.store.set('hero', { ...hero(), lvl: level() }); list(); });
   document.querySelectorAll('[name=age]').forEach(r => r.addEventListener('change', () => { age = r.value; list(); }));
-  $('quests').addEventListener('change', e => { side = e.target.value; FA.store.set('hero', { ...hero(), side }); quests(cur); });
+  $('quests').addEventListener('change', e => { if (!FA.meRead(e)) return; side = FA.me().side; $('lvl').value = FA.me().lvl; plan(cur); way(cur); quests(cur); });
+  document.addEventListener('fa-done', () => { if (cur) setTimeout(() => { const y = scrollY; quests(cur); scrollTo(0, y); }, 450); });
   const route = () => { open(location.hash.slice(1)) || gallery(); scrollTo(0, 0); };
   route(); addEventListener('hashchange', route);
 }

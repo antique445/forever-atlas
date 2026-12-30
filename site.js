@@ -6,14 +6,16 @@
   // ---------- rail ----------
   const here = document.body.dataset.page;
   const NAV = [
-    ['map', 'Home', 'index.html#start', 'inv_misc_map_01'], ['classes', 'Classes', 'class.html', 'inv_misc_head_dragon_01'], 
-    ['quests', 'Quests', 'quests.html', 'inv_misc_note_01'], ['dungeons', 'Dungeons', 'dungeon.html', 'inv_misc_key_14'], ['raids', 'Raids', 'raids.html', 'inv_misc_head_dragon_black'],
-    ['crafting', 'Crafting', 'crafting.html', 'trade_blacksmithing'], ['pvp', 'PvP', 'pvp.html', 'ability_dualwield'], ['tips', 'Tips', 'tips.html', 'inv_misc_book_09']
+    ['map', 'Home', 'index.html#start', 'inv_misc_rune_01'], ['plan', 'My plan', 'plan.html', 'inv_scroll_03'], ['classes', 'Classes', 'class.html', 'inv_misc_head_dragon_01'],
+    ['quests', 'Quests', 'quests.html', 'inv_misc_note_01'], ['zones', 'Zones', 'zones.html', 'inv_misc_map_01'], ['dungeons', 'Dungeons', 'dungeon.html', 'inv_misc_key_14'], ['raids', 'Raids', 'raids.html', 'inv_misc_head_dragon_black'],
+    ['crafting', 'Crafting', 'crafting.html', 'trade_blacksmithing'], ['gold', 'Gold', 'gold.html', 'inv_misc_coin_01'], ['factions', 'Factions', 'factions.html', 'inv_jewelry_talisman_07'], ['pvp', 'PvP', 'pvp.html', 'ability_dualwield'], ['tips', 'Tips', 'tips.html', 'inv_misc_book_09']
   ];
   $('rail').innerHTML = `<a class="brand" href="index.html" aria-label="Forever Atlas, home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 1l5 19-5 19-5-19z" fill="var(--accent)"/><path d="M1 20l19-3.500L39 20l-19 3.500z" fill="currentColor"/></svg><span>Forever Atlas</span></a>
     <nav aria-label="Main">${NAV.map(n => `<a href="${n[2]}" data-n="${n[0]}" ${n[0] === here ? 'aria-current="true"' : ''}><i>${FA.wow(n[0] === 'classes' ? 'classicon_' + (FA.store.get('hero', {}).cls || 'paladin') : n[3], 44)}</i>${n[1]}</a>`).join('')}</nav>
     <button type="button" id="seek" aria-expanded="false" aria-controls="finder"><i>${FA.wow('inv_misc_spyglass_03', 44)}</i>Search</button>
-    <div id="finder" hidden><label for="search">Find a dungeon, class or raid</label><input id="search" type="search" autocomplete="off"><div id="found"></div></div>`;
+    <div id="finder" hidden><label for="search">Find a quest, zone, dungeon or profession</label><input id="search" type="search" autocomplete="off"><div id="found"></div></div>`;
+
+  { const n = $('rail').querySelector('nav'), a = n.querySelector('[aria-current]'); if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.clientWidth / 2 + a.offsetWidth / 2; }
 
   const all = [
     ...FA.classes.map(c => ({ n: c.name, s: 'Class', p: `class.html#${c.id}` })),
@@ -21,14 +23,22 @@
     ...(FA.quests || []).map(q => ({ n: q.name, s: 'Questline', p: `quests.html#${q.id}` })),
     ...['Alchemy', 'Blacksmithing', 'Engineering', 'Leatherworking', 'Tailoring', 'Enchanting', 'Herbalism', 'Mining', 'Skinning', 'Cooking', 'First Aid', 'Fishing'].map(n => ({ n, s: 'Profession', p: `crafting.html#${n.toLowerCase().replace(' ', '')}` })),
     ...['Warsong Gulch', 'Arathi Basin', 'Darkspear Islands', 'Alterac Valley'].map(n => ({ n, s: 'Battleground', p: 'pvp.html#grounds' })),
-    ...[['The Barrow Deeps', 'barrow'], ['Hyjal Summit', 'hyjal'], ["Onyxia's Lair", 'onyxia']].map(([n, id]) => ({ n, s: 'Raid', p: `raids.html#${id}` }))
+    ...[['The Barrow Deeps', 'barrow'], ['Hyjal Summit', 'hyjal'], ["Onyxia's Lair", 'onyxia']].map(([n, id]) => ({ n, s: 'Raid', p: `raids.html#${id}` })),
+    ...[['My plan', 'What to do at your level', 'plan.html'], ['Where to farm gold', 'Gold', 'gold.html#farm'], ['Craft and sell', 'Gold', 'gold.html#craft'], ["Craftsman's Writs", 'Gold', 'gold.html#writs'], ['Prices of herbs, ore, leather and cloth', 'Gold', 'gold.html#raw'], ['Weekly quest, Pix Xizzix', 'Gold', 'gold.html#week'], ['Pet finder', 'Hunter', 'class.html#hunter/pets'], ['Boats, zeppelins and flights', 'Travel', 'zones.html#travel'], ['Riding trainers', 'Class page', `class.html#${FA.store.get('hero', {}).cls || 'paladin'}/train`], ['Weapon trainers', 'Class page', `class.html#${FA.store.get('hero', {}).cls || 'paladin'}/train`]].map(([n, s, p]) => ({ n, s, p }))
   ];
-  const seek = on => { $('finder').hidden = !on; $('seek').setAttribute('aria-expanded', on); if (on) $('search').focus(); };
+  // zones, factions and all quests come in when somebody opens the search
+  let more; const fill = () => more ??= Promise.all([FA.zinfo || FA.load('../zones-info'), FA.reps || FA.load('reps'), FA.qdb || FA.load('quests')]).then(() => {
+    all.push(...Object.entries(FA.zinfo).map(([id, z]) => ({ n: z.n, s: z.hi ? `Zone, ${z.lo}–${z.hi}` : 'Zone map', p: `zones.html#${id}` })), ...FA.reps.map(x => ({ n: x.n, s: 'Faction', p: `factions.html#${x.id}` })), ...FA.qdb.map(q => ({ n: q[1], s: `Quest${q[2] ? `, level ${q[2]}` : ''}${q[4] === 'A' ? ', Alliance' : q[4] === 'H' ? ', Horde' : ''}`, p: `quests.html#q${q[0]}`, q: 1 })));
+    find();
+  }).catch(() => {});
+  const seek = on => { $('finder').hidden = !on; $('seek').setAttribute('aria-expanded', on); if (on) { $('search').focus(); fill(); } };
   $('seek').addEventListener('click', () => seek($('finder').hidden));
-  $('search').addEventListener('input', () => {
-    const q = $('search').value.trim().toLowerCase(), hit = q ? all.filter(x => x.n.toLowerCase().includes(q)).slice(0, 7) : [];
-    $('found').innerHTML = hit.map(x => `<a href="${x.p || '#'}" ${x.p ? '' : `data-soon="${x.n}"`}>${x.n}<small>${x.s}</small></a>`).join('') || (q ? '<p>Nothing found. Try a dungeon or a class.</p>' : '');
-  });
+  const find = () => {
+    const q = $('search').value.trim().toLowerCase(), rank = x => (x.q ? 2 : 0) + (x.n.toLowerCase().startsWith(q) ? 0 : 1), hit = q ? all.filter(x => x.n.toLowerCase().includes(q)).sort((a, b) => rank(a) - rank(b)).slice(0, 9) : [];
+    $('found').innerHTML = hit.map(x => `<a href="${x.p || '#'}" ${x.p ? '' : `data-soon="${x.n}"`}>${x.n}<small>${x.s}</small></a>`).join('') || (q ? '<p>Nothing found. Try a shorter word.</p>' : '');
+  };
+  $('search').addEventListener('input', find);
+  $('search').addEventListener('keydown', e => { if (e.key === 'Enter') $('found').querySelector('a')?.click(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('finder').hidden) { seek(false); $('seek').focus(); } });
   document.addEventListener('click', e => { if (!e.target.closest('#rail')) seek(false); });
 

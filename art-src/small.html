@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf-8><script>
+const say=(p,b)=>fetch(p,{method:'POST',body:b});
+(async()=>{for(const j of await(await fetch('/jobs')).json()){const i=await createImageBitmap(await(await fetch('/img/'+j.name)).blob()),c=new OffscreenCanvas(j.w,j.h),x=c.getContext('2d');x.imageSmoothingQuality='high';const k=Math.max(j.w/i.width,j.h/i.height);x.drawImage(i,(j.w-i.width*k)/2,(j.h-i.height*k)/2,i.width*k,i.height*k);await say('/img/'+j.name+'-s',await c.convertToBlob({type:'image/webp',quality:.72}))}say('/done')})()</script>

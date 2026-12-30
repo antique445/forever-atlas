@@ -17,9 +17,13 @@
     const line = FA.quests.find(q => q.id === r.line);
     FA.banner({ img: r.id, tint: TINT[r.id], over: '<a href="raids.html">All raids</a>', title: r.name, html: `<dl class="facts"><div><dt>Players</dt><dd>${r.size}</dd></div><div><dt>Bosses</dt><dd>${r.b.length}</dd></div><div><dt>Where</dt><dd>${r.where}</dd></div></dl>` });
     $('know').innerHTML = `<div class="two"><div><h2>Know before you go</h2><ul class="ticks">${r.know.map(k => `<li>${xy(k)}</li>`).join('')}</ul></div>
-      <aside class="box"><h3>Way in</h3><p>${r.gate}</p>${line ? `<a class="go" href="quests.html#${line.id}">Open the questline</a>` : ''}</aside></div>`;
+      <aside class="box"><h3>The key</h3><p>${r.gate}</p>${line ? `<a class="go" href="quests.html#${line.id}">Open the questline</a>` : ''}</aside></div>`;
   };
 
+  const way = r => {
+    const w = FA.ways[r.id], s = hero().side || 'A', z = {}; w.d.forEach(p => (z[p[0]] ??= []).push(p));
+    $('way').innerHTML = `<h2>How to get there</h2><div class="even"><div>${Object.entries(z).slice(0, 1).map(([id, l]) => FA.zmap({ z: id, pins: l.map(p => ({ x: p[1], y: p[2], n: '★', k: 'door', t: p[3] })) })).join('')}</div><div>${Object.entries(z).slice(1, 2).map(([id, l]) => FA.zmap({ z: id, pins: l.map(p => ({ x: p[1], y: p[2], n: '★', k: 'door', t: p[3] })) })).join('')}<ol class="stairs"><li>${w[s]}</li><li>${w.X}</li></ol><p class="doors">${w.d.map(p => `<span>${p[3]}, <a href="zones.html#${p[0]}">${FA.zinfo[p[0]].n}</a> ${FA.xy(p[0], p[1], p[2], r.name)}</span>`).join('')}</p></div></div>`;
+  };
   const bosses = r => {
     const lines = l => `<ul class="todo">${l.map(x => `<li>${FA.em(x)}</li>`).join('')}</ul>`;
     view = FA.bossView({
@@ -50,14 +54,14 @@
 
   const open = id => {
     const r = R.find(x => x.id === id); if (!r) return false;
-    cur = r; FA.store.set('raid', id); FA.face('one'); know(r); bosses(r); tier(); FA.layout();
+    cur = r; FA.store.set('raid', id); FA.face('one'); know(r); way(r); bosses(r); tier(); FA.layout();
     document.title = `${r.name}, raid guide`;
     return true;
   };
   // remember the role before the boss view draws itself again
   $('bosses').addEventListener('change', e => { if (e.target.name === 'role') { role = e.target.value; FA.store.set('role', role); } }, true);
   $('tier').addEventListener('change', e => { if (e.target.id !== 'tcls') return; cls = e.target.value; FA.store.set('hero', { ...hero(), cls }); FA.setClass(cls); tier(); });
-  document.addEventListener('click', e => { const b = e.target.closest('.xy'); if (!b) return; const t = '/way ' + b.dataset.xy; navigator.clipboard?.writeText(t).then(() => FA.notice(`Copied ${t}`), () => FA.notice(t)); });
+  document.addEventListener('click', e => { const b = e.target.closest('.xy[data-xy]'); if (!b) return; const t = '/way ' + b.dataset.xy; navigator.clipboard?.writeText(t).then(() => FA.notice(`Copied ${t}`), () => FA.notice(t)); });
 
   const route = () => { open(location.hash.slice(1)) || gates(); scrollTo(0, 0); };
   route(); addEventListener('hashchange', route);

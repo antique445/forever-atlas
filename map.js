@@ -68,6 +68,10 @@
   });
   fit.observe($('chart'));
 
+  // a click on a zone opens its map; dragging only moves the picture
+  let down = null; $('chart').addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+  document.addEventListener('pointerup', e => { if (!down) return; const near = Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6; down = null; if (!near) return; const z = document.elementFromPoint(e.clientX, e.clientY)?.closest('.zone'); if (!z) return; const id = Object.keys(FA.zinfo).find(i => FA.zinfo[i].n === zones[z.dataset.z][0]); if (id) location.href = `zones.html#${id}`; });
+
   // ---------- picker ----------
   const saved = FA.store.get('hero', {});
   const me = { cls: saved.cls || 'paladin', side: saved.side || 'A', lvl: saved.lvl || 28 };
@@ -83,7 +87,7 @@
     document.querySelectorAll('.pin').forEach(p => { const d = dungeons.find(d => d.at === p.dataset.p && d.lo <= L && L <= d.hi); p.classList.toggle('on', !!d); if (d) p.setAttribute('href', d.page); });
     $('lvl').style.setProperty('--p', (L - 1) / 59 * 100 + '%');
     document.querySelectorAll('.lvl').forEach(e => e.textContent = L);
-    FA.stage(me); FA.today(me); FA.road(me); FA.store.set('hero', me);
+    FA.stage(me); FA.today(me); FA.road(me); FA.store.set('hero', { ...FA.store.get('hero', {}), ...me });
   };
   const set = n => { me.lvl = Math.min(60, Math.max(1, n)); $('lvl').value = me.lvl; draw(); };
   $('lvl').addEventListener('input', e => set(+e.target.value));
