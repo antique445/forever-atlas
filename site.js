@@ -24,7 +24,7 @@
     ['quests', 'Quests', 'quests.html', 'M12 3v11.500M12 19.500v.6'],
     ['tips', 'Tips', 'tips.html', 'M12 3c1 4 5 5 5 9.500a5 5 0 01-10 0c0-3 2-4 2-6 1 1 2 2 2 3 1-2 1-4 1-6.500zM5 21l14-2M5 19l14 2'],
     ['classes', 'Classes', 'index.html#classes', 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'],
-    ['raids', 'Raids', 'index.html#raids', 'M5 19L3 7l5 4 4-7 4 7 5-4-2 12z'],
+    ['raids', 'Raids', 'raids.html', 'M5 19L3 7l5 4 4-7 4 7 5-4-2 12z'],
     ['gear', 'Gear', 'class.html#gear', 'M8 3l4 2 4-2 5 4-3 4v10H6V11L3 7z'],
     ['crafting', 'Crafting', 'crafting.html', 'M3 8h12c3 0 5-1 6-3v4c-1 3-4 4-6 4v3l3 4H7l3-4v-3C6 13 3 11 3 8z'],
     ['pvp', 'PvP', 'pvp.html', 'M4 4l13 13M20 4L7 17M4 14l6 6M20 14l-6 6']
@@ -40,7 +40,7 @@
     ...(FA.quests || []).map(q => ({ n: q.name, s: 'Questline', p: `quests.html#${q.id}` })),
     ...['Alchemy', 'Blacksmithing', 'Engineering', 'Leatherworking', 'Tailoring', 'Enchanting', 'Herbalism', 'Mining', 'Skinning', 'Cooking', 'First Aid', 'Fishing'].map(n => ({ n, s: 'Profession', p: `crafting.html#${n.toLowerCase().replace(' ', '')}` })),
     ...['Warsong Gulch', 'Arathi Basin', 'Darkspear Islands', 'Alterac Valley'].map(n => ({ n, s: 'Battleground', p: 'pvp.html#grounds' })),
-    ...['Barrow Deeps', 'Hyjal Summit', "Onyxia's Lair"].map(n => ({ n, s: 'Raid' }))
+    ...[['The Barrow Deeps', 'barrow'], ['Hyjal Summit', 'hyjal'], ["Onyxia's Lair", 'onyxia']].map(([n, id]) => ({ n, s: 'Raid', p: `raids.html#${id}` }))
   ];
   const seek = on => { $('finder').hidden = !on; $('seek').setAttribute('aria-expanded', on); if (on) $('search').focus(); };
   $('seek').addEventListener('click', () => seek($('finder').hidden));

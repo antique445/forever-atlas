@@ -46,7 +46,7 @@
     <g class="seas"><text x="${mx}" y="${my + 66}" text-anchor="middle">The Maelstrom</text><text x="246" y="664" text-anchor="middle">Kalimdor</text><text x="1050" y="640" text-anchor="middle">Eastern Kingdoms</text></g>
     <g pointer-events="none">${names}</g><g class="pins">${Object.entries(places).map(([k, p]) => {
       const fresh = dungeons.some(d => d.at === k && d.isNew), r = p[2] === 'r';
-      return `<g class="pin" data-p="${k}" transform="translate(${p[0]} ${p[1]})">${fresh ? '<path class="dot" d="M0-7L7 0 0 7-7 0z"/>' : '<circle class="dot" r="5"/>'}<text x="${r ? 11 : -11}" y="4.500" text-anchor="${r ? 'start' : 'end'}">${p[3]}</text></g>`;
+      return `<a class="pin" data-p="${k}" href="${dungeons.find(d => d.at === k).page}" aria-label="${p[3]} guide" transform="translate(${p[0]} ${p[1]})">${fresh ? '<path class="dot" d="M0-7L7 0 0 7-7 0z"/>' : '<circle class="dot" r="5"/>'}<text x="${r ? 11 : -11}" y="4.500" text-anchor="${r ? 'start' : 'end'}">${p[3]}</text></a>`;
     }).join('')}</g>`;
 
   // Drop trees and peaks that landed in the water
@@ -80,7 +80,7 @@
     const L = me.lvl;
     const lit = zones.map(z => !!z[3] && z[3] <= L && L <= z[4] && (!z[5] || z[5] === me.side));
     document.querySelectorAll('.zone,.zname').forEach(p => p.classList.toggle('on', lit[p.dataset.z]));
-    document.querySelectorAll('.pin').forEach(p => p.classList.toggle('on', dungeons.some(d => d.at === p.dataset.p && d.lo <= L && L <= d.hi)));
+    document.querySelectorAll('.pin').forEach(p => { const d = dungeons.find(d => d.at === p.dataset.p && d.lo <= L && L <= d.hi); p.classList.toggle('on', !!d); if (d) p.setAttribute('href', d.page); });
     $('lvl').style.setProperty('--p', (L - 1) / 59 * 100 + '%');
     document.querySelectorAll('.lvl').forEach(e => e.textContent = L);
     FA.road(me); FA.store.set('hero', me);
