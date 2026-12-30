@@ -156,7 +156,7 @@ a.go{display:inline-flex;align-items:center;justify-content:center;text-decorati
 @media(min-width:421px) and (max-width:760px){#rail nav a{flex:1 1 0;min-width:0;padding:4px 1px;font-size:14px;text-align:center}#rail .brand{display:none}#rail nav{overflow:visible}}
 @media(max-width:480px){#dock{overflow:auto hidden;scrollbar-width:none}.plan{min-width:max-content}.plan button{overflow:visible;padding:0 12px;font-size:15.5px}}
 /* twelve entries in the menu: smaller pictures on low screens */
-@media(min-width:761px){#rail i{width:clamp(22px,4.1vh,46px);height:clamp(22px,4.1vh,46px);margin-bottom:2px}#rail nav a,#seek{padding:1px 0}#rail{padding:8px 0;gap:0}.brand{margin-bottom:clamp(2px,1vh,14px)}#rail .brand svg{width:clamp(26px,4.6vh,46px);height:clamp(26px,4.6vh,46px);margin-bottom:3px}}
+@media(min-width:761px){#rail i{width:clamp(20px,3.65vh,44px);height:clamp(20px,3.65vh,44px);margin-bottom:1px}#rail nav a,#seek{padding:1px 0}#rail{padding:8px 0;gap:0}.brand{margin-bottom:clamp(2px,1vh,14px)}#rail .brand svg{width:clamp(26px,4.6vh,46px);height:clamp(26px,4.6vh,46px);margin-bottom:3px}}
 @media(min-width:761px) and (max-height:640px){#rail nav a,#seek{font-size:13.5px}}
 @media(max-width:760px){#rail nav{overflow-x:auto!important;scrollbar-width:none}#rail nav a{flex:none!important;padding:4px 7px!important;font-size:14px!important}#rail .brand{display:none}}
 .zone{cursor:pointer}

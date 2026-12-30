@@ -67,6 +67,16 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 | PvP: ceny a staty odmien | `pvp-data.js` |
 | Ako hrať každú classu (rotácia, rady, rasy) | `know-data.js` |
 | Gear, staty, talenty, enchanty | `gear-data.js` |
+| Môj plán: čo robiť na tvojom leveli | `plan.js` |
+| Mapa zóny, body na mape, detail questu (spoločné pre všetky stránky) | `atlas.js` |
+| Popis zón, názvy miest na mapách, ako sa tam dostať | `zones-info.js` |
+| Stránka zón: čo sa ukazuje na mape, lode a zeppeliny | `zones.js` |
+| Zlato: farmenie, výroba, zákazky, týždenná úloha | `gold.js` a `market.js` |
+| Frakcie a prečo sa ich oplatí robiť | `factions.js` |
+| Knihy, tašky zadarmo, skryté veci | `treasure-data.js` |
+| Kúzla, zvieratá pre huntera, tréneri na stránke triedy | `class-more.js` |
+| Veľké dáta: questy, ceny, farmy, reputácie, súradnice | priečinok `db` |
+| Obrázky máp zón | priečinok `img/zones` |
 | Vzhľad všetkých guidov (dungeony, questy, triedy...) | `guide.css` |
 | Farba svetla pre jednotlivé dungeony | `dungeon.js`, zoznam `TINT` |
 | Obrázky hrdinov (9 tried) | `heroes.js` |
@@ -80,6 +90,16 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 ```js
 ['Title of the tip', 'One or two sentences.', 'One guide'],
 ```
+
+**Nová skrytá vec** alebo taška je jeden riadok v `treasure-data.js`. Miesto napíš takto a samo sa ukáže na mape aj ako tlačidlo na kopírovanie:
+
+```
+{duskwood 18.1 55.2 Night Watch Guard}
+```
+
+Prvé slovo je zóna (rovnaké meno ako obrázok v `img/zones`), potom dve čísla a meno.
+
+**Ceny v zlate** sú z 23. decembra 2026 zo súboru `db/money.js`. Keď chceš novšie, napíš mi a obnovím ich.
 
 **Vlastný obrázok dungeonu**, napríklad tvoj screenshot z hry: ulož ho do priečinka `img` pod rovnakým menom, aké tam už je. Veľký je `ubrs.webp` (1600 × 760), malý pre zoznam je `ubrs-s.webp` (480 × 288).
 

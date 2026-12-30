@@ -13,6 +13,8 @@
   FA.qfits = (q, m) => (!q.d || q.d === m.side) && (!q.c.length || q.c.includes(m.cls));
   // from three levels above you to seven below, where a quest still pays more than half of its experience
   FA.qgood = (q, L) => q.r <= L && (!q.l || q.l <= L + 3 && q.l >= L - 7);
+  // earlier quests of the chain, without those that only the other side gets
+  FA.qchain = (q, side = FA.me().side) => q.ch.map(FA.q).filter(x => x && (!x.d || x.d === (q.d || side)));
   // earlier quests of the chain that are still open
   FA.qbefore = (q, m) => q.ch.map(FA.q).filter(x => x && FA.qfits(x, m) && !FA.isDone(x.id));
   const dun = {}; FA.qdungeon = id => { if (!FA.dunq) return ''; if (!dun.ok) { dun.ok = 1; Object.entries(FA.dunq).forEach(([d, l]) => l.forEach(x => dun[x[0]] ??= d)); } return dun[id] || ''; };
@@ -64,10 +66,10 @@
     return Object.entries(by).map(([z, m]) => ({ z, ...m }));
   };
   FA.qview = (q, { side = FA.me().side, head = false, big = false } = {}) => {
-    const s = FA.qstart(q, side), more = q.st.filter(p => p !== s && p.length > 3 && zid(p) !== (s && zid(s))), before = q.ch.map(FA.q).filter(Boolean), nx = q.nx.map(FA.q).filter(Boolean)[0], maps = FA.qmaps(q, side);
+    const s = FA.qstart(q, side), more = q.st.filter(p => p !== s && p.length > 3 && zid(p) !== (s && zid(s))), before = FA.qchain(q, side), nx = q.nx.map(FA.q).filter(x => x && (!x.d || x.d === side))[0], maps = FA.qmaps(q, side);
     const first = before[0], bs = first && FA.qstart(first, side), choose = q.it.filter(i => i[3] === 'c'), sure = q.it.filter(i => i[3] !== 'c');
     return `<div class="qv">${head ? `<p class="qvf">${FA.qfacts(q)}</p>` : ''}<div class="qvt">
-      ${before.length ? `<div class="qvb"><b>${before.length === 1 ? 'One quest comes' : `${before.length} quests come`} before this</b><ol>${before.map(b => { const p = FA.qstart(b, side); return `<li class="${FA.isDone(b.id) ? 'done' : ''}"><a href="quests.html#q${b.id}">${esc(b.n)}</a>${p ? ` <small>${esc(p[0])}${zid(p) ? `, ${FA.zinfo[zid(p)].n}` : ''}</small>` : ''}</li>`; }).join('')}</ol>${bs && zid(bs) ? `<p>Start with ${FA.at(bs)}</p>` : ''}</div>` : ''}
+      ${before.length ? `<div class="qvb"><b>${before.length === 1 ? 'One quest comes' : `${before.length} quests come`} before this</b><ol>${before.slice(0, 6).map(b => { const p = FA.qstart(b, side); return `<li class="${FA.isDone(b.id) ? 'done' : ''}"><a href="quests.html#q${b.id}">${esc(b.n)}</a>${p ? ` <small>${esc(p[0])}${zid(p) ? `, ${FA.zinfo[zid(p)].n}` : ''}</small>` : ''}</li>`; }).join('')}</ol>${before.length > 6 ? `<p><a href="quests.html#q${q.id}">${before.length - 6} more in the whole story</a></p>` : ''}${bs && zid(bs) ? `<p>Start with ${FA.at(bs)}</p>` : ''}</div>` : ''}
       <ol class="qsteps">${s ? `<li class="a">Pick it up from ${FA.at(s)}${more.length ? `<small>Also from ${more.map(p => FA.at(p)).join('; ')}</small>` : ''}</li>` : ''}
         ${q.do.map(d => `<li>${d[2] ? `<a href="https://www.wowhead.com/forever/item=${d[2]}">${esc(d[0])}</a>` : esc(d[0])}${d[1] ? `<small>${from(d[0], d[1])}</small>` : ''}</li>`).join('')}
         ${q.en ? `<li class="z">Hand it in to ${FA.at(q.en)}</li>` : ''}</ol>
@@ -76,7 +78,7 @@
       <div class="qvm">${maps.slice(0, 3).map(m => FA.zmap({ ...m, small: !big })).join('') || '<p class="key">Nobody has published the exact place yet.</p>'}</div></div>`;
   };
   // a line in a list; the details open under it
-  FA.qrow = (q, { side, note = '', L = 0, no = '', where = '' } = {}) => { const ok = FA.isDone(q.id), xp = L ? FA.qxp(q, L) : q.xp; return `<li class="qr ${ok ? 'done' : ''}" data-q="${q.id}"><input class="check" type="checkbox" value="${q.id}" ${ok ? 'checked' : ''} aria-label="Done: ${esc(q.n)}"><button type="button" class="qopen" aria-expanded="false"><b class="ql">${q.l || q.r}</b><span><strong>${esc(q.n)}</strong><small>${[q.c.length ? FA.classes.find(x => x.id === q.c[0]).name + ' only' : '', q.race ? q.race + ' only' : '', FA.qdungeon(q.id) ? 'Dungeon' : '', q.ch.length ? `after ${q.ch.length} other${q.ch.length > 1 ? 's' : ''}` : '', L && q.r > L ? `from level ${q.r}` : '', note].filter(Boolean).join(', ')}</small></span><em>${xp ? FA.znum(xp) + ' XP' : ''}${q.it.length ? `<i title="Gives an item" class="${Q[Math.max(...q.it.map(i => i[2]))]}">◆</i>` : ''}</em></button>${where ? `<p class="qwhere">${no ? `<b class="pn">${no}</b>` : ''}${where}</p>` : ''}</li>`; };
+  FA.qrow = (q, { side, note = '', L = 0, no = '', where = '' } = {}) => { const ok = FA.isDone(q.id), xp = L ? FA.qxp(q, L) : q.xp, bf = FA.qchain(q, side).length; return `<li class="qr ${ok ? 'done' : ''}" data-q="${q.id}"><input class="check" type="checkbox" value="${q.id}" ${ok ? 'checked' : ''} aria-label="Done: ${esc(q.n)}"><button type="button" class="qopen" aria-expanded="false"><b class="ql">${q.l || q.r}</b><span><strong>${esc(q.n)}</strong><small>${[q.c.length ? FA.classes.find(x => x.id === q.c[0]).name + ' only' : '', q.race ? q.race + ' only' : '', FA.qdungeon(q.id) ? 'Dungeon' : '', bf ? `after ${bf} other${bf > 1 ? 's' : ''}` : '', L && q.r > L ? `from level ${q.r}` : '', note].filter(Boolean).join(', ')}</small></span><em>${xp ? FA.znum(xp) + ' XP' : ''}${q.it.length ? `<i title="Gives an item" class="${Q[Math.max(...q.it.map(i => i[2]))]}">◆</i>` : ''}</em></button>${where ? `<p class="qwhere">${no ? `<b class="pn">${no}</b>` : ''}${where}</p>` : ''}</li>`; };
   document.addEventListener('click', e => { const b = e.target.closest('.qopen'); if (!b) return; const li = b.closest('.qr'), on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); li.querySelector('.qv')?.remove(); if (on) li.insertAdjacentHTML('beforeend', FA.qview(FA.q(+li.dataset.q), { head: true })); });
   document.addEventListener('change', e => { const c = e.target.closest('.qr > .check'); if (!c) return; FA.setDone(+c.value, c.checked); c.closest('.qr').classList.toggle('done', c.checked); document.dispatchEvent(new CustomEvent('fa-done')); });
 

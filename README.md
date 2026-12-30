@@ -4,9 +4,11 @@ Fan-made guides for World of Warcraft: Forever. A static site with no build step
 
 **Run it:** double-click `start.cmd`, or open `index.html` in a browser.
 
-**Pages:** `index.html` (character screen, plan for your level, map, road 1 to 60; moves sideways), `class.html` (all 28 specializations: gear, rotation, talents, leveling), `quests.html` (27 questlines), `tips.html`, `dungeon.html` (all 35 dungeons: bosses, loot, quests), `raids.html` (tactics by role, loot, Tier 1), `crafting.html` (12 professions), `pvp.html`.
+**Pages:** `index.html` (character screen, map, road 1 to 60; moves sideways), `plan.html` (what to do at your level: quests, dungeons, gold, gear, spells), `class.html` (28 specializations, spells, pet finder, trainers), `quests.html` (search in 4,604 quests, 27 questlines step by step), `zones.html` (50 zone maps with quests, herbs, ore, creatures, rares, trainers), `dungeon.html` (35 dungeons: way in, bosses, loot, quests with places), `raids.html`, `crafting.html` (12 professions), `gold.html` (farming spots, crafts to sell, writs, prices), `factions.html` (51 reputations), `treasures.html` (library books, free bags, hidden things), `pvp.html`, `tips.html`.
 
-**Pictures:** every place in `img/` is our own 3D scene, rendered from the shaders in `art-src/` with `node art-src/render.mjs [name]` (needs Chrome).
+**Data:** `db/` holds facts about the game (quest places, levels, rewards, prices). Main source: Forever Wiki, which builds on QuestieDB and CMaNGOS. Every page names its sources at the bottom. Texts are written in our own words.
+
+**Pictures:** every place in `img/` is our own 3D scene, rendered from the shaders in `art-src/` with `node art-src/render.mjs [name]` (needs Chrome). The zone maps in `img/zones/` are our own drawings too: coordinates are exact, coasts and hills are only close to the real ones.
 
 **Update GitHub:** double-click `update.cmd`. Full instructions in Slovak: [NAVOD.md](NAVOD.md).
 
