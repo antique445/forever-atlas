@@ -4,7 +4,7 @@ Fan-made guides for World of Warcraft: Forever. A static site with no build step
 
 **Run it:** double-click `start.cmd`, or open `index.html` in a browser.
 
-**Pages:** `index.html` (map, road 1 to 60, raids, classes), `quests.html` (27 questlines), `tips.html`, `hall-of-thanes.html` (dungeon guide), `paladin.html` (class guide).
+**Pages:** `index.html` (map, road 1 to 60, raids, classes), `class.html` (all 28 specializations: gear, rotation, talents, leveling), `quests.html` (27 questlines), `tips.html`, `hall-of-thanes.html` (dungeon guide).
 
 **Update GitHub:** double-click `update.cmd`. Full instructions in Slovak: [NAVOD.md](NAVOD.md).
 

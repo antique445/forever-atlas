@@ -25,7 +25,7 @@
     ['tips', 'Tips', 'tips.html', 'M12 3c1 4 5 5 5 9.500a5 5 0 01-10 0c0-3 2-4 2-6 1 1 2 2 2 3 1-2 1-4 1-6.500zM5 21l14-2M5 19l14 2'],
     ['classes', 'Classes', 'index.html#classes', 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'],
     ['raids', 'Raids', 'index.html#raids', 'M5 19L3 7l5 4 4-7 4 7 5-4-2 12z'],
-    ['gear', 'Gear', 'paladin.html#gear', 'M8 3l4 2 4-2 5 4-3 4v10H6V11L3 7z'],
+    ['gear', 'Gear', 'class.html#gear', 'M8 3l4 2 4-2 5 4-3 4v10H6V11L3 7z'],
     ['', 'Crafting', '', 'M3 8h12c3 0 5-1 6-3v4c-1 3-4 4-6 4v3l3 4H7l3-4v-3C6 13 3 11 3 8z'],
     ['', 'PvP', '', 'M4 4l13 13M20 4L7 17M4 14l6 6M20 14l-6 6']
   ];
@@ -35,7 +35,7 @@
     <div id="finder" hidden><label for="search">Find a dungeon, class or raid</label><input id="search" type="search" autocomplete="off"><div id="found"></div></div>`;
 
   const all = [
-    ...FA.classes.map(c => ({ n: c.name, s: 'Class', p: c.page })),
+    ...FA.classes.map(c => ({ n: c.name, s: 'Class', p: `class.html#${c.id}` })),
     ...FA.dungeons.map(d => ({ n: d.name, s: `Dungeon, ${d.lo}–${d.hi}`, p: d.page })),
     ...(FA.quests || []).map(q => ({ n: q.name, s: 'Questline', p: `quests.html#${q.id}` })),
     ...['Barrow Deeps', 'Hyjal Summit', "Onyxia's Lair"].map(n => ({ n, s: 'Raid' }))
@@ -53,10 +53,10 @@
   const note = document.createElement('div');
   note.className = 'note'; note.setAttribute('role', 'status'); document.body.append(note);
   let timer;
+  FA.notice = t => { note.textContent = t; note.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => note.classList.remove('on'), 2600); };
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-soon]'); if (!b) return;
-    e.preventDefault(); note.textContent = `${b.dataset.soon} is not in this preview yet.`;
-    note.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => note.classList.remove('on'), 2600);
+    e.preventDefault(); FA.notice(`${b.dataset.soon} is not written yet.`);
   });
 
   // ---------- the strip: everything moves sideways ----------

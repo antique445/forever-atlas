@@ -1,0 +1,291 @@
+// How to play every class and specialization in World of Warcraft: Forever.
+// Written from Method's guides (dates in upd) and stat models, checked 30 December 2026.
+{
+  const TANK = 'Tank', HEAL = 'Healer', MELEE = 'Melee damage', RANGED = 'Ranged damage', CAST = 'Caster damage';
+  const S = (role, upd, how, good, bad, stats, prio, more) => ({ role, upd, how, good, bad, stats, prio, ...more });
+
+  FA.know = {
+    warrior: {
+      races: [['Human', '1% crit and a stun break. Good in every situation.'], ['Dwarf', '1% hit, and extra damage to beasts. Slightly ahead for damage.'], ['Orc', 'Blood Fury for burst and stun resistance. Strong for tanks.'], ['Undead', 'Touch of the Grave adds steady damage and breaks fear.'], ['Tauren', '5% health, best for tanking.']],
+      prof: 'Engineering first: sappers and dynamite are extra damage nothing else gives. Mining goes well with it. First Aid is a must, because you cannot heal yourself.',
+      level: { spec: 'Arms with a two-hander in a group, Protection with one-hander and shield alone', why: 'Two-handers hit hard but need someone to help you recover. Protection is slower per kill and hardly ever dies.', order: ['Improved Rend first, since Rend now scales with attack power', 'Tactical Mastery and Deep Wounds', 'Bloodthrill and Sweeping Strikes', 'Mortal Strike, then Unbridled Wrath in Fury'],
+        steps: [[4, 'Rend and Charge', 'Cheap damage that ignores armor, and free rage at the start'], [8, 'Hamstring', 'Your way out when a second enemy joins'], [10, 'Sunder Armor', 'One or two at the start of longer fights'], [12, 'Overpower', 'Use it every time the enemy dodges'], [14, 'Revenge', 'Protection becomes playable'], [20, 'Victory Rush, Retaliation', 'A free heal after kills, and an answer to big pulls'], [36, 'Whirlwind', 'Hits up to four targets']] },
+      specs: {
+        arms: S(MELEE, '26 Dec 2026', 'Arms is no longer only for PvP. You keep Rend rolling, spend Bloodthrill procs on Overpower and fit Mortal Strike and Slam between swings.',
+          ['Steady single-target damage', 'Strong burst on two or more targets', 'Hard to kill'], ['Wants a shaman with Windfury Totem', 'Very dependent on gear', 'Slow to move between targets'],
+          ['Hit to 8%', 'Crit', 'Haste', 'Strength', 'Agility', 'Stamina'],
+          [['Battle Shout', 'Never let it drop'], ['Rend', 'Keep it on the target'], ['Overpower', 'Whenever a proc is up. Procs do not stack'], ['Mortal Strike', 'On cooldown'], ['Slam', 'Between the others'], ['Sunder Armor', 'Only if you are asked to keep it up'], ['Heroic Strike', 'Above 60 rage']],
+          { aoe: [['Sweeping Strikes', 'First. It lasts 5 swings, so have Mortal Strike and Overpower ready'], ['Overpower', 'On procs'], ['Mortal Strike', 'On cooldown'], ['Cleave', 'Above 60 rage'], ['Whirlwind', 'Needs Berserker Stance, so watch your rage when you swap']],
+            tips: ['A second Bloodthrill proc overwrites the first. Holding Overpower is lost damage.', 'Auto attacks also eat Sweeping Strikes. Do not press it before you are in range of both targets.'],
+            use: [['Potion', 'Mighty Rage Potion'], ['Emergency', 'Major Discolored Healing Potion, Major Healthstone'], ['Explosives', 'Goblin Sapper Charge, Dense Dynamite'], ['Control', 'Free Action Potion']] }),
+        fury: S(MELEE, '26 Dec 2026', 'Almost the same as in Classic. Bloodthirst and Whirlwind on cooldown, extra rage into Heroic Strike, and Execute at the end. The skill is in managing rage.',
+          ['Consistent single-target and cleave damage', 'Excellent under 20% health with Execute and Death Wish', 'Good survivability'], ['Relies on Windfury Totem', 'Needs a lot of gear', 'Low mobility'],
+          ['Hit to 8%', 'Crit', 'Haste', 'Strength', 'Agility', 'Hit past 8%', 'Stamina'],
+          [['Battle Shout', 'Always active'], ['Execute', 'Below 20% health it beats everything'], ['Bloodthirst', 'On cooldown'], ['Whirlwind', 'On cooldown'], ['Overpower', 'On a proc, sooner if it is about to expire'], ['Sunder Armor', 'If it is your job'], ['Heroic Strike or Cleave', 'Above 60 rage']],
+          { aoe: [['Whirlwind', 'On cooldown'], ['Cleave', 'In place of Heroic Strike'], ['Bloodthirst', 'On cooldown']],
+            tips: ['The old Heroic Strike queue trick is gone. Do not play for it.', 'Demoralizing Shout and Thunder Clap come first if the raid gives them to you.'],
+            use: [['Potion', 'Mighty Rage Potion'], ['Emergency', 'Major Discolored Healing Potion, Major Healthstone'], ['Explosives', 'Goblin Sapper Charge, Dense Dynamite'], ['Control', 'Free Action Potion']] }),
+        protection: S(TANK, '26 Dec 2026', 'Shield Block feeds Revenge, Revenge and Shield Slam build threat, and Sunder Armor fills the gaps.',
+          ['Best cooldowns of any tank', 'Predictable damage intake', 'Strong single-target threat'], ['Weak threat on groups', 'Low damage when you are not tanking'],
+          ['Stamina', 'Expertise to 6.5%', 'Hit to 8%', 'Defense to 440', 'Armor', 'Crit', 'Agility'],
+          [['Shield Block', 'Whenever it is ready. It is off the global cooldown'], ['Revenge', 'On cooldown'], ['Shield Slam', 'On cooldown'], ['Sunder Armor', 'To five stacks, then refresh in the last 5 seconds'], ['Battle Shout', 'Refresh before it ends'], ['Thunder Clap', 'Keep the debuff up'], ['Demoralizing Shout', 'Keep the debuff up'], ['Heroic Strike', 'Above 40 rage']],
+          { open: ['Bloodrage 10 seconds before the pull', 'Battle Shout', 'Retaliation in Battle Stance if you need a fast lead'],
+            aoe: [['Shield Block', 'Always'], ['Thunder Clap', 'Moves to the top'], ['Revenge', 'On cooldown'], ['Shield Slam', 'On cooldown'], ['Cleave', 'Above 50 rage']],
+            tips: ['With a safe threat lead you can use Rend in place of extra Sunders. More damage, less threat.', 'Defense past 440 does nothing against crits. Move on to stamina.'],
+            use: [['Potion', 'Greater Stoneshield Potion'], ['Emergency', 'Major Discolored Healing Potion, Major Healthstone'], ['Explosives', 'Goblin Sapper Charge for group threat'], ['Control', 'Free Action Potion, Magic Resistance Potion']] })
+      }
+    },
+
+    paladin: {
+      races: [['Human', '1% crit, 10% spirit and a stun break. Best for Holy.'], ['Dwarf', '1% hit, very strong early, and Stoneform.'], ['Undead', 'The only Horde choice. Touch of the Grave triggers from many of your attacks.']],
+      prof: 'Blacksmithing for plate and weapons. Swap a gathering profession for Engineering at 60.',
+      level: { spec: 'Retribution', why: 'The early talents save mana, and Pursuit of Justice makes every quest faster. The most important upgrade at any level is a slow weapon.', order: ['Benediction', 'Sanctified Judgement and Improved Judgement', 'Pursuit of Justice as soon as possible', 'Seal of Command, Conviction, Sacred Arbiter', 'Unsealed Wrath, then Divine Strength in Holy'],
+        steps: [[1, 'Seal of Righteousness', 'Your damage for a long time'], [4, 'Judgement', 'In Forever it no longer removes your seal'], [6, 'Holy Strike', 'Your main attack'], [10, 'Seal of Fury', 'Tanking seal. Its Judgement is your taunt'], [20, 'Consecration, Blessing of Kings', 'Full damage only to the first four targets'], [40, 'Warhorse', 'Free with riding. Spend the gold on dual spec'], [44, 'Hammer of Wrath', 'Finisher below 20% health']] },
+      specs: {
+        holy: S(HEAL, '30 Nov 2026', 'No rotation, only good reactions. Flash of Light does most of the work, and Infusion of Light tells you when a big Holy Light is worth it.',
+          ['Excellent single-target healing', 'Best defensive tools of any healer', 'Easy to gear and to learn'], ['Healing numbers are low right now', 'Low mobility', 'Poor damage'],
+          ['Healing power', 'Intellect', 'Crit', 'Mana per 5 seconds', 'Spirit', 'Haste'],
+          [['Flash of Light', 'Your default heal'], ['Holy Light', 'With Infusion of Light, on someone who needs all of it'], ['Holy Shock', 'While moving, or when nothing else is fast enough'], ['Light\'s Vigil', 'Your group heal. It costs so much mana that you should treat it as a cooldown'], ['Holy Light without Infusion', 'Emergencies only']],
+          { open: ['Pick the right aura', 'Oath of Light on the tank', 'Seal of Light', 'Judgement with your first global'],
+            tips: ['Save Divine Favor for a Holy Light. The sure crit also refunds half the mana.', 'Divine Shield lets you stand still and heal through almost anything.', 'You regenerate less mana while casting than other healers, so Illumination is not optional.'],
+            use: [['Flask', 'Flask of Distilled Wisdom'], ['Elixir', "Greater Cleric's Elixir if you skip the flask"], ['Potion', 'Major Mana Potion'], ['Food', "Sunrise Omelette, Sage's Tea"], ['Oil', 'Brilliant Wizard Oil']] }),
+        protection: S(TANK, '19 Dec 2026', 'You tank by being hit. Seal of Fury, Holy Shield and Retribution Aura build threat while you press a short priority list.',
+          ['Threat on many targets', 'Blessings, Cleanse and seals for the group', 'Special tricks such as Reckoning bombs'], ['Low mobility', 'Taunt is weaker than for other tanks', 'Needs many different stats'],
+          ['Defense to 440', 'Stamina', 'Hit to 8%', 'Expertise', 'Spell power', 'Block chance', 'Crit'],
+          [['Holy Shield', 'On cooldown'], ['Seal of Fury', 'Never let it run out'], ['Judgement', 'This is also your taunt'], ['Holy Strike', 'On cooldown'], ['Consecration', 'Every pull with more than one enemy']],
+          { open: ['Check that Righteous Fury has more than 5 minutes left', 'Seal of Fury', 'Holy Shield', 'Judgement from 10 yards', 'Holy Strike and Consecration'],
+            aoe: [['Consecration', 'First. Only the first four targets take full damage'], ['Holy Shield', 'On cooldown'], ['Judgement', 'On whoever runs away']],
+            tips: ['When another tank has the boss, switch to Seal of Righteousness. Otherwise your Judgement taunts by accident.', 'Fewer Consecrations when your mana gets low, never fewer Holy Shields.'],
+            use: [['Potion', 'Greater Stoneshield Potion'], ['Elixirs', 'Mongoose and the Owl. Same crit does not stack, the main stats do'], ['Attack power', 'Juju Might or Winterfall Firewater, not both'], ['Weapon enchant', 'Crusader, or the cheaper Fiery Weapon']] }),
+        retribution: S(MELEE, '9 Nov 2026', 'Most of your damage comes from seals on auto attacks. You keep the list short and swap seals when Unsealed Wrath reaches three stacks.',
+          ['Simple and strong on one target', 'Blessings and Cleanse', 'Can tank or heal in the same gear'], ['No interrupt', 'Low mobility', 'Wants attack power and spell power at once'],
+          ['Hit to 8%', 'Expertise to 6.5%', 'Spell power', 'Strength', 'Intellect', 'Crit'],
+          [['Seal of Command', 'Always active'], ['Judgement', 'On cooldown'], ['Hammer of Wrath', 'Below 20% health, with Champion of the Light'], ['Holy Strike', 'On cooldown'], ['Exorcism', 'Undead and demons only'], ['Seal of Righteousness', 'At three stacks of Unsealed Wrath, then back to Command'], ['Consecration', 'When mana allows']],
+          { aoe: [['Consecration', 'Moves to the top'], ['Judgement', 'On cooldown'], ['Holy Strike', 'On cooldown']],
+            tips: ['The Holy Shock build is easier: keep Seal of Righteousness up and press Judgement, Holy Shock, Holy Strike and Consecration on cooldown.', 'A slow weapon matters more than its stats.'],
+            use: [['Flask', 'Flask of Supreme Power'], ['Elixirs', 'Elixir of the Grizzly, Mongoose, Greater Arcane Elixir'], ['Potion', 'Major Frenzy Potion, or Major Spellblasting for Holy Shock'], ['Food', 'Baked Salmon'], ['Oil', 'Brilliant Wizard Oil']] })
+      }
+    },
+
+    hunter: {
+      races: [['Night Elf', "Elune's Light is the best damage racial for you."], ['Human', '1% crit and spirit. A close second.'], ['Orc', 'Blood Fury and stronger pets.'], ['Troll', 'Berserking, and extra damage to beasts.'], ['Skyborne', '2% haste at all times.']],
+      prof: 'Leatherworking and Skinning for gear from level 10 to 60. Engineering for PvP.',
+      level: { spec: 'Beast Mastery', why: 'Your pet tanks and does most of the damage. It is the safest way to 60 of any damage class.', order: ['Deadly Aspects first, with Aspect of the Hawk always on', 'Focused Fire', 'One point in Endurance Training', 'Unleashed Fury and Ferocity', 'Summon Hawk, then Bestial Wrath'],
+        steps: [[4, 'Serpent Sting', 'Only on enemies that live long enough'], [6, "Arcane Shot, Hunter's Mark", 'Mark also helps your pet'], [8, 'Concussive Shot', 'Kiting before you have a pet'], [10, 'Your pet and Aspect of the Hawk', 'The most important level of the class'], [18, 'Multi-Shot', 'First power jump'], [20, 'Aimed Shot', 'Open every fight with it'], [25, 'Summon Hawk', 'Replaces Arcane Shot in most fights'], [40, 'Sniper Shot for Marksmanship', 'A new opener']] },
+      specs: {
+        'beast-mastery': S(RANGED, '29 Nov 2026', 'You have few buttons and all of them hit hard. The real skill is not running out of mana.',
+          ['Easy to play', 'High burst with Bestial Wrath', 'A pet for every situation'], ['Dead zone between 5 and 8 yards', 'Runs out of mana if you spam', 'Ammo and pet food fill your bags'],
+          ['Agility', 'Intellect, with Careful Aim', 'Strength'],
+          [["Hunter's Mark", 'Before the pull'], ['Bestial Wrath with Rapid Fire', 'Together, with your racial'], ['Aimed Shot', 'On cooldown'], ['Summon Hawk', 'On cooldown'], ['Multi-Shot', 'On cooldown'], ['Serpent Sting', 'Only on long fights']],
+          { open: ["Hunter's Mark", 'Feed the pet', 'Trueshot Aura', 'Send the pet in, then use cooldowns'],
+            tips: ['Tame a boar for leveling: it charges, holds aggro and eats anything.', 'Later switch to a tallstrider for Dust Cloud.', 'Traps work in combat now. Explosive Trap can pull aggro, so wait for the tank.'],
+            use: [['Flask', 'Flask of Natural Aggression'], ['Elixirs', 'Elixir of Cunning, Mongoose'], ['Potion', 'Major Frenzy Potion'], ['Food', 'Poached Sunscale Salmon']] }),
+        marksmanship: S(RANGED, '29 Nov 2026', 'Sniper Shot opens, then Arcane Shot and Multi-Shot on cooldown. With Lone Wolf you play without a pet and use traps to stay alive.',
+          ['Very high burst', 'Works with or without a pet', 'Great mobility'], ['Dead zone', 'Mana trouble', 'Easy to pull aggro from the tank'],
+          ['Agility', 'Intellect, with Careful Aim', 'Strength'],
+          [["Hunter's Mark", 'Before the pull'], ['Rapid Fire', 'With your racial'], ['Sniper Shot', 'Opener, then on cooldown'], ['Arcane Shot', 'On cooldown'], ['Multi-Shot', 'On cooldown'], ['Serpent Sting', 'Only on long fights']],
+          { open: ["Hunter's Mark", 'Trueshot Aura', 'Rapid Fire', 'Sniper Shot'],
+            tips: ['Without a pet, Freezing Trap, Frost Trap and Concussive Shot are your tank.', 'Wait two or three seconds after the pull. Your burst beats most tanks.'],
+            use: [['Flask', 'Flask of Natural Aggression'], ['Elixirs', 'Elixir of Cunning, Mongoose'], ['Potion', 'Major Frenzy Potion'], ['Food', 'Poached Sunscale Salmon']] }),
+        survival: S(RANGED, '29 Nov 2026', 'The most complex hunter. You weave melee strikes between shots, or play fully in melee, and react to Expose Prey.',
+          ['The dead zone hurts less', 'Good in the open world', 'Uses melee, shots and traps'], ['Comes together only at level 30', 'Hard to play well', 'Mana trouble'],
+          ['Agility', 'Intellect, with Careful Aim', 'Strength'],
+          [['Rapid Fire', 'At the pull'], ['Aimed Shot', 'To start'], ['Multi-Shot', 'On cooldown'], ['Raptor Strike and Strider Kick', 'On cooldown in melee'], ['Mongoose Bite', 'At once when Expose Prey procs'], ['Counterattack', 'Whenever it lights up'], ['Immolation Trap', 'One target. Explosive Trap for groups']],
+          { tips: ['Expose Prey does not stack. A second proc wastes the first.', 'Keep the right tracking on. Improved Tracking is a real part of your damage.', 'Full melee is easier but does less damage than weaving.'],
+            use: [['Flask', 'Flask of Natural Aggression'], ['Elixirs', 'Elixir of Cunning, Mongoose'], ['Potion', 'Major Frenzy Potion'], ['Food', 'Poached Sunscale Salmon']] })
+      }
+    },
+
+    rogue: {
+      races: [['Gnome', 'Eureka! gives burst and cheaper abilities. Best on Alliance.'], ['Night Elf', "Elune's Light, and better stealth."], ['Dwarf', '1% hit.'], ['Orc', 'Blood Fury and stun resistance.'], ['Troll', 'Berserking for burst.'], ['Undead', 'Steady extra damage, breaks fear.']],
+      prof: 'Leatherworking for gear on the way up. Engineering at 60.',
+      level: { spec: 'Combat alone, Subtlety in a group', why: 'Combat with a sword or mace works from the front, so you never have to get behind anything. Subtlety needs a partner or a strong dagger.', order: ['Blade Flurry as early as you can', 'Riposte, and press it whenever it lights up', 'Cold Blood from Assassination', 'With daggers: Puncturing Wounds and Backstab'],
+        steps: [[6, 'Gouge', 'Interrupts and buys time'], [8, 'Evasion', 'For when you pull too much'], [10, 'Dual Wield and Slice and Dice', 'Train both at once. Huge jump'], [12, 'Kick', 'Against every caster'], [18, 'Ambush', 'Opener with a dagger'], [20, 'Poisons', 'From the class quest. Never play without them'], [22, 'Vanish', 'Drops all aggro'], [26, 'Cheap Shot', 'Start dangerous fights with it']] },
+      specs: {
+        assassination: S(MELEE, '30 Dec 2026', 'Mutilate builds, Slice and Dice stays up, Eviscerate spends the rest. Poisons make up a lot of the damage and ignore armor.',
+          ['Poison damage ignores armor', 'Loses least when you must apply Expose Armor', 'Many interrupts and stuns'], ['Needs two daggers', 'You have to stand behind the target'],
+          ['Weapon damage', 'Hit and expertise', 'Agility', 'Crit', 'Strength', 'Stamina'],
+          [['Slice and Dice', '100% of the time, at one combo point if needed'], ['Garrote', 'From Vanish'], ['Mutilate', 'Your builder'], ['Shank', 'Often, but never at the cost of capped energy'], ['Eviscerate', 'At five points']],
+          { open: ['Deadly Poison and Instant Poison on the weapons', 'Mutilate', 'Vanish into Garrote', 'Shank', 'Slice and Dice', 'Cold Blood with a five-point Eviscerate'],
+            tips: ['Never sit at full energy.', 'Skip Expose Armor if a warrior is in the group.'],
+            use: [['Flask', 'Flask of Natural Accuracy'], ['Elixir', 'Elixir of the Mongoose'], ['Potion', 'Major Frenzy Potion, Dragonfire Potion on groups'], ['Food', 'Poached Sunscale Salmon'], ['Extra', 'Thistle Tea, Elemental Sharpening Stone']] }),
+        combat: S(MELEE, '30 Dec 2026', 'Fast, simple and built on auto attacks. Blade Flurry and Adrenaline Rush give you two strong windows.',
+          ['Does not depend on bleeds or poisons', 'Best cleave of the three', 'Evasion, Vanish and Feint keep you alive'], ['Downtime between cooldowns', 'Brings little to a raid besides damage'],
+          ['Weapon damage', 'Hit and expertise', 'Agility', 'Crit', 'Strength', 'Stamina'],
+          [['Slice and Dice', '100% of the time, with as few points as possible'], ['Garrote', 'Again after every Vanish'], ['Shank', 'Often, without capping energy'], ['Sinister Strike', 'Your builder. Backstab with daggers'], ['Eviscerate', 'At five points, at four with daggers']],
+          { open: ['Poisons on', 'Blade Flurry', 'Sinister Strike', 'Vanish into Garrote', 'Shank', 'Slice and Dice', 'Adrenaline Rush', 'Cold Blood with Eviscerate'],
+            aoe: [['Blade Flurry', 'On two targets, every time it is ready'], ['Slice and Dice', 'Still first']],
+            tips: ['Do not use daggers with the Sinister Strike build.', 'Keep Blade Flurry for a moment with two targets if one is coming.'],
+            use: [['Flask', 'Flask of Natural Accuracy'], ['Elixir', 'Elixir of the Mongoose'], ['Potion', 'Major Frenzy Potion, Dragonfire Potion on groups'], ['Food', 'Poached Sunscale Salmon'], ['Extra', 'Thistle Tea, Elemental Sharpening Stone']] }),
+        subtlety: S(MELEE, '10 Dec 2026', 'A bleed build. Rupture, Garrote and Hemorrhage stay on the target and you dip in and out of stealth.',
+          ['Strong bleeds', 'Best stealth and escapes', 'Hemorrhage helps the raid'], ['Bleeds do nothing to some bosses', 'More buttons than the other two'],
+          ['Weapon damage', 'Expertise and hit', 'Agility', 'Crit', 'Haste', 'Strength'],
+          [['Slice and Dice', '100% of the time'], ['Rupture', 'Keep it up with three points'], ['Garrote', 'Again with Ghostly Strike or Vanish'], ['Death Mark', 'At five points'], ['Shank', 'Often, without capping energy'], ['Hemorrhage', 'Your builder']],
+          { open: ['Poisons on', 'Premeditation', 'Slice and Dice', 'Vanish into Garrote', 'Preparation', 'Death Mark', 'Hemorrhage, Shank, Rupture'],
+            tips: ['If nobody else can, Expose Armor replaces Rupture, not Slice and Dice.', 'Elementals and mechanical enemies do not bleed. Swap to Eviscerate.'],
+            use: [['Flask', 'Flask of Natural Accuracy'], ['Elixir', 'Elixir of the Mongoose'], ['Potion', 'Major Frenzy Potion'], ['Extra', 'Thistle Tea']] })
+      }
+    },
+
+    priest: {
+      races: [['Human', 'Extra spirit, and Divine Grace as a free tank save. Best for healing.'], ['Gnome', 'Contingency Plan protects a tank before the hit.'], ['Night Elf', 'Leads for Shadow on fights around one minute.'], ['Undead', 'Dark Sacrifice for mana, and you heal through fear.'], ['Troll', 'Berserking for one big healing window.']],
+      prof: 'Tailoring first, it is almost required for early gear. Engineering if you play Shadow.',
+      level: { spec: 'Discipline and Holy talents with a wand to 39, Shadow from 40', why: 'Until Shadowform your wand is most of your damage and mana is free. At 40, change your talents and never look back.', order: ['A mana-saving build to 39, with your wand doing the damage', 'New talents at 40: Shadow with Shadowform', 'Shadow Weaving, Darkness and Mind Flay after that'],
+        steps: [[1, 'Smite', 'Then hit with your weapon to save mana'], [4, 'Shadow Word: Pain', 'It now tags enemies instantly'], [5, 'Lesser Magic Wand', 'Made by enchanters. Get one at once'], [6, 'Power Word: Shield', 'Up before every fight'], [13, 'Greater Magic Wand', 'The next step'], [40, 'Shadowform', 'Change your specialization here'], [50, 'Cenarion Aid', 'Gives all rewards, including a wand for the way to 60']] },
+      specs: {
+        discipline: S(HEAL, '16 Dec 2026', 'You prevent damage. Shields cost 60% less and have no cooldown, Penance is your strongest heal, and Power Infusion now buffs you and your target at once.',
+          ['Shields before the hit lands', 'Penance for huge single-target healing', 'Power Infusion for the raid'], ['Spamming big heals drains you', 'No way to move fast', 'Squishy'],
+          ['Healing power', 'Spirit', 'Mana per 5 seconds', 'Intellect', 'Crit', 'Stamina'],
+          [['Power Word: Shield', 'On people who are about to be hit'], ['Penance', 'On cooldown, tank first'], ['Inner Focus with Prayer of Healing', 'When a whole group gets low. It costs no mana'], ['Flash Heal', 'When you are hurt too. Holy Binding heals you for half'], ['Greater Heal, rank 1', 'On targets with Weakened Soul. It shortens the debuff']],
+          { open: ['Fortitude, Spirit, Shadow Protection and Inner Fire', 'Fear Ward on the tank', 'Agree who gets Power Infusion', 'Shield the tank after the first hit, not before'],
+            tips: ['Do not put Renew up before the pull. The ticks bring enemies to you.', 'Start a heal and cancel it if nobody needs it. That is how you stay out of the five-second rule.', 'Never cast Power Infusion on yourself. You get it anyway.'],
+            use: [['Flask', 'Flask of Distilled Wisdom, or Natural Swiftness in the Hyjal raids'], ['Elixirs', "Greater Cleric's, Greater Mageblood"], ['Potion', 'Major Mana Potion'], ['Drink', "Sage's Tea"]] }),
+        holy: S(HEAL, '16 Dec 2026', 'Keep Prayer of Mending bouncing, switch between spells for Litany of Light, and use low ranks to save mana.',
+          ['Strong at every kind of healing', 'Half of your mana regeneration works in combat', 'Fear Ward, Spirit, Fortitude and dispels'], ['High ranks empty your mana quickly', 'No way to move fast', 'Squishy'],
+          ['Healing power', 'Spirit', 'Mana per 5 seconds', 'Intellect', 'Stamina', 'Crit'],
+          [['Prayer of Mending', 'Every 10 seconds on the tank. Your best spell'], ['Power Word: Shield', 'Before damage you know is coming'], ['Inner Focus with Prayer of Healing', 'For a hurt group, at no mana cost'], ['Flash Heal', 'When you need healing as well'], ['Greater Heal, rank 1', 'Mix it with Renew to keep Inspiration up']],
+          { open: ['All buffs and Inner Fire', 'Fear Ward on the tank', 'Prayer of Mending 2 seconds before the pull'],
+            tips: ['In a five-player group every bounce of Prayer of Mending hits one of your friends.', 'Do not cast Renew before the pull.', 'Alternate two spells. Repeating one wastes Litany of Light.'],
+            use: [['Flask', 'Flask of Distilled Wisdom, or Natural Swiftness in the Hyjal raids'], ['Elixirs', "Greater Cleric's, Greater Mageblood"], ['Potion', 'Major Mana Potion'], ['Drink', "Sage's Tea"]] }),
+        shadow: S(CAST, '4 Dec 2026', 'Two damage-over-time spells, two spells on cooldown and Mind Flay in between. You also bring the best buffs in the game.',
+          ['Fortitude, Spirit, Shadow Protection and Fear Ward', 'Dark Inspiration gives your party mana', 'Damages several targets at once'], ['Moving costs you a lot', 'Damage may be on the low side'],
+          ['Hit to the cap', 'Spell damage', 'Crit', 'Intellect', 'Spirit'],
+          [['Shadow Word: Pain', 'Refresh in the last 3 seconds'], ['Devouring Plague', 'On cooldown'], ['Mind Blast', 'On cooldown'], ['Shadow Word: Death', 'On cooldown'], ['Mind Flay', 'Filler']],
+          { open: ['Mind Blast just before the pull, if threat allows'],
+            aoe: [['Shadow Word: Pain', 'On every target that will live'], ['Devouring Plague', 'On the one that dies first, so it spreads'], ['Mind Blast', 'On cooldown']],
+            tips: ['Enemies about to die get Mind Blast and Death, not a new dot.', 'You can shield people without leaving Shadowform.'],
+            use: [['Flask', 'Flask of Supreme Power'], ['Elixirs', 'Shadow Power, Greater Arcane, Greater Mageblood'], ['Potion', 'Major Spellblasting Potion'], ['Emergency', 'Major Mana Potion']] })
+      }
+    },
+
+    shaman: {
+      races: [['Orc', 'Blood Fury with your big cooldown. Best on short fights.'], ['Troll', 'Berserking, same idea.'], ['Skyborne', '2% haste. Ahead on long fights. Horde only.'], ['Tauren', 'More health and a stun.'], ['Dwarf', 'The only Alliance choice. 1% hit.']],
+      prof: 'Enchanting early for the Polished Driftwood Icon, then Leatherworking or Alchemy with the matching gathering skill.',
+      level: { spec: 'Enhancement', why: 'You hit hard, heal yourself and turn into a wolf at 20. The strongest leveling build of the class.', order: ['Thundering Strikes', 'Stormstrike at 25', 'Improved Ghost Wolf right after it, for an instant wolf', 'Flurry and Maelstrom Weapon'],
+        steps: [[4, 'Earth Totem', 'Class quest'], [10, 'Searing Totem', 'Class quest. Drop it in every fight'], [16, 'Ironforge Greathammer', 'Alliance, from Hall of Thanes'], [20, 'Ghost Wolf and Water Totem', '40% speed until your mount'], [25, 'Stormstrike', 'The fun starts'], [30, 'Air Totem and Rage of the Storm', 'Windfury Totem, and a class weapon']] },
+      specs: {
+        elemental: S(CAST, '8 Dec 2026', 'Flame Shock, then Lightning Bolt until something dies. Fire Nova gives you real group damage in Forever.',
+          ['Strong on groups', 'Totems for the whole party', 'Simple on one target'], ['Mana runs out', 'High threat'],
+          ['Spell hit to 17%', 'Spell power', 'Haste', 'Crit', 'Intellect', 'Mana per 5 seconds'],
+          [['Totems', 'Searing Totem and what the group needs, before the pull'], ['Flame Shock', 'Refresh as it ends'], ['Lightning Mastery', 'With your racial'], ['Chain Lightning', 'During Lightning Mastery'], ['Lightning Bolt', 'Filler']],
+          { aoe: [['Magma Totem', 'First'], ['Fire Nova', 'On cooldown'], ['Lightning Mastery', 'Then spam Chain Lightning'], ['Chain Lightning', 'On cooldown']],
+            tips: ['Chain Lightning on cooldown is more damage, but you cannot pay for it on a long fight.', 'Give the tank a few seconds. Your threat is high.'],
+            use: [['Flask', 'Flask of Supreme Power'], ['Elixirs', 'Nature Power, Greater Arcane, the Owl'], ['Potion', 'Major Spellblasting Potion'], ['Food', 'Nightfin Soup'], ['Oil', 'Brilliant Wizard Oil']] }),
+        enhancement: S(MELEE, '3 Dec 2026', 'A two-hander, Stormstrike on cooldown and an instant Lightning Bolt every time Maelstrom Weapon reaches five stacks.',
+          ['High burst', 'Mixes melee and spells', 'Windfury and Strength for the group'], ['Mana trouble', 'Depends heavily on the weapon', 'Every second away from the target hurts'],
+          ['Hit past 8%, up to 17%', 'Strength', 'Intellect', 'Crit and agility', 'Spirit and mana per 5 seconds'],
+          [['Totems', 'Strength of Earth, Grace of Air, and a fire totem'], ['Flame Shock', 'Keep it up'], ['Stormstrike', 'On cooldown'], ['Lightning Bolt', 'At five stacks of Maelstrom Weapon'], ['Earth Shock', 'Between'], ['Fire Nova', 'When nothing else is ready']],
+          { aoe: [['Fire Nova', 'Before Stormstrike, on cooldown'], ['Magma Totem', 'In place of Searing Totem']],
+            tips: ['Never cast Lightning Bolt below five stacks in a fight. It stops your swings.', 'Your best upgrade is always a slower, bigger weapon.', 'Use Rage of the Farseer when you can stay on the target for all of it.'],
+            use: [['Flask', 'Flask of Supreme Power'], ['Elixirs', 'Grizzly, Mongoose, Greater Strength'], ['Potion', 'Major Spellblasting Potion']] }),
+        restoration: S(HEAL, '3 Dec 2026', 'Riptide on whoever keeps taking damage, Chain Heal through them, and the right rank of Healing Wave for the tank.',
+          ['The best group healing', 'Totems that lift the whole party', 'Fits any group'], ['Long casts', 'Weak alone'],
+          ['Healing power', 'Crit', 'Intellect', 'Mana per 5 seconds', 'Spirit'],
+          [['Totems', 'Always the best set for the fight'], ['Riptide', 'On the tank or anyone under steady damage'], ['Chain Heal', 'Start on a target with Riptide'], ['Healing Wave', 'Match the rank to the damage'], ['Lesser Healing Wave', 'When it has to be fast']],
+          { tips: ['Cast Healing Wave rank 2 or 3 on the tank until Ancestral Healing procs. The armor is worth it.', "Nature's Swiftness is your panic button, with a full Healing Wave or Chain Heal.", 'Fire Resistance Totem beats any other in fire-heavy fights.'],
+            use: [['Flask', 'Flask of Distilled Wisdom'], ['Elixirs', "Greater Cleric's, Greater Mageblood, Sages"], ['Potion', "Major Mender's Potion"]] })
+      }
+    },
+
+    mage: {
+      races: [['Skyborne', '2% haste. Best for Arcane and Frost. Alliance only.'], ['Gnome', 'More intellect and Eureka! for burst.'], ['Human', '1% crit. Best for Fire.'], ['Orc', 'Blood Fury. New for mages.'], ['Troll', 'Berserking.'], ['Undead', 'Steady damage and breaks fear.']],
+      prof: 'Tailoring with Enchanting: cloth gear without a gathering skill, plus staves and enchants. Or Herbalism with Alchemy for potions.',
+      level: { spec: 'Frost', why: 'Freeze, step back, Ice Lance. It is safer than anything else and kills groups later.', order: ['Improved Frostbolt', 'Precision', 'Frostbite, then Ice Lance', 'Three points in Ice Shards', 'Fingers of Frost and Shatter'],
+        steps: [[4, 'Conjure Water, Frostbolt', 'Never buy a drink again'], [8, 'Polymorph', 'One enemy less in every pull'], [10, 'Frost Nova', 'Freeze, walk away, cast'], [14, 'Arcane Explosion', 'First group damage'], [20, 'Blizzard, Blink, teleports, Ice Lance', 'The biggest level of the class'], [40, 'Ice Barrier', 'Cast it before every fight']] },
+      specs: {
+        arcane: S(CAST, '2 Dec 2026', 'Build Arcane Blast to four stacks, then spend it on Arcane Wrath or a big Pyroblast. Arcane Power turns that into the highest burst of the class.',
+          ['Huge burst', 'Good damage between bursts', 'Rewards practice'], ['Eats mana', 'You stand still for nearly every cast', 'Weaker defense than Frost'],
+          ['Hit to 17%', 'Spell damage', 'Crit', 'Spell pierce', 'Haste', 'Intellect'],
+          [['Arcane Power', 'When mana is high and spells are ready'], ['Pyroblast', 'At three Heating Up and four Arcane Blast'], ['Fire Blast', 'To build Heating Up'], ['Arcane Missiles', 'Only with Missile Barrage'], ['Arcane Wrath', 'At four Arcane Blast. Presence of Mind makes it instant'], ['Arcane Blast', 'Filler while mana lasts'], ['Wand', 'When it does not']],
+          { aoe: [['Arcane Explosion', 'Spam it'], ['Flamestrike', 'Before the pull, if the tank is ready for it']],
+            tips: ['The pure Arcane build drops Pyroblast and is easier to learn.', 'Evocation below 15% mana, and only with more than 20 seconds left.', 'Use Mana Ruby early so it is ready again.'],
+            use: [['Potion', 'Major Spellblasting Potion'], ['Mana', 'Mana Ruby, Major Mana Potion'], ['Weapon enchant', 'Spellblasting on staves, Revelation on one-handers']] }),
+        fire: S(CAST, '2 Dec 2026', 'Keep five stacks of Fire Vulnerability with Scorch, collect three Heating Up and release Pyroblast. Ignite keeps burning while you move.',
+          ['The highest damage when it goes well', 'Combustion gives burst on demand', 'Ignite works through downtime'], ['Needs crit from gear', 'Bad at changing targets', 'Fewest defensive tools'],
+          ['Hit to 17%', 'Spell damage', 'Crit', 'Haste', 'Spell pierce', 'Intellect'],
+          [['Scorch', 'To five stacks, refresh in the last 5 seconds'], ['Combustion', 'At five stacks, with potion and racial'], ['Pyroblast', 'At three stacks of Heating Up'], ['Fire Blast', 'On cooldown'], ['Arcane Missiles', 'With Missile Barrage'], ['Fireball', 'Filler']],
+          { tips: ['With the Arcane mix, keep one stack of Arcane Blast running.', 'The Frostfire build adds Shatter: use Fire Blast and Frostfire Bolt on Fingers of Frost.', 'Out of mana? Scorch rank 1 keeps the debuff up for almost nothing.'],
+            use: [['Potion', 'Major Spellblasting Potion'], ['Mana', 'Mana Ruby below 80%, Evocation below 10%'], ['Weapon enchant', 'Spellblasting on staves, Revelation on one-handers']] }),
+        frost: S(CAST, '2 Dec 2026', 'Frostbolt until Fingers of Frost, then Ice Lance. In groups you freeze everything and it never reaches you.',
+          ['Best control and kiting', 'Ice Lance works while moving', 'Ice Block and Ice Barrier'], ['Average damage without procs', 'Enemies that resist frost', 'Usually behind Fire and Arcane'],
+          ['Hit to 17%', 'Spell damage', 'Crit', 'Haste', 'Intellect', 'Spell pierce'],
+          [['Ice Barrier', 'Keep it up'], ['Ice Lance', 'With Fingers of Frost or on a frozen target'], ['Cone of Cold', "At five stacks of Winter's Chill"], ['Arcane Missiles', 'With Missile Barrage, if you took it'], ['Frostbolt', 'Filler']],
+          { aoe: [['Flamestrike', 'If the tank has them'], ['Blizzard', 'Main spell'], ['Cone of Cold', 'When they come close'], ['Frost Nova', 'Then step back'], ['Arcane Explosion', 'To finish']],
+            tips: ['Wait for two Fingers of Frost, or use one while a Frostbolt is still flying.', 'Mana Ruby below 80%, Evocation below 20%.'],
+            use: [['Potion', 'Major Spellblasting Potion'], ['Mana', 'Mana Ruby, Major Mana Potion'], ['Weapon enchant', 'Spellblasting on staves, Revelation on one-handers']] })
+      }
+    },
+
+    warlock: {
+      races: [['Human', '1% crit, and spirit that helps Life Tap. Best on Alliance.'], ['Gnome', 'More intellect. A little behind.'], ['Orc', 'Slightly ahead on Horde, with burst.'], ['Undead', 'Almost equal and steadier.'], ['Troll', 'New for warlocks. Third on Horde.']],
+      prof: 'Tailoring with Enchanting while leveling: wands and robes for free. Engineering in place of Enchanting at 60.',
+      level: { spec: 'Affliction', why: 'Instant Corruption tags everything, Life Tap means no drinking, and your Voidwalker holds one enemy while the next one dies.', order: ['Four points in Suppression: you never miss equal levels', 'Improved Corruption', 'One point in Improved Life Tap', 'Pandemic, since dots can crit now', 'Fel Concentration and Nightfall', 'Siphon Life'],
+        steps: [[4, 'Corruption', 'On every enemy'], [6, 'Life Tap', 'Health is your second mana bar'], [8, 'Bane of Agony', 'Instant, great for tagging'], [10, 'Voidwalker and Healthstone', 'Do the quest at once. Undercity is safer than Skull Rock'], [14, 'Drain Life', 'Fight and heal together'], [20, 'Rain of Fire, summoning', 'Every group wants you now'], [30, 'Siphon Life, Felhunter', 'More sustain'], [40, 'Felsteed', 'Free with riding']] },
+      specs: {
+        affliction: S(CAST, '29 Nov 2026', 'Keep every dot running to its last tick, use Nightfall for instant Shadow Bolts and fill with Shadow Bolt or Wrack.',
+          ['Several targets that do not stand together', 'Soulstone, Healthstone and curses', 'Easy mana with Life Tap'], ['No way to move fast', 'Needs the pet', 'Slow to start'],
+          ['Hit to 17%', 'Spell damage', 'Spell pierce', 'Crit', 'Intellect', 'Haste'],
+          [['Your curse', 'Agree with other warlocks'], ['Shadow Bolt', 'Instantly, on Nightfall'], ['Bane of Agony', 'With Amplify Curse'], ['Corruption', 'Let it finish before you renew it'], ['Siphon Life', 'Same rule'], ['Immolate', 'Same rule'], ['Shadow Bolt or Wrack', 'Filler'], ['Life Tap', 'Below 30% mana']],
+          { open: ['Succubus or Incubus out', 'Greater Spellstone on the weapon', 'Soulstone on a healer, Healthstone in the bag'],
+            tips: ['Renewing a dot early throws away ticks. There is no bonus for overlap.', 'Do not Life Tap in the last minute if you will not use the mana.', 'Move your demon yourself. It likes to stand in fire.'],
+            use: [['Flask', 'Flask of Natural Aggression in the Hyjal raids, Supreme Power elsewhere'], ['Elixirs', 'Shadow Power, Greater Arcane'], ['Potion', 'Major Spellblasting Potion'], ['Food', 'Baked Salmon or Lobster Stew'], ['Extra', 'Demonic Rune']] }),
+        demonology: S(CAST, '29 Nov 2026', 'Your demon does a big part of the damage. You keep Bane of Doom and Immolate up and finish enemies with Soul Fire.',
+          ['Very tanky with Soul Link', 'Real execute damage', 'Easy mana'], ['Without the pet you are half a warlock', 'No way to move fast'],
+          ['Hit to 17%', 'Spell damage', 'Shadow damage', 'Spell pierce', 'Crit', 'Haste'],
+          [['Bane of Doom', 'If it will run its full time'], ['Corruption', 'Keep it up'], ['Immolate', 'Keep it up'], ['Soul Fire', 'On Decimation procs'], ['Searing Pain', 'To apply Demonic Brand'], ['Shadow Bolt', 'Filler in the Shadow build. Searing Pain in the Fire build'], ['Life Tap', 'Below 30% mana']],
+          { open: ['Sacrifice one demon, summon the other', 'Soul Link and Demon Armor', 'Soul Fire before the pull, timed to land with it'],
+            tips: ['The execute build swaps to an Imp at 35% with Fel Domination.', 'Dead demon, dead damage. Heal it.'],
+            use: [['Flask', 'Flask of Natural Aggression in the Hyjal raids, Supreme Power elsewhere'], ['Elixirs', 'Shadow Power or Fire Power, Greater Arcane'], ['Potion', 'Major Spellblasting Potion'], ['Food', 'Baked Salmon or Lobster Stew'], ['Extra', 'Demonic Rune']] }),
+        destruction: S(CAST, '29 Nov 2026', 'Everything depends on Immolate. With it active, Incinerate, Conflagrate and Shadowburn do the rest.',
+          ['Excellent on groups with Hellfire and Rain of Fire', 'Bane of Havoc copies damage to a second target', 'Easy mana'], ['Needs many Soul Shards', 'No way to move fast', 'Two-target play feels clumsy at first'],
+          ['Hit to 17%', 'Spell pierce', 'Spell damage', 'Haste', 'Fire damage', 'Crit'],
+          [['Your curse', 'Agree with other warlocks'], ['Bane of Doom', 'If it will run its full time, else Agony'], ['Immolate', 'Never let it drop'], ['Corruption', 'Keep it up'], ['Conflagrate', 'While Immolate is active'], ['Shadowburn', 'On cooldown'], ['Incinerate', 'Filler, only with Immolate up']],
+          { open: ['Greater Firestone on the weapon', 'Incinerate from range so it lands with the pull', 'Send the pet', 'Immolate'],
+            aoe: [['Bane of Havoc', 'On the second target, or the toughest one'], ['Corruption', 'On up to ten targets that live 15 seconds'], ['Rain of Fire', 'Then Hellfire if you have a healer']],
+            tips: ['Farm shards before the raid, not during it.', 'If Immolate falls off, everything after it is weaker. Refresh it first.'],
+            use: [['Flask', 'Flask of Natural Aggression in the Hyjal raids, Supreme Power elsewhere'], ['Elixirs', 'Greater Arcane, Fire Power'], ['Potion', 'Major Spellblasting Potion'], ['Food', 'Baked Salmon or Lobster Stew'], ['Extra', 'Demonic Rune']] })
+      }
+    },
+
+    druid: {
+      races: [['Night Elf', "Elune's Light for burst. Best Alliance choice."], ['Tauren', '5% health and War Stomp. Best for bears.'], ['Skyborne', '2% haste, and more damage to elementals. Both factions.']],
+      prof: 'Leatherworking and Skinning. Enchanting makes the best idol for cats later.',
+      level: { spec: 'Feral', why: 'Cat for damage, bear for trouble, and your mana is free for healing. You can heal dungeons in the same talents with a second set of gear.', order: ['Ferocity', 'Feline Swiftness', 'Savage Fury and Shredding Attacks', 'Feral Charge', 'Leader of the Pack'],
+        steps: [[10, 'Bear Form', 'Do the class quest the minute you can'], [14, 'Cure Poison', 'Class quest'], [16, 'Aquatic Form', 'Class quest'], [20, 'Cat Form', 'The real start. Now from a quest'], [30, 'Travel Form', '40% speed, from the trainer'], [40, 'Dire Bear Form', 'From the trainer, with your mount']] },
+      specs: {
+        balance: S(CAST, '23 Dec 2026', 'Two dots, Wrath until Eclipse, then Starfire. Calm, cheap on mana and useful to everyone.',
+          ['Hardly ever out of mana', 'Rebirth, Innervate and Mark of the Wild', 'Can heal in an emergency'], ['No interrupt', 'Little control', 'Standing still most of the time'],
+          ['Spell pierce', 'Hit to 17%', 'Spell damage', 'Haste', 'Crit', 'Arcane and nature damage'],
+          [['Moonfire', 'If it is not on the target'], ['Insect Swarm', 'If it is not on the target'], ['Starfire', 'With Eclipse'], ['Wrath', 'Filler, and to trigger Eclipse']],
+          { open: ['Wrath twice, 3 seconds before the pull'],
+            aoe: [['Two or three targets', 'Both dots on all, the rest on the main one'], ['Four or five', 'Dots on all, then Hurricane'], ['Six or more', 'Only Hurricane']],
+            tips: ['On long fights cast Starfire only with Omen of Clarity. You lose about 10% damage and never run dry.', 'Save mana for Rebirth.'],
+            use: [['Flask', 'Flask of Supreme Power'], ['Elixirs', 'The Owl, Greater Arcane, Nature Power'], ['Potion', 'Major Spellblasting Potion'], ['Groups', 'Caustic Smog Potion from range, Dragonfire in melee']] }),
+        'feral-cat': S(MELEE, '2 Dec 2026', 'Bleeds first, then everything else into Shred. Shifting Power and pooled energy decide how good you are.',
+          ['Strong on one target', 'Can tank in the same fight', 'Rebirth and Innervate'], ['Little cleave', 'Slightly behind pure damage classes', 'Three resources to watch'],
+          ['Weapon damage', 'Strength and agility', 'Hit to 8%', 'Expertise to 6.5%', 'Haste', 'Spirit'],
+          [['Faerie Fire', 'Keep it up'], ['Rip', 'At five points. Four is better than a gap'], ['Ferocious Bite', 'With four or five points and lots of energy, while Rip has 3 seconds left'], ['Shifting Power', 'Below 55 energy'], ['Shred', 'At once on Omen of Clarity'], ['Rake', 'Never overwrite one that is still running'], ['Shred', 'With all other energy']],
+          { aoe: [['Rake', 'On as many targets as you can'], ['Rip', 'On the one that matters'], ['Shifting Power', 'Below 55 energy']],
+            tips: ['Never stand in front. You get cleaved and speed up the boss.', 'Bite at 70 energy with five points, 75 with four. Less with Clearcasting.', 'Cannot get behind? Use Claw.'],
+            use: [['Food', 'Steaming Stag Steak or Swiftstrike Steak'], ['Elixirs', 'Grizzly, Mongoose, the Owl'], ['Attack power', 'Juju Might'], ['Weapon', 'Dense Sharpening Stone or Weightstone']] }),
+        'feral-bear': S(TANK, '11 Dec 2026', 'Primal Bite on cooldown, five stacks of Lacerate and Maul with spare rage. It plays like a bear from later expansions.',
+          ['Strong on one target', 'Flexible: cat when you are not tanking', 'Easy to learn'], ['Takes more damage than shield tanks', 'Weaker cooldowns', 'Best with several gear sets'],
+          ['Defense', 'Stamina', 'Expertise', 'Hit to 8%', 'Strength', 'Agility'],
+          [['Lacerate', 'First, if five stacks are about to fall off'], ['Faerie Fire', 'If it is missing'], ['Primal Bite', 'On cooldown'], ['Demoralizing Roar', 'If it is missing'], ['Lacerate', 'Filler'], ['Maul', 'Above 35 rage']],
+          { open: ['Enrage 10 seconds before the pull', 'Maul queued', 'Faerie Fire', 'Charge'],
+            aoe: [['Primal Bite', 'On cooldown'], ['Demoralizing Roar', 'On all'], ['Lacerate', 'Change targets between casts'], ['Maul', 'Above 35 rage']],
+            tips: ['Armor from armor kits is multiplied in bear form right now. It may be a bug, so do not build everything on it.', 'Greater Stoneshield Potion is worth more than any flask.'],
+            use: [['Potion', 'Greater Stoneshield Potion'], ['Flask', 'Flask of the Titans'], ['Elixirs', 'Phalanx, Mongoose or Cunning'], ['Food', 'Savory Turtle Stew'], ['Emergency', 'Major Healthstone']] }),
+        restoration: S(HEAL, '13 Dec 2026', 'You heal before the damage arrives. Rejuvenation spreads, Regrowth and Swiftmend react, and Omen of Clarity pays for the big spells.',
+          ['Heals while moving', 'Rebirth, Innervate and Mark of the Wild', 'Easy to learn, hard to kill'], ['Mana on long fights', 'Cannot remove magic or disease'],
+          ['Healing power', 'Intellect', 'Spirit', 'Mana per 5 seconds', 'Crit', 'Haste'],
+          [['Rejuvenation', 'On everyone who is about to be hit'], ['Regrowth', 'Fast healing on one person'], ['Swiftmend', 'Emergency, on a target with your heal over time'], ['Wild Growth', 'With Omen of Clarity'], ['Tranquility', 'When the whole group is in danger'], ['Healing Touch', "Only with Nature's Swiftness"]],
+          { tips: ['Cast Wrath rank 1 in quiet moments to fish for Omen of Clarity.', 'Spend Omen on the most expensive spell you have.', 'Lower ranks of Rejuvenation for light damage, the top rank for the tank.'],
+            use: [['Flask', 'Flask of Distilled Wisdom'], ['Elixirs', "Greater Cleric's, Greater Mageblood, Sages"], ['Potion', 'Major Mana Potion, Major Rejuvenation Potion'], ['Drink', "Sage's Tea"], ['Oil', 'Lesser Mana Oil']] })
+      }
+    }
+  };
+
+  // What the slot letters in gear sources mean, for filters
+  FA.sources = { d: 'Dungeon', c: 'Crafted', q: 'Quest', v: 'Vendor', w: 'World drop' };
+}

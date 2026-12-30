@@ -67,7 +67,7 @@
 
   // ---------- raids, classes, countdown ----------
   document.querySelectorAll('[data-raid]').forEach(s => s.innerHTML = FA.raidArt[s.dataset.raid]);
-  $('wall').innerHTML = classes.map(c => `<a href="${c.page || '#'}" ${c.page ? '' : `data-soon="The ${c.name} guide"`} style="--c:${c.color}"><strong>${c.name}</strong>${c.specs.map(s => `<span>${s}</span>`).join('')}${FA.icon(c.id)}</a>`).join('');
+  $('wall').innerHTML = classes.map(c => `<a href="class.html#${c.id}" style="--c:${c.color}"><strong>${c.name}</strong>${c.specs.map(s => `<span>${s}</span>`).join('')}${FA.icon(c.id)}</a>`).join('');
   const now = new Date(), days = Math.round((new Date(2027, 1, 4) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
   $('days').textContent = days > 1 ? `${days} days to go` : days === 1 ? 'Tomorrow' : days === 0 ? 'Today' : 'Live now';
 }

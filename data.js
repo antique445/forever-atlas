@@ -3,14 +3,14 @@
 window.FA = {
   classes: [
     { id: 'warrior', name: 'Warrior', color: '#c69b6d', specs: ['Arms', 'Fury', 'Protection'] },
-    { id: 'paladin', name: 'Paladin', color: '#f48cba', specs: ['Holy', 'Protection', 'Retribution'], page: 'paladin.html' },
+    { id: 'paladin', name: 'Paladin', color: '#f48cba', specs: ['Holy', 'Protection', 'Retribution'] },
     { id: 'hunter', name: 'Hunter', color: '#aad372', specs: ['Beast Mastery', 'Marksmanship', 'Survival'] },
     { id: 'rogue', name: 'Rogue', color: '#fff468', specs: ['Assassination', 'Combat', 'Subtlety'] },
     { id: 'priest', name: 'Priest', color: '#f6f5ef', specs: ['Discipline', 'Holy', 'Shadow'] },
     { id: 'shaman', name: 'Shaman', color: '#3d97f5', specs: ['Elemental', 'Enhancement', 'Restoration'] },
     { id: 'mage', name: 'Mage', color: '#3fc7eb', specs: ['Arcane', 'Fire', 'Frost'] },
     { id: 'warlock', name: 'Warlock', color: '#9c9df5', specs: ['Affliction', 'Demonology', 'Destruction'] },
-    { id: 'druid', name: 'Druid', color: '#ff8a26', specs: ['Balance', 'Feral', 'Restoration'] }
+    { id: 'druid', name: 'Druid', color: '#ff8a26', specs: ['Balance', 'Feral cat', 'Feral bear', 'Restoration'] }
   ],
 
   // at = pin on the map (see places)
