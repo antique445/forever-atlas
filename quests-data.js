@@ -644,3 +644,6 @@
     druid: [[10, 'Bear Form', 'Heeding the Call'], [14, 'Cure Poison', 'Lessons Anew'], [16, 'Aquatic Form', ''], [20, 'Cat Form', 'The Great Cat Spirit, new'], [50, 'Torwa Pathfinder', 'Choice of three rewards']]
   };
 }
+
+// icon for each questline
+FA.questPic = { onyxia: 'inv_jewelry_talisman_11', seal: 'inv_jewelry_ring_01', skeleton: 'inv_misc_key_11', shadowforge: 'inv_misc_key_08', brooch: 'item_icecrownnecklaced', tier05: 'inv_helmet_06', fordring: 'inv_jewelry_talisman_07', kharan: 'inv_jewelry_ring_05', linken: 'inv_weapon_shortblade_10', hyjal: 'inv_letter_15', darrowshire: 'inv_misc_book_04', barov: 'inv_misc_bell_01', sleepingbag: 'inv_fabric_linen_01', defias: 'inv_chest_leather_03', fang: 'inv_weapon_glave_01', cortello: 'inv_misc_bag_10', diplomat: 'inv_jewelry_ring_15', charger: 'ability_mount_charger', dreadsteed: 'ability_mount_dreadsteed', ruins: 'inv_misc_bone_humanskull_01', excavation: 'inv_misc_monsterclaw_04', dalaran: 'inv_misc_key_14', drowned: 'inv_misc_gem_pearl_04', kroldok: 'inv_misc_key_03', alcaz: 'inv_box_01', blackmaw: 'inv_jewelry_ring_03', shaper: 'inv_misc_eye_01' };

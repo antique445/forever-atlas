@@ -45,29 +45,27 @@
     <rect y="${G}" width="${W}" height="140" fill="url(#soil)"/><path d="M0 ${G}H${W}" stroke="#0b202b" stroke-width="4"/>
     <path d="${Array.from({ length: 60 }, (_, i) => `M${X(i + 1)} ${G}v${i % 10 ? 7 : 0}`).join('')}" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`;
 
-  // ---------- dungeon signs, packed into rows ----------
+  // ---------- the gate of every dungeon stands where you can first enter it ----------
   const ends = [];
   $('signs').innerHTML = dungeons.map(d => {
-    let row = ends.findIndex(e => e < d.lo); if (row < 0) row = ends.length;
-    ends[row] = d.hi;
-    const n = d.hi - d.lo + 1;
-    return `<a class="sign ${d.isNew ? 'fresh' : ''}" data-lo="${d.lo}" data-hi="${d.hi}" style="--lo:${d.lo};--n:${n};--row:${row}" title="${d.name}, ${d.zone}, level ${d.lo} to ${d.hi}" href="${d.page || '#'}" ${d.page ? '' : `data-soon="The ${d.name.replace(/^The /, '')} guide"`}><span>${d.name}</span>${n > 4 ? `<small>${d.lo}–${d.hi}</small>` : ''}</a>`;
+    let row = ends.findIndex(e => e <= d.lo); if (row < 0) row = ends.length;
+    ends[row] = d.lo + 2.4;
+    return `<a class="gatepost" data-lo="${d.lo}" data-hi="${d.hi}" style="--lo:${d.lo};--row:${row}" href="${d.page}"><svg viewBox="0 230 700 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${FA.gate(d.id)}</svg><b>${d.lo}</b><strong>${d.name.replace(/^.*Monastery: /, 'SM ').replace(/^Dire Maul: (\w+).*/, 'DM $1').replace(/^Stratholme: /, 'Strat ').replace('Blackrock Spire', 'Spire').replace('Excavation Site: ', 'Excavation ')}</strong></a>`;
   }).join('');
+  $('road').style.setProperty('--rows', ends.length);
 
   FA.road = me => {
     $('you').style.setProperty('--at', me.lvl);
-    document.querySelectorAll('.sign').forEach(s => s.classList.toggle('on', s.dataset.lo <= me.lvl && me.lvl <= s.dataset.hi));
-    $('soils').innerHTML = [0, 1, 2, 3, 4, 5].map(t => {
-      const here = zones.filter(z => z[3] && (!z[5] || z[5] === me.side) && Math.ceil((z[3] + z[4]) / 20) === t + 1).sort((a, b) => a[3] - b[3]);
-      return `<div class="soil" style="--lo:${t * 10 + 1}"><b>${t * 10 + 1}</b>${here.map(z => `<span>${z[0]} <small>${z[3]}–${z[4]}</small></span>`).join(', ')}</div>`;
-    }).join('');
+    document.querySelectorAll('.gatepost').forEach(s => s.classList.toggle('on', s.dataset.lo <= me.lvl && me.lvl <= s.dataset.hi));
+    const goal = { 1: 'Pick two professions', 11: 'First dungeons. Sleeping bag at 14', 21: 'Class quests at 20', 31: 'First mount at 40', 41: 'Keys for later dungeons', 51: 'Epic mount and raids at 60' };
+    $('soils').innerHTML = [1, 11, 21, 31, 41, 51].map(t => `<div class="soil" style="--lo:${t}"><b>${t}</b><span>${goal[t]}</span></div>`).join('');
   };
   const jump = () => FA.move($('road').offsetLeft + X(+$('lvl').value) - FA.strip.clientWidth / 2);
   document.querySelectorAll('.jump').forEach(b => b.addEventListener('click', jump));
 
   // ---------- raids, classes, countdown ----------
   document.querySelectorAll('[data-raid]').forEach(s => s.innerHTML = FA.raidArt[s.dataset.raid]);
-  $('wall').innerHTML = classes.map(c => `<a href="class.html#${c.id}" style="--c:${c.color}"><svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${FA.heroScene(c.id)}</svg><div><strong>${c.name}</strong>${c.specs.map(s => `<span>${s}</span>`).join('')}</div></a>`).join('');
+  $('wall').innerHTML = classes.map(c => `<a href="class.html#${c.id}" style="--c:${c.color}"><svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${FA.heroScene(c.id)}</svg><div>${FA.crest(c.id, 60)}<strong>${c.name}</strong>${c.specs.map(s => `<span>${s}</span>`).join('')}</div></a>`).join('');
   const now = new Date(), days = Math.round((new Date(2027, 1, 4) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
   $('days').textContent = days > 1 ? `${days} days to go` : days === 1 ? 'Tomorrow' : days === 0 ? 'Today' : 'Live now';
 }

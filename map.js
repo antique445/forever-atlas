@@ -71,7 +71,7 @@
   // ---------- picker ----------
   const saved = FA.store.get('hero', {});
   const me = { cls: saved.cls || 'paladin', side: saved.side || 'A', lvl: saved.lvl || 28 };
-  $('cls').innerHTML = classes.map(c => `<label style="--c:${c.color}" title="${c.name}"><input type="radio" name="cls" id="c-${c.id}" value="${c.id}" ${c.id === me.cls ? 'checked' : ''}><span>${FA.icon(c.id)}</span><em>${c.name}</em></label>`).join('');
+  $('cls').innerHTML = classes.map(c => `<label style="--c:${c.color}" title="${c.name}"><input type="radio" name="cls" id="c-${c.id}" value="${c.id}" ${c.id === me.cls ? 'checked' : ''}><span>${FA.crest(c.id, 46)}<b>${c.name}</b></span></label>`).join('');
   $(me.side === 'A' ? 'side-a' : 'side-h').checked = true;
   $('lvl').value = me.lvl;
 
@@ -83,13 +83,13 @@
     document.querySelectorAll('.pin').forEach(p => { const d = dungeons.find(d => d.at === p.dataset.p && d.lo <= L && L <= d.hi); p.classList.toggle('on', !!d); if (d) p.setAttribute('href', d.page); });
     $('lvl').style.setProperty('--p', (L - 1) / 59 * 100 + '%');
     document.querySelectorAll('.lvl').forEach(e => e.textContent = L);
-    FA.road(me); FA.store.set('hero', me);
+    FA.stage(me); FA.today(me); FA.road(me); FA.store.set('hero', me);
   };
   const set = n => { me.lvl = Math.min(60, Math.max(1, n)); $('lvl').value = me.lvl; draw(); };
   $('lvl').addEventListener('input', e => set(+e.target.value));
   $('less').addEventListener('click', () => set(me.lvl - 1));
   $('more').addEventListener('click', () => set(me.lvl + 1));
-  $('cls').addEventListener('change', e => { me.cls = e.target.value; draw(); });
+  $('cls').addEventListener('change', e => { me.cls = e.target.value; FA.store.set('spec', me.cls); draw(); });
   document.querySelectorAll('[name=side]').forEach(r => r.addEventListener('change', () => { me.side = r.value; draw(); }));
   draw();
 }

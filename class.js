@@ -23,8 +23,8 @@
   const over = (cls, s, k) => {
     const c = FA.classes.find(x => x.id === cls);
     $('over').innerHTML = `<div class="scenic"><svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${c.name}">${FA.heroScene(cls)}</svg><p class="cap"><strong>${c.name}</strong>${cap(s)}. The guide is to the right.</p></div>
-      <div class="intro"><nav class="faces" aria-label="Class">${FA.classes.map(x => `<a href="#${x.id}" title="${x.name}" style="--c:${x.color}" ${x.id === cls ? 'aria-current="true"' : ''}><svg viewBox="-125 -690 250 250" aria-hidden="true">${FA.hero(x.id)}</svg><span class="sr">${x.name}</span></a>`).join('')}</nav>
-        <h1>${c.name}</h1>
+      <div class="intro"><nav class="faces" aria-label="Class">${FA.classes.map(x => `<a href="#${x.id}" title="${x.name}" style="--c:${x.color}" ${x.id === cls ? 'aria-current="true"' : ''}>${FA.crest(x.id, 52)}<span class="sr">${x.name}</span></a>`).join('')}</nav>
+        <h1 class="withicon">${FA.crest(cls, 74)}${c.name}</h1>
         <nav class="speccards" aria-label="Specialization">${Object.entries(FA.know[cls].specs).map(([x, y]) => `<a href="#${cls}-${x}" ${x === s ? 'aria-current="true"' : ''}>${pic(FACE[`${cls}-${x}`], 56)}<strong>${cap(x)}</strong><small>${y.role}</small></a>`).join('')}</nav>
         <p class="how">${k.how}</p>
         <div class="gb"><ul class="yes">${k.good.map(x => `<li>${x}</li>`).join('')}</ul><ul class="no">${k.bad.map(x => `<li>${x}</li>`).join('')}</ul></div>

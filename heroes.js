@@ -140,6 +140,7 @@
   let n = 0;
   // the hero alone, for the character window
   FA.hero = id => { const a = ART[id]; return `<g>${a.back ? a.back() : ''}${body({ ...a.c, shade: a.shade })}${a.front ? a.front() : ''}${hands(a.c)}</g>`; };
+  FA.heroStage = id => { const a = ART[id]; return { land: a.land('st'), ground: a.ground, figure: `<path d="M-3000 750H-1200Q250 738 450 752T2100 750H4000V2600H-3000z" fill="${a.ground}"/>${a.ground2 ? `<path d="M450 752Q700 764 2100 750H4000V2600H450z" fill="${a.ground2}"/>` : ''}<g transform="translate(450 828)"><ellipse cx="30" cy="2" rx="210" ry="26" fill="#000" opacity=".28"/>${a.beside ? a.beside() : ''}${FA.hero(id)}</g>` }; };
   // the whole picture; x moves the hero, so a page can leave room for text
   FA.heroScene = (id, { x = 450, y = 868, s = 1 } = {}) => {
     const a = ART[id], u = `h${id}${n++}`;

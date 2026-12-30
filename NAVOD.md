@@ -70,7 +70,9 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 | Farby sekcií a tried | začiatok časti „a world of its own" v `guide.css` |
 | Obrázky hrdinov (9 tried) | `heroes.js` |
 | Obrázky brán do dungeonov | `gates.js` |
-| Písmo, menu, domovská stránka | `style.css` |
+| Úvod: výber postavy a plán pre level | `home.js` |
+| Rám ako v hre, menu, XP lišta, tlačidlá, písmo | `style.css` |
+| Ikonky v menu | `site.js`, zoznam `NAV` |
 
 **Nová rada** je jeden riadok v `tips.js`, v zozname `tips` pri správnej téme:
 

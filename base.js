@@ -10,4 +10,8 @@
     document.body.dataset.cls = c.id;
     return c;
   };
+
+  // real icons from the game; crest is the icon of a class
+  FA.wow = (name, size, x = '') => `<img src="https://wow.zamimg.com/images/wow/icons/large/${name}.jpg" width="${size}" height="${size}" alt="" ${x}>`;
+  FA.crest = (id, size) => FA.wow('classicon_' + id, size, 'class="crest"');
 }

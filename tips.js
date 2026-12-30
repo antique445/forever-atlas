@@ -43,7 +43,7 @@
       ['The tent is the best one', 'It gives rested experience, up to 5% of a level, again every hour, and it survives death.', G3],
       ['Two Legacy perks help campers', 'Field Guide shortens the wait for the next object. Permanence makes camp buffs last 50% longer.', B]
     ], tall: ['What each profession brings', [['Leatherworking', 'Tent: rested experience'], ['Blacksmithing', 'Sharpening wheel: strength'], ['Mining', 'Lodestone: attack power'], ['Herbalism', 'Incense: intellect'], ['Alchemy', 'Mana well: mana regeneration'], ['Enchanting', 'Lute: all stats and resistances'], ['Fishing', 'Fish bowl: primary stats'], ['First Aid', 'Kit: stamina'], ['Engineering', 'Later on, a repair vendor']], G1] },
-    { id: 'quest', name: 'Questlines', bg: '#d8d0ae', fg: '#0b202b', h: 'How to do long questlines', p: 'Habits that save an evening on every chain in this book.', tips: [
+    { id: 'quest', name: 'Quests', bg: '#d8d0ae', fg: '#0b202b', h: 'How to do long questlines', p: 'Habits that save an evening on every chain in this book.', tips: [
       ['Read the last step first', 'If the end needs a raid key or 20 of something, start on that today.', O],
       ['Buy materials early', `Mooncloth and Arcanite Bars take time to collect, so buy a little every week. ${go('tier05', 'Tier 0.5')} and the ${go('charger', 'Charger')} both want them.`, O],
       ['Talk until the lines repeat', 'Many quests only finish after you click through the whole conversation. Goretooth, Eitrigg, Thrall and Kharan all do this.', G2],
@@ -81,7 +81,7 @@
       ['Skyborne airships', 'From Zephras Isle the Alliance flies to Dalaran, the Horde to Mulgore.', 'Warcraft Wiki'],
       ['Frequent Flier', 'This Legacy perk halves flight prices and makes the birds 20% faster.', B]
     ] },
-    { id: 'gold', name: 'Gold and bags', bg: '#c9a552', fg: '#1d1608', h: 'Gold and bags', p: 'Space is money. Get the free bags first.', tips: [
+    { id: 'gold', name: 'Gold', bg: '#c9a552', fg: '#1d1608', h: 'Gold and bags', p: 'Space is money. Get the free bags first.', tips: [
       ['Free 6-slot bag', 'Every starting zone has a quest for one.', G1],
       ['Free 12-slot bag at 14', `Halfway through the ${go('sleepingbag', 'sleeping bag chain')}.`, G2],
       ['Free 14-slot bag at 37', `The prize for ${go('cortello', "Cortello's Riddle")}.`, G2],
