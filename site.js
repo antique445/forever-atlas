@@ -26,8 +26,8 @@
     ['classes', 'Classes', 'index.html#classes', 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'],
     ['raids', 'Raids', 'index.html#raids', 'M5 19L3 7l5 4 4-7 4 7 5-4-2 12z'],
     ['gear', 'Gear', 'class.html#gear', 'M8 3l4 2 4-2 5 4-3 4v10H6V11L3 7z'],
-    ['', 'Crafting', '', 'M3 8h12c3 0 5-1 6-3v4c-1 3-4 4-6 4v3l3 4H7l3-4v-3C6 13 3 11 3 8z'],
-    ['', 'PvP', '', 'M4 4l13 13M20 4L7 17M4 14l6 6M20 14l-6 6']
+    ['crafting', 'Crafting', 'crafting.html', 'M3 8h12c3 0 5-1 6-3v4c-1 3-4 4-6 4v3l3 4H7l3-4v-3C6 13 3 11 3 8z'],
+    ['pvp', 'PvP', 'pvp.html', 'M4 4l13 13M20 4L7 17M4 14l6 6M20 14l-6 6']
   ];
   $('rail').innerHTML = `<a class="brand" href="index.html" aria-label="Forever Atlas, home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 1l5 19-5 19-5-19z" fill="var(--accent)"/><path d="M1 20l19-3.500L39 20l-19 3.500z" fill="currentColor"/></svg><span>Forever Atlas</span></a>
     <nav aria-label="Main">${NAV.map(n => `<a href="${n[2] || '#'}" ${n[2] ? '' : `data-soon="The ${n[1]} section"`} ${n[0] && n[0] === here ? 'aria-current="true"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n[3]}"/></svg>${n[1]}</a>`).join('')}</nav>
@@ -38,6 +38,8 @@
     ...FA.classes.map(c => ({ n: c.name, s: 'Class', p: `class.html#${c.id}` })),
     ...FA.dungeons.map(d => ({ n: d.name, s: `Dungeon, ${d.lo}–${d.hi}`, p: d.page })),
     ...(FA.quests || []).map(q => ({ n: q.name, s: 'Questline', p: `quests.html#${q.id}` })),
+    ...['Alchemy', 'Blacksmithing', 'Engineering', 'Leatherworking', 'Tailoring', 'Enchanting', 'Herbalism', 'Mining', 'Skinning', 'Cooking', 'First Aid', 'Fishing'].map(n => ({ n, s: 'Profession', p: `crafting.html#${n.toLowerCase().replace(' ', '')}` })),
+    ...['Warsong Gulch', 'Arathi Basin', 'Darkspear Islands', 'Alterac Valley'].map(n => ({ n, s: 'Battleground', p: 'pvp.html#grounds' })),
     ...['Barrow Deeps', 'Hyjal Summit', "Onyxia's Lair"].map(n => ({ n, s: 'Raid' }))
   ];
   const seek = on => { $('finder').hidden = !on; $('seek').setAttribute('aria-expanded', on); if (on) $('search').focus(); };
@@ -128,7 +130,7 @@
       if (link) inside ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current');
     });
   };
-  FA.layout = () => { panels.forEach((p, i) => tabs[i].style.flexGrow = Math.sqrt(p.offsetWidth)); place(); };
+  FA.layout = () => { panels.forEach((p, i) => { tabs[i].hidden = p.hidden; tabs[i].style.flexGrow = Math.sqrt(p.offsetWidth); }); place(); };
   dock.addEventListener('click', e => { const b = e.target.closest('button'); if (b) FA.goTo(b.dataset.to); });
   strip.addEventListener('scroll', place, { passive: true });
   const watch = new ResizeObserver(FA.layout); watch.observe(strip); panels.forEach(p => watch.observe(p));

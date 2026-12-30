@@ -261,9 +261,27 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .wants{display:flex;flex-wrap:wrap;gap:4px 18px}.wants a{color:var(--c);text-decoration:none;font-weight:700}.wants a:hover{text-decoration:underline}
 .best{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:4px}.best a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:15.500px}.best a:hover,.lr a:hover{text-decoration:underline}.best img,.lr img{border-radius:4px;background:#000}
 .lootp{padding-top:0}.lootp .gearbar{padding-inline:0;left:var(--side);max-width:calc(var(--view) - 2*var(--side))}.lootp .gearbar .seg span{padding:4px 10px}
-#lootlist{flex:1;min-height:0;width:min(330px,calc(var(--view) - 2*var(--side)));columns:min(330px,calc(var(--view) - 2*var(--side)));column-fill:auto;column-gap:26px}
+#lootlist,.flowlist{flex:1;min-height:0;width:min(330px,calc(var(--view) - 2*var(--side)));columns:min(330px,calc(var(--view) - 2*var(--side)));column-fill:auto;column-gap:26px}
 .lh{break-after:avoid;break-inside:avoid;padding:12px 0 6px;color:var(--accent);font-size:19px!important}.lh b{display:inline-block;min-width:26px;color:var(--soft)}
 .lr{break-inside:avoid;display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);line-height:1.24;font-size:15.500px}.lr a{font-size:17px;text-decoration:none}.lr p{color:var(--soft)}.lr .st{color:var(--text)}.lr .fx{color:#7fdc8a}.wanted span{color:var(--c);font-weight:700}
 #quests>.qt{width:min(720px,calc(var(--view) - 2*var(--side)))}.qt td:first-child{font-weight:700;color:var(--accent)}.qt .n{text-align:right;padding-right:0}.qt .off{opacity:.5}.qt td span{font-size:14.500px;color:var(--soft)}.qt .sA{color:#7db4ff}.qt .sH{color:#ff8d7a}
 .common{color:var(--text)}.poor{color:var(--soft)}
 .qt .from{display:none}@media(max-width:760px){.qt td:nth-child(3),.qt th:nth-child(3){display:none}.qt .from{display:block}}
+
+/* professions */
+.sheet>.wide{width:min(660px,calc(var(--view) - 2*var(--side)))}.sheet>.wide2{width:min(620px,calc(var(--view) - 2*var(--side)))}
+.crafts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}.crafts button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:0;border-radius:6px;background:#17394a;color:var(--text);padding:9px 12px 9px 9px;line-height:1.2}.crafts button:hover{background:#1f4757}.crafts .on{background:#1f4757;box-shadow:inset 0 0 0 2px var(--accent)}.crafts strong{display:block;font-size:19px}.crafts small{font-size:15px;color:var(--soft)}.crafts img,.mt img{border-radius:4px;background:#000}
+.mt{display:inline-flex;align-items:center;gap:6px;text-decoration:none;vertical-align:middle}.mt:hover{text-decoration:underline}
+.crafting .rank{display:block;border:0;padding:12px 0 6px;font:600 23px/1.1 var(--disp);color:var(--accent);break-after:avoid}.crafting .prep{display:block;padding-left:56px}.mats{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:3px;font-size:16px}.steplist .mats li{display:block;border:0;padding:0}
+.steplist.crafting .mark::before{font-size:19px}
+.buy li{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:10px;padding:4px 0;border-top:1px solid var(--line);line-height:1.2}.buy b{text-align:right}.buy.rec li{grid-template-columns:minmax(0,1fr) auto}
+.wanted a{color:var(--c);font-weight:700;font-size:15.500px!important}
+#conslist{flex:1;min-height:0;width:min(400px,calc(var(--view) - 2*var(--side)));columns:min(400px,calc(var(--view) - 2*var(--side)));column-fill:auto;column-gap:32px}#conslist li{break-inside:avoid;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px;padding:5px 0;border-top:1px solid var(--line);line-height:1.22;font-size:16px}#conslist span{color:var(--soft)}
+[hidden]{display:none!important}
+
+/* PvP */
+.data .n{text-align:right;padding-right:14px;white-space:nowrap}.calc{display:flex;flex-wrap:wrap;gap:10px 16px}.calc label{color:var(--soft)}.calc select{display:block;margin-top:3px;padding:7px 10px;border:0;border-radius:4px;background:#17394a;color:var(--text);font:700 17px var(--body)}.big{font-size:19px;line-height:1.4;border-left:4px solid var(--accent);padding-left:14px}.big b{font:600 30px/1.1 var(--disp)}
+tfoot td{border-top:2px solid var(--accent)!important}.off{opacity:.5}.tier{font:600 24px/1 var(--disp);color:var(--accent)}
+
+/* On small screens a long column scrolls on its own instead of being cut */
+.sheet>div{overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#3a6472 transparent}

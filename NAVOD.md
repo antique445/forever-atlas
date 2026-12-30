@@ -59,6 +59,10 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 | Dungeony, zóny, ich levely | `data.js` |
 | Bossovia, rady a questy v dungeonoch | `dungeon-data.js` |
 | Loot z dungeonov so statmi | `loot-data.js` |
+| Profesie: rady a zóny | `craft-info.js` |
+| Profesie: kroky, materiály, tréneri, elixíry | `prof-data.js` |
+| PvP: ranky, battlegroundy, rasy | `pvp.js` |
+| PvP: ceny a staty odmien | `pvp-data.js` |
 | Ako hrať každú classu (rotácia, rady, rasy) | `know-data.js` |
 | Gear, staty, talenty, enchanty | `gear-data.js` |
 | Farby, písmo, rozloženie | `style.css` |
