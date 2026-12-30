@@ -67,7 +67,10 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 | PvP: ceny a staty odmien | `pvp-data.js` |
 | Ako hrať každú classu (rotácia, rady, rasy) | `know-data.js` |
 | Gear, staty, talenty, enchanty | `gear-data.js` |
-| Farby, písmo, rozloženie | `style.css` |
+| Farby sekcií a tried | začiatok časti „a world of its own" v `guide.css` |
+| Obrázky hrdinov (9 tried) | `heroes.js` |
+| Obrázky brán do dungeonov | `gates.js` |
+| Písmo, menu, domovská stránka | `style.css` |
 
 **Nová rada** je jeden riadok v `tips.js`, v zozname `tips` pri správnej téme:
 

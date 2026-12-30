@@ -2,7 +2,8 @@
 {
   const $ = id => document.getElementById(id), num = n => n.toLocaleString('en-US');
   const hero = () => FA.store.get('hero', {}); FA.setClass(hero().cls || 'paladin');
-  let side = hero().side || 'A';
+  let side = hero().side || 'A', shopAt = 0, repAt = 0;
+  const picks = (l, at, k) => `<div class="picks" role="group">${l.map((n, i) => `<button type="button" data-${k}="${i}" aria-pressed="${i === at}">${n}</button>`).join('')}</div>`;
   const Q = ['poor', 'common', 'uncommon', 'rare', 'epic', 'legendary'];
   const ic = (n, s = 38) => `<img src="https://wow.zamimg.com/images/wow/icons/large/${n}.jpg" width="${s}" height="${s}" alt="" loading="lazy">`;
   const wh = id => `https://www.wowhead.com/forever/item=${id}`;
@@ -35,8 +36,9 @@
   const opt = (a, b, sel) => RANKS.map((r, i) => i + 1).concat(0).sort((x, y) => x - y).filter(i => i >= a && i <= b).map(i => `<option value="${i}" ${i === sel ? 'selected' : ''}>${i ? `Rank ${i}` : 'No rank'}</option>`).join('');
 
   const draw = () => {
+    document.body.dataset.side = side;
     const f = side === 'A' ? 0 : 1, me = side === 'A' ? 'a' : 'h';
-    $('start').innerHTML = `<div><h1>PvP</h1><p>Two separate things: <b>rank points</b> open the shop, <b>honor</b> pays for the goods.</p>
+    $('start').innerHTML = `<div class="scenic"><svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An Alliance paladin and a Horde shaman face each other">${FA.duel()}</svg><p class="cap"><strong>PvP</strong>Ranks, battlegrounds and rewards</p></div><div><h1>PvP</h1><p>Two separate things: <b>rank points</b> open the shop, <b>honor</b> pays for the goods.</p>
         <table><thead><tr><th>You do</th><th class="n">Rank points</th><th>Honor</th></tr></thead><tbody><tr><td>Win any battleground</td><td class="n">100</td><td>yes, and marks</td></tr><tr><td>Lose one</td><td class="n">25</td><td>from your kills</td></tr><tr><td>Weekly quest</td><td class="n">500</td><td>300</td></tr><tr><td>Kill players outside</td><td class="n">0</td><td>yes, if they are not grey</td></tr><tr><td>Gurubashi Arena event</td><td class="n">yes</td><td></td></tr></tbody></table>
         <p class="key">You can hold 25,000 honor at most. There is a cap on rank points that rises every week.</p></div>
       <div><h2>How many games is it?</h2><div class="calc"><label>I have<select id="from">${opt(0, 13, 0)}</select></label><label>I want<select id="to">${opt(1, 14, 8)}</select></label><label>I win<select id="rate"><option value=".35">about a third</option><option value=".5" selected>half of them</option><option value=".65">two thirds</option><option value="1">all of them</option></select></label></div><p id="sum" class="big"></p>
@@ -52,16 +54,17 @@
 
     const price = o => [`rank ${o.r}`, o.p ? `${num(o.p)} honor` : '', o.g ? o.g.toLowerCase() : '', o.m ? `${o.m} ${o.k} marks` : ''].filter(Boolean).join(', ');
     const groups = [['Accessories and supplies', FA.pvpShop.filter(o => o.r < 8)], ['Seals for the epic set', FA.pvpShop.filter(o => /Seal$/.test(o.a[1]))], ['War mounts', FA.pvpShop.filter(o => o.r === 11)], ['Rank 14, two hands', FA.pvpShop.filter(o => o.r === 14 && o.m === 20)], ['Rank 14, one hand and ranged', FA.pvpShop.filter(o => o.r === 14 && o.m < 20 && o.a[4])], ['Rank 14, off hand', FA.pvpShop.filter(o => o.r === 14 && !o.a[4])]];
-    $('shoplist').innerHTML = groups.map(([n, l]) => `<h3 class="lh">${n}</h3><ul>${l.map(o => { const [id, nm, q, i, wp, st, fx, sl] = o[me]; return `<li class="lr">${ic(i)}<div><a class="${Q[q]}" href="${wh(id)}">${nm}</a><p>${[sl, price(o)].filter(Boolean).join(', ')}</p>${wp || st ? `<p class="st">${[wp, st].filter(Boolean).join('. ')}</p>` : ''}${fx && o.r !== 11 ? `<p class="fx">${fx}</p>` : ''}</div></li>`; }).join('')}</ul>`).join('');
+    $('shoplist').innerHTML = picks(groups.map(g => g[0]), shopAt, 'shop') + groups.slice(shopAt, shopAt + 1).map(([, l]) => `<ul class="cardflow">${l.map(o => { const [id, nm, q, i, wp, st, fx, sl] = o[me]; return `<li class="rq${q}">${ic(i, 46)}<div><a class="${Q[q]}" href="${wh(id)}">${nm}</a><p>${[sl, price(o)].filter(Boolean).join(', ')}</p>${wp || st ? `<p class="st">${[wp, st].filter(Boolean).join('. ')}</p>` : ''}${fx && o.r !== 11 ? `<p class="fx">${fx}</p>` : ''}</div></li>`; }).join('')}</ul>`).join('');
 
     const spec = i => { const s = FA.pvpSpecs[i], c = FA.classes.find(c => s.startsWith(c.id + '-')); return `<a href="class.html#${s}" style="--c:${c.color}">${s.slice(c.id.length + 1).replace(/-/g, ' ').replace(/^./, x => x.toUpperCase())} ${c.name}</a>`; };
     const mine = BG.map(b => b[side][0]);
-    $('replist').innerHTML = mine.map(m => { const l = FA.pvpRep.filter(r => r[9].startsWith(m) && (!r[10] || r[10] === side)); return l.length ? `<h3 class="lh">${m}</h3><ul>${l.map(([id, n, q, i, lvl, st, fx, wp, sl, src, sd, w]) => `<li class="lr">${ic(i)}<div><a class="${Q[q]}" href="${wh(id)}">${n}</a><p>${sl}, level ${lvl}, ${src.split(', ')[1]}</p>${wp || st ? `<p class="st">${[wp, st].filter(Boolean).join('. ')}</p>` : ''}${fx ? `<p class="fx">${fx}</p>` : ''}<p class="wanted">${w[0][1] ? 'Good for ' : 'Best for '}${w.filter(x => w[0][1] || !x[1]).slice(0, 3).map(x => spec(x[0])).join(', ')}${w.length > 3 ? ` and ${w.length - 3} more` : ''}</p></div></li>`).join('')}</ul>` : ''; }).join('');
+    $('replist').innerHTML = picks(mine, repAt, 'rep') + mine.slice(repAt, repAt + 1).map(m => { const l = FA.pvpRep.filter(r => r[9].startsWith(m) && (!r[10] || r[10] === side)); return l.length ? `<ul class="cardflow">${l.map(([id, n, q, i, lvl, st, fx, wp, sl, src, sd, w]) => `<li class="rq${q}">${ic(i, 46)}<div><a class="${Q[q]}" href="${wh(id)}">${n}</a><p>${sl}, level ${lvl}, ${src.split(', ')[1]}</p>${wp || st ? `<p class="st">${[wp, st].filter(Boolean).join('. ')}</p>` : ''}${fx ? `<p class="fx">${fx}</p>` : ''}<p class="wanted">${w[0][1] ? 'Good for ' : 'Best for '}${w.filter(x => w[0][1] || !x[1]).slice(0, 3).map(x => spec(x[0])).join(', ')}${w.length > 3 ? ` and ${w.length - 3} more` : ''}</p></div></li>`).join('')}</ul>` : ''; }).join('');
 
     $('races').innerHTML = `<div class="wide"><h2>Races in PvP</h2><p class="key">One guide's rating. A race you like beats a better racial, so read it as a hint.</p><table><thead><tr><th>Tier</th><th>Race</th><th>Strongest racial</th><th>Why</th></tr></thead><tbody>${RACES.map(r => `<tr class="${r[2] && r[2] !== side ? 'off' : ''}"><td><b class="tier">${r[0]}</b></td><td><b>${r[1]}</b></td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody></table></div>`;
     flow();
   };
-  const flow = () => document.querySelectorAll('.flowlist').forEach(l => { l.style.width = ''; l.style.width = l.scrollWidth + 'px'; });
+  const flow = () => document.querySelectorAll('.cardflow').forEach(l => { l.style.width = ''; l.style.width = l.scrollWidth + 'px'; });
+  document.addEventListener('click', e => { const b = e.target.closest('.picks button'); if (!b) return; if (b.dataset.shop) shopAt = +b.dataset.shop; else if (b.dataset.rep) repAt = +b.dataset.rep; else return; draw(); requestAnimationFrame(FA.layout); });
 
   $(side === 'H' ? 'side-h' : 'side-a').checked = true;
   document.querySelectorAll('[name=side]').forEach(r => r.addEventListener('change', () => { side = r.value; FA.store.set('hero', { ...hero(), side }); draw(); requestAnimationFrame(FA.layout); }));

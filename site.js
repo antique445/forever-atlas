@@ -138,7 +138,7 @@
   const byHash = smooth => location.hash.length > 1 && FA.goTo(location.hash.slice(1), smooth);
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href*="#"]'); if (!a || a.dataset.soon) return;
-    const u = new URL(a.href);
+    const u = new URL(a.getAttribute('href'), location.href);
     if (u.pathname === location.pathname.replace(/\/$/, '/index.html') && u.hash.length > 1 && FA.goTo(u.hash.slice(1))) { e.preventDefault(); history.replaceState(null, '', u.hash); }
   });
   addEventListener('hashchange', () => byHash());

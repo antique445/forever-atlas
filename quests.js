@@ -1,31 +1,26 @@
-// Questline page: a plain list of every questline, then the chosen one with its plan, route map and steps.
+// Questline page: pick a questline, read what it is, then walk it one step at a time.
 {
   const $ = id => document.getElementById(id), esc = s => s.replace(/"/g, '&quot;');
   const hero = FA.store.get('hero', {});
-  let side = hero.side || 'A', group = FA.store.get('q-group', ''), cur = null;
-  FA.setClass(hero.cls || 'paladin');
+  let side = hero.side || 'A', cur = null, at = 0;
 
   const pick = (v, s = side) => v && typeof v === 'object' && !Array.isArray(v) ? v[s] : v;
   const stepsOf = q => q.steps || q[side];
   const key = q => `trail-${q.id}${q.steps ? '' : '-' + side}`;
   const doneOf = q => new Set(FA.store.get(key(q), []));
   const count = q => { const d = doneOf(q); return stepsOf(q).filter(s => d.has(s[0])).length; };
-  const sides = q => q.side === 'A' ? 'Alliance' : q.side === 'H' ? 'Horde' : 'Both factions';
+  const PIC = { onyxia: 'inv_jewelry_talisman_11', seal: 'inv_jewelry_ring_01', skeleton: 'inv_misc_key_11', shadowforge: 'inv_misc_key_08', brooch: 'item_icecrownnecklaced', tier05: 'inv_helmet_06', fordring: 'inv_jewelry_talisman_07', kharan: 'inv_jewelry_ring_05', linken: 'inv_weapon_shortblade_10', hyjal: 'inv_letter_15', darrowshire: 'inv_misc_book_04', barov: 'inv_misc_bell_01', sleepingbag: 'inv_fabric_linen_01', defias: 'inv_chest_leather_03', fang: 'inv_weapon_glave_01', cortello: 'inv_misc_bag_10', diplomat: 'inv_jewelry_ring_15', charger: 'ability_mount_charger', dreadsteed: 'ability_mount_dreadsteed', ruins: 'inv_misc_bone_humanskull_01', excavation: 'inv_misc_monsterclaw_04', dalaran: 'inv_misc_key_14', drowned: 'inv_misc_gem_pearl_04', kroldok: 'inv_misc_key_03', alcaz: 'inv_box_01', blackmaw: 'inv_jewelry_ring_03', shaper: 'inv_misc_eye_01' };
+  const pic = (id, s) => `<img src="https://wow.zamimg.com/images/wow/icons/large/${PIC[id] || 'inv_misc_note_01'}.jpg" width="${s}" height="${s}" alt="" loading="lazy">`;
 
-  // ---------- list of all questlines ----------
-  const ROW = 66;
+  // ---------- all questlines, one column for each kind ----------
   const list = () => {
-    const rows = Math.max(3, Math.floor(($('list').clientHeight - $('bar').offsetHeight - 16) / ROW));
-    const cells = Object.entries(FA.groups).filter(([g]) => !group || g === group).flatMap(([g, [label]]) => {
+    $('groups').innerHTML = Object.entries(FA.groups).map(([g, [label, color]]) => {
       const l = FA.quests.filter(q => q.g === g && (!q.side || q.side === side)).sort((a, b) => pick(a.lvl) - pick(b.lvl));
-      return [`<h3 class="gh">${label}<small>${l.length}</small></h3>`, ...l.map(q => {
-        const all = stepsOf(q).length, c = count(q), dun = stepsOf(q).filter(s => /Dungeon|Raid/.test(s[3])).length;
-        return `<button type="button" class="ql ${q === cur ? 'on' : ''}" data-id="${q.id}"><b>${pick(q.lvl)}</b><span><strong>${q.name}</strong><small><em class="${q.reward[1]}">${q.reward[0]}</em></small></span><i>${c ? `${c} of ${all}` : `${all} steps`}<br>${dun ? `${dun} in dungeons` : 'No dungeon'}</i><u style="width:${c / all * 100}%"></u></button>`;
-      })];
-    });
-    $('rows').style.gridTemplateRows = `repeat(${rows},${ROW}px)`;
-    // never leave a group heading alone at the foot of a column
-    let n = 0; $('rows').innerHTML = cells.map(c => { let fill = ''; if (c.startsWith('<h3') && n % rows === rows - 1) { fill = '<span></span>'; n++; } n++; return fill + c; }).join('');
+      return `<div class="qgroup" style="--g:${color}"><h2>${label}</h2>${l.map(q => {
+        const all = stepsOf(q).length, c = count(q);
+        return `<button type="button" data-id="${q.id}" class="${q === cur ? 'on' : ''}">${pic(q.id, 48)}<span><strong>${q.name}</strong><small>From level ${pick(q.lvl)}${c ? `, ${c} of ${all} done` : ''}</small></span>${c ? `<u style="width:${c / all * 100}%"></u>` : ''}</button>`;
+      }).join('')}</div>`;
+    }).join('');
   };
 
   // ---------- where each step happens ----------
@@ -42,52 +37,66 @@
     if (/Dungeon|Raid/.test(s[3]) && HOME[q.id]) { const p = FA.places[HOME[q.id]]; return [p[0], p[1], p[3]]; }
     return null;
   };
-  const span = a => { const o = []; a.forEach(n => { const l = o[o.length - 1]; if (l && n === l[1] + 1) l[1] = n; else o.push([n, n]); }); return o.map(([x, y]) => x === y ? x : `${x}–${y}`).join(', '); };
   const GUIDE = { onyxia: 'ubrs', seal: 'lbrs', skeleton: 'scholo', shadowforge: 'brd', defias: 'dm', fang: 'wc', ruins: 'lordaeron', excavation: 'excavation', dalaran: 'dalaran', drowned: 'drowned', kroldok: 'kroldok', alcaz: 'alcaz', blackmaw: 'blackmaw', shaper: 'shaper' };
+  const placesOf = q => { let last = null; return stepsOf(q).map(s => last = spot(q, s) || last); };
+  // Close to the place of this step, with the whole world in the corner
   const route = q => {
-    const stops = [], path = []; let last = null;
-    stepsOf(q).forEach((s, i) => { const p = spot(q, s) || last; if (!p) return; let t = stops.find(o => o.n === p[2]); if (!t) stops.push(t = { x: p[0], y: p[1], n: p[2], i: [] }); t.i.push(i + 1); if (path[path.length - 1] !== t) path.push(t); last = p; });
-    if (!stops.length) return '';
-    // zoom to the part of the world the questline uses
-    let x0 = Math.min(...stops.map(s => s.x)) - 90, x1 = Math.max(...stops.map(s => s.x)) + 90, y0 = Math.min(...stops.map(s => s.y)) - 60, y1 = Math.max(...stops.map(s => s.y)) + 60;
-    const w = Math.max(x1 - x0, 330), h = Math.max(y1 - y0, 250); const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, u = Math.max(w / 560, h / 430);
-    const { coast, allLand, cells } = FA.map;
-    return `<svg class="route" viewBox="${(cx - w / 2).toFixed(0)} ${(cy - h / 2).toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}" style="--u:${u.toFixed(3)}" role="img" aria-label="Map of the places in this questline">
-      <defs>${Object.entries(coast).map(([k, d]) => `<clipPath id="land${k}"><path d="${d}"/></clipPath>`).join('')}</defs>
-      <path d="${allLand}" fill="none" stroke="#1f5062" stroke-width="16" stroke-linejoin="round"/><path d="${allLand}" fill="#8d9a80"/><g class="mute">${cells}</g><path d="${allLand}" fill="none" stroke="#0a1e29" stroke-width="1.400"/>
-      <path d="${path.map((p, i) => (i ? 'L' : 'M') + p.x + ' ' + p.y).join('')}" class="way"/>
-      ${stops.map(s => { const t = span(s.i), r = t.length > 2 ? 9 + t.length * 3.400 : 13; return `<g transform="translate(${s.x} ${s.y}) scale(${u.toFixed(3)})"><rect x="${-r}" y="-13" width="${2 * r}" height="26" rx="13"/><text y="5.500">${t}</text><text class="zn" y="31">${s.n}</text></g>`; }).join('')}</svg>`;
+    const P = placesOf(q), here = P[at] || P.find(Boolean); if (!here) return '';
+    const path = []; P.forEach(p => { if (p && (!path.length || path[path.length - 1][2] !== p[2])) path.push(p); });
+    const stops = [...new Map(P.filter(Boolean).map(p => [p[2], p])).values()], names = new Set(stops.map(p => p[2]));
+    const box = $('map').getBoundingClientRect(), W = Math.max(280, box.width), H = Math.max(240, box.height);
+    const w = Math.max(250, 250 * W / H), h = w * H / W, x = here[0] - w / 2, y = here[1] - h * .46, u = w / W, { coast, allLand, cells } = FA.map;
+    const line = path.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join('');
+    const boxes = [];
+    const free = (px, py, text, size, dy) => { const hw = text.length * size * .3 + 6, X = (px - x) / u, Y = (py - y) / u + dy, b = [X - hw, Y - size, X + hw, Y + 5]; if (b[0] < 4 || b[2] > W - 4 || b[1] < 4 || b[3] > H - 4 || boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) return false; boxes.push(b); return true; };
+    free(here[0], here[1], here[2], 20, 62); boxes.push([W / 2 - 36, H * .46 - 36, W / 2 + 36, H * .46 + 36], [W * .52, H - W * .3, W, H]);
+    const named = new Set(stops.filter(p => p[2] !== here[2] && free(p[0], p[1], p[2], 15, 29)).map(p => p[2]));
+    const near = FA.zones.filter(z => !names.has(z[0]) && free(z[1], z[2], z[0], 14, 0));
+    const land = `<path d="${allLand}" fill="none" stroke="#1f6478" stroke-width="18" stroke-linejoin="round"/><path d="${allLand}" fill="#8d9a80"/>`;
+    return `<svg viewBox="${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" style="--u:${u.toFixed(3)}" role="img" aria-label="Map. This step is in ${here[2]}.">
+      <defs>${Object.entries(coast).map(([k, d]) => `<clipPath id="land${k}"><path d="${d}"/></clipPath>`).join('')}</defs>${land}<g class="cells">${cells}</g><path d="${allLand}" fill="none" stroke="#0a1e29" stroke-width="1.500"/>
+      <path d="${line}" class="way"/>${near.map(z => `<g transform="translate(${z[1]} ${z[2]}) scale(${u.toFixed(3)})"><text class="zfar" text-anchor="middle">${z[0]}</text></g>`).join('')}
+      ${stops.filter(p => p[2] !== here[2]).map(p => `<g class="stop" transform="translate(${p[0]} ${p[1]}) scale(${u.toFixed(3)})"><circle class="dot" r="9"/>${named.has(p[2]) ? `<text class="zn" y="29">${p[2]}</text>` : ''}</g>`).join('')}
+      <g class="stop now" transform="translate(${here[0]} ${here[1]}) scale(${u.toFixed(3)})"><circle class="ring" r="36"/><circle class="dot" r="22"/><text y="8">${at + 1}</text><text class="zn" y="62">${here[2]}</text></g></svg>
+      <svg class="mini" viewBox="40 46 1130 630" aria-hidden="true">${land}<path d="${line}" fill="none" stroke="#fff" stroke-width="7" opacity=".7"/><circle cx="${here[0]}" cy="${here[1]}" r="34" fill="#d3331b" stroke="#fff" stroke-width="10"/></svg>`;
   };
 
   // ---------- the chosen questline ----------
   const xy = t => t.replace(/(\d{1,2}(?:\.\d)?), (\d{1,2}(?:\.\d)?)(?![\d.]*%)/g, '<button type="button" class="xy" data-xy="$1 $2" title="Copy as /way for TomTom">$1, $2</button>');
   const plan = q => {
-    const r = q.reward;
-    $('plan').innerHTML = `<div><h1>${q.name}</h1><p>${q.why}</p>
-        <table class="plain"><tbody><tr><th scope="row">From level</th><td><b>${pick(q.lvl)}</b></td></tr><tr><th scope="row">For</th><td>${sides(q)}</td></tr><tr><th scope="row">Takes</th><td>${pick(q.time)}</td></tr><tr><th scope="row">Group</th><td>${q.group}</td></tr><tr><th scope="row">Reward</th><td><b class="${r[1]}">${r[0]}</b><br>${r[2]}</td></tr></tbody></table>
-        ${GUIDE[q.id] ? `<p>Bosses and loot: <a href="dungeon.html#${GUIDE[q.id]}">${FA.dungeons.find(d => d.id === GUIDE[q.id]).name}</a></p>` : ''}<h2>Before you go</h2><ul class="marks">${q.need.map(x => `<li>${xy(x)}</li>`).join('')}</ul></div>
-      <div><h2>What goes wrong</h2><ul class="marks">${pick(q.tips).map(t => `<li>${t}</li>`).join('')}</ul>
-        <h2>How sure we are</h2><p class="key">${q.check}</p><p>${pick(q.src).map(s => `<a href="${s[1]}">${s[0]}</a>`).join(', ')}</p></div>
-      <div class="mapbox"><h2>The route</h2><p class="key">Numbers are the steps. Places are approximate.</p>${route(q)}</div>`;
+    const r = q.reward, dun = GUIDE[q.id] && FA.dungeons.find(d => d.id === GUIDE[q.id]);
+    $('plan').innerHTML = `<div class="what"><h1>${q.name}</h1><p class="how">${q.why}</p>
+        <div class="prize">${pic(q.id, 84)}<div><small>You get</small><b class="${r[1]}">${r[0]}</b><p>${r[2]}</p></div></div>
+        <dl class="big3"><div><dt>From level</dt><dd>${pick(q.lvl)}</dd></div><div><dt>Steps</dt><dd>${stepsOf(q).length}</dd></div><div class="w"><dt>Time</dt><dd>${pick(q.time)}</dd></div><div class="w"><dt>Players</dt><dd>${q.group}</dd></div></dl>
+        <p class="jumps"><button type="button" class="go" id="start">${count(q) ? 'Continue' : 'Start'} step by step</button>${dun ? `<a class="go ghost" href="dungeon.html#${dun.id}">${dun.name}</a>` : ''}</p></div>
+      <div class="bring"><h2>Before you go</h2><ul>${q.need.map(x => `<li>${xy(x)}</li>`).join('')}</ul></div>
+      <div class="care"><h2>Watch out</h2><ul>${pick(q.tips).map(t => `<li>${t}</li>`).join('')}</ul><details><summary>How sure we are</summary><p>${q.check}</p><p>${pick(q.src).map(s => `<a href="${s[1]}">${s[0]}</a>`).join(', ')}</p></details></div>`;
   };
 
+  // ---------- one step at a time ----------
+  const lines = t => t.split(/(?<=[a-z0-9)][.!?]) (?=[A-Z"])/);
   const steps = q => {
-    const l = stepsOf(q), d = doneOf(q);
-    $('steps').innerHTML = `<div class="stephead"><h2>${q.name}: ${l.length} steps</h2><p><b id="walked"></b><button type="button" id="again">Clear</button></p><p class="key">Click a number to tick it off, or a coordinate to copy it.</p></div>
-      <ol class="steplist">${l.map((s, i) => `<li><input class="mark" type="checkbox" id="s${i}" data-n="${i + 1}" value="${esc(s[0])}" ${d.has(s[0]) ? 'checked' : ''} aria-label="Done: ${esc(s[0])}"><div><h3>${s[0]}${s[3] ? ` <em class="${s[3].toLowerCase()}">${s[3]}</em>` : ''}</h3><p class="at">${xy(s[1])}</p><p>${xy(s[2])}</p></div></li>`).join('')}</ol>`;
-    walked(q); flow();
+    const l = stepsOf(q), d = doneOf(q), s = l[at], last = at === l.length - 1, ok = d.has(s[0]);
+    $('steps').innerHTML = `<div class="now"><nav class="dots" aria-label="Steps">${l.map((x, i) => `<button type="button" data-at="${i}" class="${d.has(x[0]) ? 'done' : ''}" ${i === at ? 'aria-current="step"' : ''} title="${esc(x[0])}">${i + 1}</button>`).join('')}</nav>
+        <article><p class="kindof">Step ${at + 1} of ${l.length}${s[3] ? `<em class="${s[3].toLowerCase()}">${s[3]}</em>` : ''}</p><h2>${s[0]}</h2>
+          <p class="where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7zm0 4a3 3 0 100 6 3 3 0 000-6z"/></svg><span>${xy(s[1])}</span></p>
+          <ul class="todo">${lines(s[2]).map(x => `<li>${xy(x)}</li>`).join('')}</ul></article>
+        <footer><button type="button" class="go ghost" data-go="-1" ${at ? '' : 'disabled'}>Back</button><button type="button" class="go" data-done>${ok ? (last ? 'All done' : 'Next step') : last ? 'Done, finish' : 'Done, next step'}</button></footer></div>
+      <div id="map"></div>
+      <div class="whole"><h2>The whole way</h2><p><b>${count(q)} of ${l.length}</b> done ${count(q) ? '<button type="button" class="link" id="again">Start over</button>' : ''}</p>
+        <ol>${l.map((x, i) => `<li class="${d.has(x[0]) ? 'done' : ''}"><button type="button" data-at="${i}" ${i === at ? 'aria-current="step"' : ''}><b>${i + 1}</b><span>${x[0]}</span>${x[3] ? `<em class="${x[3].toLowerCase()}">${x[3]}</em>` : ''}</button></li>`).join('')}</ol></div>`;
+    $('map').innerHTML = route(q);
   };
-  const walked = q => { $('walked').textContent = `${count(q)} of ${stepsOf(q).length} done`; };
-  // The step list fills the height, then continues in the next column
-  const flow = () => { const l = document.querySelector('.steplist'); if (!l) return; l.style.width = ''; l.style.width = l.scrollWidth + 'px'; };
+  const go = i => { const keep = document.querySelector('.whole ol')?.scrollTop; at = Math.max(0, Math.min(stepsOf(cur).length - 1, i)); steps(cur); const o = document.querySelector('.whole ol'); if (o) o.scrollTop = keep || 0; };
+  const first = q => { const d = doneOf(q), i = stepsOf(q).findIndex(s => !d.has(s[0])); return i < 0 ? 0 : i; };
 
-  const open = (id, go) => {
+  const open = (id, to) => {
     const q = FA.quests.find(x => x.id === id); if (!q) return false;
     if (q.side && q.side !== side) { side = q.side; $('side-' + side.toLowerCase()).checked = true; }
-    cur = q; FA.store.set('quest', id); list(); plan(q); steps(q);
+    cur = q; at = first(q); FA.store.set('quest', id); list(); plan(q); steps(q);
     document.title = `${q.name}, questline guide`;
-    if (go !== undefined && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
-    requestAnimationFrame(FA.layout); if (go) FA.goTo(go);
+    if (to !== undefined && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    requestAnimationFrame(FA.layout); if (to) FA.goTo(to);
     return true;
   };
 
@@ -96,24 +105,28 @@
     side = r.value; FA.store.set('hero', { ...FA.store.get('hero', {}), side });
     open(cur.side && cur.side !== side ? FA.quests.find(q => !q.side).id : cur.id);
   }));
-  document.querySelectorAll('[name=group]').forEach(r => { r.checked = r.value === group; r.addEventListener('change', () => { group = r.value; FA.store.set('q-group', group); list(); requestAnimationFrame(FA.layout); }); });
-  $('rows').addEventListener('click', e => { const b = e.target.closest('.ql'); if (b) open(b.dataset.id, 'plan'); });
-  $('steps').addEventListener('change', e => { const d = doneOf(cur); d[e.target.checked ? 'add' : 'delete'](e.target.value); FA.store.set(key(cur), [...d]); walked(cur); list(); });
-  $('steps').addEventListener('click', e => { if (e.target.id === 'again') { FA.store.set(key(cur), []); steps(cur); list(); } });
+  $('groups').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id, 'plan'); });
+  $('plan').addEventListener('click', e => { if (e.target.id === 'start') FA.goTo('steps'); });
+  $('steps').addEventListener('click', e => {
+    const a = e.target.closest('[data-at]'), g = e.target.closest('[data-go]');
+    if (a) return go(+a.dataset.at);
+    if (g) return go(at - 1);
+    if (e.target.closest('[data-done]')) { const d = doneOf(cur); d.add(stepsOf(cur)[at][0]); FA.store.set(key(cur), [...d]); go(at + 1); list(); document.querySelector('[data-done]').focus(); }
+    if (e.target.id === 'again') { FA.store.set(key(cur), []); go(0); list(); }
+  });
   document.addEventListener('click', e => {
     const b = e.target.closest('.xy'); if (!b) return;
     const t = '/way ' + b.dataset.xy; navigator.clipboard?.writeText(t).then(() => FA.notice(`Copied ${t}`), () => FA.notice(t));
   });
 
   // ---------- class quests ----------
-  $('cq').innerHTML = FA.classes.map(c => `<section style="--c:${c.color}"><h3>${FA.icon(c.id)}${c.name}</h3><ol>${FA.classQuests[c.id].map(q => `<li><b>${q[0]}</b><strong>${q[1]}</strong><span>${q[2]}</span></li>`).join('')}</ol></section>`).join('');
+  $('cq').innerHTML = FA.classes.map(c => `<section style="--c:${c.color}"><svg viewBox="-170 -720 340 300" aria-hidden="true">${FA.hero(c.id)}</svg><h3>${c.name}</h3><ol>${FA.classQuests[c.id].map(q => `<li><b>${q[0]}</b><strong>${q[1]}</strong><span>${q[2]}</span></li>`).join('')}</ol></section>`).join('');
 
   const hash = () => location.hash.slice(1), known = () => FA.quests.some(q => q.id === hash());
   open(hash()) || open(FA.store.get('quest', 'sleepingbag')) || open('sleepingbag');
   addEventListener('hashchange', () => known() && open(hash(), 'plan'));
   addEventListener('load', () => { if (known()) FA.goTo('plan', false); });
-  document.fonts?.ready.then(() => { list(); flow(); FA.layout(); });
-  let last = FA.strip.clientHeight;
-  const size = new ResizeObserver(() => { if (FA.strip.clientHeight !== last) { last = FA.strip.clientHeight; list(); flow(); } });
+  let last = FA.strip.clientHeight + FA.strip.clientWidth;
+  const size = new ResizeObserver(() => { const n = FA.strip.clientHeight + FA.strip.clientWidth; if (n !== last) { last = n; steps(cur); FA.layout(); } });
   size.observe(FA.strip);
 }

@@ -7,6 +7,7 @@
   FA.setClass = id => {
     const c = FA.classes.find(x => x.id === id) || FA.classes[1];
     document.documentElement.style.setProperty('--accent', c.color);
+    document.body.dataset.cls = c.id;
     return c;
   };
 }

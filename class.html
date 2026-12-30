@@ -6,32 +6,33 @@
 <title>Class guides</title>
 <meta name="description" content="Gear with alternatives, rotation, talents, stats, enchants and leveling for every class and specialization in World of Warcraft: Forever.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Grenze+Gotisch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Skranji:wght@400;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230a1e29'/%3E%3Cpath d='M20 3l4 17-4 17-4-17z' fill='%23f48cba'/%3E%3Cpath d='M3 20l17-3 17 3-17 3z' fill='%23f0ecdc'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="guide.css">
 </head>
 <body data-page="classes" class="data">
 <header id="rail"></header>
 <main class="strip">
-  <section class="sheet pad" id="over" data-name="Overview"></section>
-  <section class="gearp" id="gear" data-name="Gear">
-    <div class="gearbar"><h2>Gear before raids</h2><p id="have"></p>
-      <fieldset class="seg"><legend class="sr">Where from</legend><label><input type="radio" name="kind" id="k-all" value=""><span>All</span></label><label><input type="radio" name="kind" id="k-d" value="d"><span>Dungeons</span></label><label><input type="radio" name="kind" id="k-c" value="c"><span>Crafted</span></label><label><input type="radio" name="kind" id="k-q" value="q"><span>Quests</span></label><label><input type="radio" name="kind" id="k-v" value="v"><span>Vendors</span></label><label><input type="radio" name="kind" id="k-w" value="w"><span>World drops</span></label></fieldset>
+  <section class="hero" id="over" data-name="Overview"></section>
+  <section class="kitp" id="gear" data-name="Gear">
+    <div class="gearbar"><h2>Gear</h2>
+      <fieldset class="seg"><legend class="sr">Where from</legend><label><input type="radio" name="kind" id="k-all" value=""><span>All</span></label><label><input type="radio" name="kind" id="k-d" value="d"><span>Dungeons</span></label><label><input type="radio" name="kind" id="k-c" value="c"><span>Crafted</span></label><label><input type="radio" name="kind" id="k-q" value="q"><span>Quests</span></label><label><input type="radio" name="kind" id="k-v" value="v"><span>Vendors</span></label></fieldset>
       <fieldset class="seg"><legend class="sr">Faction</legend><label><input type="radio" name="side" id="side-a" value="A"><span>Alliance</span></label><label><input type="radio" name="side" id="side-h" value="H"><span>Horde</span></label></fieldset></div>
-    <div id="slots"></div>
+    <div class="kitrow"><div id="doll"></div><div id="picked"></div></div>
   </section>
-  <section class="sheet alt pad" id="play" data-name="How to play"></section>
-  <section class="sheet pad" id="talents" data-name="Talents and enchants"></section>
-  <section class="sheet alt pad" id="farm" data-name="Where to farm"></section>
-  <section class="sheet pad" id="level" data-name="Leveling"></section>
+  <section class="playp" id="play" data-name="How to play"></section>
+  <section class="field" id="prepare" data-name="Stats and enchants"></section>
+  <section class="field alt" id="talents" data-name="Talents"></section>
+  <section class="field" id="farm" data-name="Where to farm"></section>
+  <section class="levelp" id="level" data-name="Leveling"></section>
   <footer class="about pad" id="about" data-name="Sources">
-    <p><strong>How the gear order is made.</strong> We give points for every place an item takes in three lists: <a href="https://wowforeverbislist.com/">WoW Forever BiS List</a>, <a href="https://foreverwow.gg/">ForeverWoW.gg</a> and <a href="https://www.method.gg/wow-forever/class-guides">Method</a>. The line under each item says how many of them name it. Built on 30 December 2026.</p>
+    <p><strong>How the gear order is made.</strong> We give points for every place an item takes in three lists: <a href="https://wowforeverbislist.com/">WoW Forever BiS List</a>, <a href="https://foreverwow.gg/">ForeverWoW.gg</a> and <a href="https://www.method.gg/wow-forever/class-guides">Method</a>. Each item says how many of them name it. Built on 30 December 2026.</p>
     <p>Item stats and drop chances: <a href="https://www.wowhead.com/forever">Wowhead</a>. Talents, stat values and enchants: WoW Forever BiS List. How to play: our summary of Method's guide for this specialization, updated <span id="upd"></span>.</p>
     <p>Forever Atlas is a fan site and is not affiliated with Blizzard Entertainment. World of Warcraft, its item names and icons belong to Blizzard Entertainment.</p>
   </footer>
 </main>
 <nav id="dock" aria-label="Sections of this page"></nav>
-<script src="data.js"></script><script src="quests-data.js"></script><script src="gear-data.js"></script><script src="know-data.js"></script><script src="base.js"></script><script src="site.js"></script><script src="class.js"></script>
+<script src="data.js"></script><script src="quests-data.js"></script><script src="gear-data.js"></script><script src="know-data.js"></script><script src="base.js"></script><script src="site.js"></script><script src="heroes.js"></script><script src="class.js"></script>
 <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script><script async src="https://wow.zamimg.com/js/tooltips.js"></script>
 </body>
 </html>

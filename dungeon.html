@@ -6,31 +6,26 @@
 <title>Dungeon guides</title>
 <meta name="description" content="All 35 dungeons in World of Warcraft: Forever: bosses, loot with stats, quests and the way in.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Grenze+Gotisch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Skranji:wght@400;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230a1e29'/%3E%3Cpath d='M20 3l4 17-4 17-4-17z' fill='%23f48cba'/%3E%3Cpath d='M3 20l17-3 17 3-17 3z' fill='%23f0ecdc'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="guide.css">
 </head>
 <body data-page="dungeons" class="data">
 <header id="rail"></header>
 <main class="strip">
-  <section class="qlist" id="list" data-name="All dungeons">
-    <div class="gearbar" id="bar"><h1>Dungeons</h1>
-      <fieldset class="seg"><legend class="sr">Which dungeons</legend><label><input type="radio" name="age" id="age-all" value="" checked><span>All</span></label><label><input type="radio" name="age" id="age-new" value="new"><span>New in Forever</span></label><label><input type="radio" name="age" id="age-fit" value="fit"><span>For my level</span></label></fieldset>
-      <label class="lvlbox">My level <input type="number" id="lvl" min="10" max="60" inputmode="numeric"></label></div>
+  <section class="gallery" id="list" data-name="All dungeons">
+    <header><h1>Dungeons</h1>
+      <fieldset class="seg"><legend class="sr">Which dungeons</legend><label><input type="radio" name="age" id="age-all" value="" checked><span>All</span></label><label><input type="radio" name="age" id="age-fit" value="fit"><span>For my level</span></label><label><input type="radio" name="age" id="age-new" value="new"><span>New in Forever</span></label></fieldset>
+      <label class="lvlbox">My level <input type="number" id="lvl" min="10" max="60" inputmode="numeric"></label></header>
     <div id="rows"></div>
   </section>
-  <section class="sheet pad" id="plan" data-name="Plan"></section>
-  <section class="steps-p" id="bosses" data-name="Bosses"></section>
-  <section class="steps-p lootp" id="loot" data-name="Loot">
-    <div class="gearbar"><h2 id="loot-h">Loot</h2>
-      <fieldset class="seg"><legend class="sr">Show loot</legend><label><input type="radio" name="lf" id="lf-all" value="" checked><span>All</span></label><label><input type="radio" name="lf" id="lf-me" value="me"><span id="lf-cls">My class</span></label><label><input type="radio" name="lf" id="lf-c" value="Cloth"><span>Cloth</span></label><label><input type="radio" name="lf" id="lf-l" value="Leather"><span>Leather</span></label><label><input type="radio" name="lf" id="lf-m" value="Mail"><span>Mail</span></label><label><input type="radio" name="lf" id="lf-p" value="Plate"><span>Plate</span></label><label><input type="radio" name="lf" id="lf-w" value="w"><span>Weapons</span></label></fieldset></div>
-    <div id="lootlist"></div>
-  </section>
-  <section class="sheet alt pad" id="quests" data-name="Quests"></section>
+  <section class="hero" id="plan" data-name="The dungeon"></section>
+  <section class="bossv" id="bosses" data-name="Bosses and loot"></section>
+  <section class="field" id="quests" data-name="Quests"></section>
   <footer class="about pad" id="about" data-name="Sources"><p>Way in, bosses, drops, quests and experience: <a href="https://www.method.gg/wow-forever/dungeons">Method</a> (24 dungeons, November and December 2026) and <a href="https://www.warcrafttavern.com/forever/guides/dungeons/">Warcraft Tavern</a>. Item stats: Wowhead's Forever data. The advice is written in our own words.</p><p>Eleven high level dungeons were closed during the beta, so their published tactics still come from Classic. We mark those pages. "Wanted by" comes from the lists on our class pages.</p><p>Forever Atlas is a fan site and is not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p></footer>
 </main>
 <nav id="dock" aria-label="Sections of this page"></nav>
 <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script><script async src="https://wow.zamimg.com/js/tooltips.js"></script>
-<script src="data.js"></script><script src="quests-data.js"></script><script src="dungeon-data.js"></script><script src="loot-data.js"></script><script src="base.js"></script><script src="site.js"></script><script src="mapbase.js"></script><script src="dungeon.js"></script>
+<script src="data.js"></script><script src="quests-data.js"></script><script src="dungeon-data.js"></script><script src="loot-data.js"></script><script src="base.js"></script><script src="site.js"></script><script src="gates.js"></script><script src="heroes.js"></script><script src="bossview.js"></script><script src="dungeon.js"></script>
 </body>
 </html>

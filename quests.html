@@ -6,21 +6,20 @@
 <title>Questline guides</title>
 <meta name="description" content="Step-by-step questlines for World of Warcraft: Forever: attunements, keys, class mounts, best rewards and new dungeon quests.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Grenze+Gotisch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Skranji:wght@400;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230a1e29'/%3E%3Cpath d='M20 3l4 17-4 17-4-17z' fill='%23f48cba'/%3E%3Cpath d='M3 20l17-3 17 3-17 3z' fill='%23f0ecdc'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="guide.css">
 </head>
 <body data-page="quests" class="data">
 <header id="rail"></header>
 <main class="strip">
-  <section class="qlist" id="list" data-name="All questlines">
-    <div class="gearbar" id="bar"><h1>Questlines</h1>
-      <fieldset class="seg"><legend class="sr">Kind</legend><label><input type="radio" name="group" id="g-all" value=""><span>All</span></label><label><input type="radio" name="group" id="g-keys" value="keys"><span>Keys</span></label><label><input type="radio" name="group" id="g-power" value="power"><span>Best rewards</span></label><label><input type="radio" name="group" id="g-level" value="level"><span>Leveling</span></label><label><input type="radio" name="group" id="g-mount" value="mount"><span>Mounts</span></label><label><input type="radio" name="group" id="g-dungeon" value="dungeon"><span>New dungeons</span></label></fieldset>
-      <fieldset class="seg"><legend class="sr">Faction</legend><label><input type="radio" name="side" id="side-a" value="A" checked><span>Alliance</span></label><label><input type="radio" name="side" id="side-h" value="H"><span>Horde</span></label></fieldset></div>
-    <div id="rows"></div>
+  <section class="shelfq" id="list" data-name="All questlines">
+    <header><h1>Questlines</h1><p>Pick one. You get it step by step, with a map.</p>
+      <fieldset class="seg"><legend class="sr">Faction</legend><label><input type="radio" name="side" id="side-a" value="A" checked><span>Alliance</span></label><label><input type="radio" name="side" id="side-h" value="H"><span>Horde</span></label></fieldset></header>
+    <div id="groups"></div>
   </section>
-  <section class="sheet pad" id="plan" data-name="Plan"></section>
-  <section class="steps-p" id="steps" data-name="Steps"></section>
+  <section class="quest" id="plan" data-name="The quest"></section>
+  <section class="walk" id="steps" data-name="Step by step"></section>
   <section class="cqs" id="class-quests" data-name="Class quests">
     <header><h2>Quests your class should not skip</h2><p>They unlock spells, pets, forms and free mounts. The number is the level you need.</p></header>
     <div id="cq"></div>
@@ -32,6 +31,6 @@
   </footer>
 </main>
 <nav id="dock" aria-label="Sections of this page"></nav>
-<script src="data.js"></script><script src="quests-data.js"></script><script src="base.js"></script><script src="site.js"></script><script src="mapbase.js"></script><script src="quests.js"></script>
+<script src="data.js"></script><script src="quests-data.js"></script><script src="base.js"></script><script src="site.js"></script><script src="mapbase.js"></script><script src="heroes.js"></script><script src="quests.js"></script>
 </body>
 </html>
