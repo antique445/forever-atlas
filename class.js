@@ -87,7 +87,9 @@
     const cols = (n, l) => { l.sort((a, b) => a[2] - b[2]); let h = ''; for (let i = 0; i < l.length; i += per) h += `<div><h3>${n}${i ? ', more' : ''}</h3><ul class="loot">${li(l.slice(i, i + per))}</ul></div>`; return h; };
     const D = Object.entries(by).sort((a, b) => b[1].length - a[1].length), most = D.length ? D[0][1].length : 1;
     const li = l => l.map(([slot, i, n]) => `<li><a href="${wh(i.id)}" class="${Q[i.q]}">${i.n}</a> <span>${slot}, ${['best', 'second', 'third'][n]}</span></li>`).join('');
-    $('farm').innerHTML = `<div class="lead2"><h2>Where your upgrades are</h2><p class="key">Every item in your top three, counted by place. Start with the longest bar.</p><table class="ep places"><tbody>${D.map(([n, l]) => `<tr><th scope="row">${n}</th><td><i style="width:${l.length / most * 100}%"></i></td><td>${l.length}</td></tr>`).join('')}</tbody></table></div>
+    // Dungeon names lead to their page; the big ones open at their first part
+    const go = n => { const d = FA.dungeons.find(d => d.name === n || d.name.startsWith(n + ':')) || { 'Blackrock Spire': { id: 'lbrs' } }[n]; return d ? `<a href="dungeon.html#${d.id}">${n}</a>` : n; };
+    $('farm').innerHTML = `<div class="lead2"><h2>Where your upgrades are</h2><p class="key">Every item in your top three, counted by place. Start with the longest bar.</p><table class="ep places"><tbody>${D.map(([n, l]) => `<tr><th scope="row">${go(n)}</th><td><i style="width:${l.length / most * 100}%"></i></td><td>${l.length}</td></tr>`).join('')}</tbody></table></div>
       ${[...D, ['Crafted', other.c], ['Vendors and reputations', other.v], ['Quests', other.q], ['World drops', other.w]].map(([n, l]) => cols(n, l)).join('')}`;
   };
 

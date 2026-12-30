@@ -57,7 +57,8 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 | Rady | `tips.js` |
 | Questlinky, kroky, odmeny | `quests-data.js` |
 | Dungeony, zóny, ich levely | `data.js` |
-| Bossovia, loot a questy v Hall of Thanes | `hall-of-thanes.html` |
+| Bossovia, rady a questy v dungeonoch | `dungeon-data.js` |
+| Loot z dungeonov so statmi | `loot-data.js` |
 | Ako hrať každú classu (rotácia, rady, rasy) | `know-data.js` |
 | Gear, staty, talenty, enchanty | `gear-data.js` |
 | Farby, písmo, rozloženie | `style.css` |

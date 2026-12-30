@@ -20,7 +20,7 @@
   const here = document.body.dataset.page;
   const NAV = [
     ['map', 'Map', 'index.html#map', 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15'],
-    ['road', 'Dungeons', 'index.html#road', 'M5 21V10l4-6h6l4 6v11M9 21v-8l3-4 3 4v8M3 21h18'],
+    ['dungeons', 'Dungeons', 'dungeon.html', 'M5 21V10l4-6h6l4 6v11M9 21v-8l3-4 3 4v8M3 21h18'],
     ['quests', 'Quests', 'quests.html', 'M12 3v11.500M12 19.500v.6'],
     ['tips', 'Tips', 'tips.html', 'M12 3c1 4 5 5 5 9.500a5 5 0 01-10 0c0-3 2-4 2-6 1 1 2 2 2 3 1-2 1-4 1-6.500zM5 21l14-2M5 19l14 2'],
     ['classes', 'Classes', 'index.html#classes', 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'],

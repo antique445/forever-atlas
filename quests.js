@@ -43,6 +43,7 @@
     return null;
   };
   const span = a => { const o = []; a.forEach(n => { const l = o[o.length - 1]; if (l && n === l[1] + 1) l[1] = n; else o.push([n, n]); }); return o.map(([x, y]) => x === y ? x : `${x}–${y}`).join(', '); };
+  const GUIDE = { onyxia: 'ubrs', seal: 'lbrs', skeleton: 'scholo', shadowforge: 'brd', defias: 'dm', fang: 'wc', ruins: 'lordaeron', excavation: 'excavation', dalaran: 'dalaran', drowned: 'drowned', kroldok: 'kroldok', alcaz: 'alcaz', blackmaw: 'blackmaw', shaper: 'shaper' };
   const route = q => {
     const stops = [], path = []; let last = null;
     stepsOf(q).forEach((s, i) => { const p = spot(q, s) || last; if (!p) return; let t = stops.find(o => o.n === p[2]); if (!t) stops.push(t = { x: p[0], y: p[1], n: p[2], i: [] }); t.i.push(i + 1); if (path[path.length - 1] !== t) path.push(t); last = p; });
@@ -64,7 +65,7 @@
     const r = q.reward;
     $('plan').innerHTML = `<div><h1>${q.name}</h1><p>${q.why}</p>
         <table class="plain"><tbody><tr><th scope="row">From level</th><td><b>${pick(q.lvl)}</b></td></tr><tr><th scope="row">For</th><td>${sides(q)}</td></tr><tr><th scope="row">Takes</th><td>${pick(q.time)}</td></tr><tr><th scope="row">Group</th><td>${q.group}</td></tr><tr><th scope="row">Reward</th><td><b class="${r[1]}">${r[0]}</b><br>${r[2]}</td></tr></tbody></table>
-        <h2>Before you go</h2><ul class="marks">${q.need.map(x => `<li>${xy(x)}</li>`).join('')}</ul></div>
+        ${GUIDE[q.id] ? `<p>Bosses and loot: <a href="dungeon.html#${GUIDE[q.id]}">${FA.dungeons.find(d => d.id === GUIDE[q.id]).name}</a></p>` : ''}<h2>Before you go</h2><ul class="marks">${q.need.map(x => `<li>${xy(x)}</li>`).join('')}</ul></div>
       <div><h2>What goes wrong</h2><ul class="marks">${pick(q.tips).map(t => `<li>${t}</li>`).join('')}</ul>
         <h2>How sure we are</h2><p class="key">${q.check}</p><p>${pick(q.src).map(s => `<a href="${s[1]}">${s[0]}</a>`).join(', ')}</p></div>
       <div class="mapbox"><h2>The route</h2><p class="key">Numbers are the steps. Places are approximate.</p>${route(q)}</div>`;
