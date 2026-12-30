@@ -21,10 +21,10 @@
   // ---------- first look: the hero in their land ----------
   const over = (cls, s, k) => {
     const c = FA.classes.find(x => x.id === cls);
-    FA.banner({ img: cls, tint: c.color, side: `<svg class="fig" viewBox="-440 -800 880 850" aria-hidden="true">${FA.party(cls)}</svg>`, title: `${FA.crest(cls, 72)}${c.name}`,
+    FA.banner({ img: `class/${cls}-bg`, tint: c.color, side: FA.figure(cls), credit: FA.artBy(cls), title: `${FA.crest(cls, 72)}${c.name}`,
       html: `<nav class="speccards" aria-label="Specialization">${Object.entries(FA.know[cls].specs).map(([x, y]) => `<a href="#${cls}-${x}" ${x === s ? 'aria-current="true"' : ''}>${pic(FACE[`${cls}-${x}`], 52)}<span><strong>${cap(x)}</strong><small>${y.role}</small></span></a>`).join('')}</nav>`,
       over: `<span class="faces">${FA.classes.map(x => `<a href="#${x.id}" title="${x.name}" ${x.id === cls ? 'aria-current="true"' : ''}>${FA.crest(x.id, 44)}<span class="sr">${x.name}</span></a>`).join('')}</span>` });
-    $('over').innerHTML = `<h2>${cap(s)} ${c.name}</h2><p class="lead">${k.how}</p><div class="even"><div><h3>Good at</h3><ul class="ticks">${k.good.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h3>Weak at</h3><ul class="danger">${k.bad.map(x => `<li>${x}</li>`).join('')}</ul></div></div>`;
+    const ch = FA.changes.filter(x => x[1] === cls).slice(0, 3); $('over').innerHTML = `<h2>${cap(s)} ${c.name}</h2><p class="lead">${k.how}</p><div class="even"><div><h3>Good at</h3><ul class="ticks">${k.good.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h3>Weak at</h3><ul class="danger">${k.bad.map(x => `<li>${x}</li>`).join('')}</ul></div></div>${ch.length ? `<div class="box newbox"><h3>What changed for you</h3><ul>${ch.map(x => `<li><b>${+x[0].slice(8)} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[+x[0].slice(5, 7) - 1]}</b><span>${x[2]}</span></li>`).join('')}</ul><p><a href="changes.html#${cls}">All changes for the ${c.name.toLowerCase()}</a></p></div>` : ''}`;
   };
 
   // ---------- gear: the character window from the game ----------
@@ -38,7 +38,7 @@
     };
     const best = Object.keys(FA.gear[spec]).map(s => slotList(s)[0]).filter(Boolean), have = best.filter(i => mine.has(i.id)).length;
     $('doll').innerHTML = `<div class="cells">${LEFT.map(cell).join('')}</div>
-      <figure><svg viewBox="-290 -800 580 850" role="img" aria-label="Your character"><ellipse cx="0" cy="6" rx="240" ry="34" fill="#000" opacity=".25"/>${FA.hero(cls)}</svg><figcaption><b>${have} of ${best.length}</b> best items<i><u style="width:${have / best.length * 100}%"></u></i></figcaption></figure>
+      <figure style="--face:${FA.faceAt[cls] * 2 - 50}%">${FA.figure(cls)}<figcaption><b>${have} of ${best.length}</b> best items<i><u style="width:${have / best.length * 100}%"></u></i></figcaption></figure>
       <div class="cells rightside">${RIGHT.map(cell).join('')}</div><div class="arms">${ARMS.map(cell).join('')}</div>`;
   };
   const picked = () => {

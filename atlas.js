@@ -8,18 +8,26 @@
   FA.setMe = o => FA.store.set('hero', { ...FA.store.get('hero', {}), ...o });
 
   // ---------- quests ----------
-  let map; const all = () => map ??= new Map(FA.qdb.map(r => [r[0], { id: r[0], n: r[1], l: r[2] || r[3] || 0, r: r[3] || 0, d: r[4] || '', c: (r[5] || []).map(i => CL[i]), race: r[6] || '', st: r[7] || [], do: r[8] || [], en: r[9] || 0, xp: r[10] || 0, g: r[11] || 0, it: r[12] || [], rep: r[13] || [], pre: r[14] || [], ch: r[15] || [], nx: r[16] || [], pl: FA.qplaces[r[17] || 0] || '', ar: r[18] || [] }]));
+  // Quests that need a raid or a boss which Forever has not opened. When one opens, take its line out and the quests join the plan.
+  const LATER = {
+    'Molten Core': [6822, 6823, 6824, 7486, 7604, 7621, 7622, 7632, 7633, 7634, 7635, 7636, 7785, 7786, 7787, 7848],
+    'Blackwing Lair': [7761, 7781, 7782, 7783, 7784, 8301, 8303, 8305, 8519, 8555, 8575, 8576, 8577, 8578, 8584, 8585, 8586, 8587, 8597, 8598, 8606, 8620, 8728, 8729, 8733, 8734, 8735, 8736, 8741, 8742, 8743, 8745],
+    "the raids of Ahn'Qiraj": [8747, 8748, 8749, 8750, 8751, 8752, 8753, 8754, 8755, 8756, 8757, 8758, 8759, 8760, 8761, 9023],
+    Naxxramas: [9121, 9122, 9123, 9250, 9251, 9257, 9269, 9270, 9271],
+    'the green dragons in the open world': [8446, 8447]
+  }, later = {}; for (const k in LATER) LATER[k].forEach(i => later[i] = k);
+  let map; const all = () => map ??= new Map(FA.qdb.map(r => [r[0], { id: r[0], n: r[1], l: r[2] || r[3] || 0, r: r[3] || 0, d: r[4] || '', c: (r[5] || []).map(i => CL[i]), race: r[6] || '', st: r[7] || [], do: r[8] || [], en: r[9] || 0, xp: r[10] || 0, g: r[11] || 0, it: r[12] || [], rep: r[13] || [], pre: r[14] || [], ch: r[15] || [], nx: r[16] || [], pl: FA.qplaces[r[17] || 0] || '', ar: r[18] || [], later: later[r[0]] || '' }]));
   FA.q = id => all().get(id); FA.qall = () => [...all().values()];
   FA.qfits = (q, m) => (!q.d || q.d === m.side) && (!q.c.length || q.c.includes(m.cls));
   // from three levels above you to seven below, where a quest still pays more than half of its experience
-  FA.qgood = (q, L) => q.r <= L && (!q.l || q.l <= L + 3 && q.l >= L - 7);
+  FA.qgood = (q, L) => !q.later && q.r <= L && (!q.l || q.l <= L + 3 && q.l >= L - 7);
   // earlier quests of the chain, without those that only the other side gets
   FA.qchain = (q, side = FA.me().side) => q.ch.map(FA.q).filter(x => x && (!x.d || x.d === (q.d || side)));
   // earlier quests of the chain that are still open
   FA.qbefore = (q, m) => q.ch.map(FA.q).filter(x => x && FA.qfits(x, m) && !FA.isDone(x.id));
   const dun = {}; FA.qdungeon = id => { if (!FA.dunq) return ''; if (!dun.ok) { dun.ok = 1; Object.entries(FA.dunq).forEach(([d, l]) => l.forEach(x => dun[x[0]] ??= d)); } return dun[id] || ''; };
   // experience goes down when a quest is far below you
-  FA.qxp = (q, L) => { const d = L - q.l; return Math.round(q.xp * (d <= 5 ? 1 : d === 6 ? .8 : d === 7 ? .6 : d === 8 ? .4 : d === 9 ? .2 : .1)); };
+  FA.qxp = (q, L) => { if (q.later) return 0; const d = L - q.l; return Math.round(q.xp * (d <= 5 ? 1 : d === 6 ? .8 : d === 7 ? .6 : d === 8 ? .4 : d === 9 ? .2 : .1)); };
   const zid = p => typeof p[1] === 'number' ? FA.qzones[p[1]] : '';
   FA.qstart = (q, side) => { const s = q.st.filter(p => p.length > 3); return s.find(p => FA.zinfo[zid(p)].s === side) || s.find(p => !FA.zinfo[zid(p)].s) || s[0] || q.st[0] || null; };
   FA.zof = zid;
@@ -33,7 +41,7 @@
 
   // ---------- the map of a zone ----------
   // pins: {x, y, n, t, k, i}; areas: [x, y, r, text]; dots: {c, p: [[x, y]], t}
-  FA.zmap = ({ z, pins = [], areas = [], dots = [], names = true, small = false, note = '' }) => {
+  FA.zmap = ({ z, pins = [], areas = [], dots = [], path = [], names = true, small = false, note = '' }) => {
     const Z = FA.zinfo[z], X = x => (x * 10.8).toFixed(0), Y = y => (y * 7.2).toFixed(0);
     // names never lie over each other or over a pin: right of the dot, left of it, or only the dot
     const W = small ? 440 : 570, taken = pins.map(p => [p.x * W / 100 - 17, p.y * W / 150 - 17, p.x * W / 100 + 17, p.y * W / 150 + 17]).concat(Z.p.filter(p => !small || p[4] === 't').map(p => [p[1] * W / 100 - 3, p[2] * W / 150 - 3, p[1] * W / 100 + 3, p[2] * W / 150 + 3]));
@@ -43,7 +51,7 @@
     what.forEach(g => taken.push([g.x * W / 100 - 62, g.y * W / 150 - 9 * g.t.length, g.x * W / 100 + 62, g.y * W / 150 + 9 * g.t.length]));
     const lab = names ? [...Z.p].filter(p => !small || p[4] === 't').sort((a, b) => 'tcm'.indexOf(a[4]) - 'tcm'.indexOf(b[4])).map(p => `<span class="zlab ${p[4]} s${p[3]}" style="left:${p[1]}%;top:${p[2]}%" title="${esc(p[0])}"><i></i><em class="${side(p)}">${p[0]}</em></span>`).join('') : '';
     return `<figure class="zmap ${small ? 'small' : ''}" data-z="${z}"><div class="zpic"><img src="img/zones/${z}.webp" alt="Map of ${esc(Z.n)}" width="1080" height="720" loading="lazy">
-      <svg viewBox="0 0 1080 720" aria-hidden="true">${areas.map(a => `<circle class="zarea" cx="${X(a[0])}" cy="${Y(a[1])}" r="${Math.max(20, a[2] * 10.8 + 10).toFixed(0)}"/>`).join('')}${dots.map(d => `<g fill="${d.c}" class="zdots">${d.p.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${d.r || 6}"/>`).join('')}</g>`).join('')}</svg>
+      <svg viewBox="0 0 1080 720" aria-hidden="true">${path.length > 2 ? `<polyline class="zroute0" points="${path.map(p => `${X(p[0])},${Y(p[1])}`).join(' ')}"/><polyline class="zroute" points="${path.map(p => `${X(p[0])},${Y(p[1])}`).join(' ')}"/>` : ''}${areas.map(a => `<circle class="zarea" cx="${X(a[0])}" cy="${Y(a[1])}" r="${Math.max(20, a[2] * 10.8 + 10).toFixed(0)}"/>`).join('')}${dots.map(d => `<g fill="${d.c}" class="zdots">${d.p.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${d.r || 6}"/>`).join('')}</g>`).join('')}</svg>
       ${lab}${what.map(g => `<span class="zwhat" style="left:${Math.min(88, Math.max(12, g.x))}%;top:${g.y}%">${g.t.map(esc).join('<br>')}</span>`).join('')}${pins.map(p => `<button type="button" class="zpin ${p.k || ''}" style="left:${p.x}%;top:${p.y}%" ${p.i !== undefined ? `data-i="${p.i}"` : ''} title="${esc(p.t || '')}${p.t ? ', ' : ''}${(+p.x).toFixed(1)}, ${(+p.y).toFixed(1)}"><b>${p.n ?? ''}</b></button>`).join('')}</div>
       <figcaption><b>${Z.n}</b><span class="zxy"></span>${note ? `<span>${note}</span>` : ''}<button type="button" class="link zbig">Larger map</button></figcaption></figure>`;
   };
@@ -68,7 +76,7 @@
   FA.qview = (q, { side = FA.me().side, head = false, big = false } = {}) => {
     const s = FA.qstart(q, side), more = q.st.filter(p => p !== s && p.length > 3 && zid(p) !== (s && zid(s))), before = FA.qchain(q, side), nx = q.nx.map(FA.q).filter(x => x && (!x.d || x.d === side))[0], maps = FA.qmaps(q, side);
     const first = before[0], bs = first && FA.qstart(first, side), choose = q.it.filter(i => i[3] === 'c'), sure = q.it.filter(i => i[3] !== 'c');
-    return `<div class="qv">${head ? `<p class="qvf">${FA.qfacts(q)}</p>` : ''}<div class="qvt">
+    return `<div class="qv">${head ? `<p class="qvf">${FA.qfacts(q)}</p>` : ''}${q.later ? `<p class="warn">You cannot finish this yet. It needs ${q.later}, and Forever has not opened that so far.</p>` : ''}<div class="qvt">
       ${before.length ? `<div class="qvb"><b>${before.length === 1 ? 'One quest comes' : `${before.length} quests come`} before this</b><ol>${before.slice(0, 6).map(b => { const p = FA.qstart(b, side); return `<li class="${FA.isDone(b.id) ? 'done' : ''}"><a href="quests.html#q${b.id}">${esc(b.n)}</a>${p ? ` <small>${esc(p[0])}${zid(p) ? `, ${FA.zinfo[zid(p)].n}` : ''}</small>` : ''}</li>`; }).join('')}</ol>${before.length > 6 ? `<p><a href="quests.html#q${q.id}">${before.length - 6} more in the whole story</a></p>` : ''}${bs && zid(bs) ? `<p>Start with ${FA.at(bs)}</p>` : ''}</div>` : ''}
       <ol class="qsteps">${s ? `<li class="a">Pick it up from ${FA.at(s)}${more.length ? `<small>Also from ${more.map(p => FA.at(p)).join('; ')}</small>` : ''}</li>` : ''}
         ${q.do.map(d => `<li>${d[2] ? `<a href="https://www.wowhead.com/forever/item=${d[2]}">${esc(d[0])}</a>` : esc(d[0])}${d[1] ? `<small>${from(d[0], d[1])}</small>` : ''}</li>`).join('')}
@@ -78,17 +86,19 @@
       <div class="qvm">${maps.slice(0, 3).map(m => FA.zmap({ ...m, small: !big })).join('') || '<p class="key">Nobody has published the exact place yet.</p>'}</div></div>`;
   };
   // a line in a list; the details open under it
-  FA.qrow = (q, { side, note = '', L = 0, no = '', where = '' } = {}) => { const ok = FA.isDone(q.id), xp = L ? FA.qxp(q, L) : q.xp, bf = FA.qchain(q, side).length; return `<li class="qr ${ok ? 'done' : ''}" data-q="${q.id}"><input class="check" type="checkbox" value="${q.id}" ${ok ? 'checked' : ''} aria-label="Done: ${esc(q.n)}"><button type="button" class="qopen" aria-expanded="false"><b class="ql">${q.l || q.r}</b><span><strong>${esc(q.n)}</strong><small>${[q.c.length ? FA.classes.find(x => x.id === q.c[0]).name + ' only' : '', q.race ? q.race + ' only' : '', FA.qdungeon(q.id) ? 'Dungeon' : '', bf ? `after ${bf} other${bf > 1 ? 's' : ''}` : '', L && q.r > L ? `from level ${q.r}` : '', note].filter(Boolean).join(', ')}</small></span><em>${xp ? FA.znum(xp) + ' XP' : ''}${q.it.length ? `<i title="Gives an item" class="${Q[Math.max(...q.it.map(i => i[2]))]}">◆</i>` : ''}</em></button>${where ? `<p class="qwhere">${no ? `<b class="pn">${no}</b>` : ''}${where}</p>` : ''}</li>`; };
+  FA.qrow = (q, { side, note = '', L = 0, no = '', where = '' } = {}) => { const ok = FA.isDone(q.id), xp = q.later ? 0 : L ? FA.qxp(q, L) : q.xp, bf = FA.qchain(q, side).length; return `<li class="qr ${ok ? 'done' : ''}" data-q="${q.id}"><input class="check" type="checkbox" value="${q.id}" ${ok ? 'checked' : ''} aria-label="Done: ${esc(q.n)}"><button type="button" class="qopen" aria-expanded="false"><b class="ql">${q.l || q.r || '•'}</b><span><strong>${esc(q.n)}</strong><small>${[q.later ? `<i class="notyet">not possible yet, needs ${q.later}</i>` : '', q.c.length ? FA.classes.find(x => x.id === q.c[0]).name + ' only' : '', q.race ? q.race + ' only' : '', FA.qdungeon(q.id) ? 'Dungeon' : '', bf ? `after ${bf} other${bf > 1 ? 's' : ''}` : '', L && q.r > L ? `from level ${q.r}` : '', note].filter(Boolean).join(', ')}</small></span><em>${xp ? FA.znum(xp) + ' XP' : ''}${q.it.length ? `<i title="Gives an item" class="${Q[Math.max(...q.it.map(i => i[2]))]}">◆</i>` : ''}</em></button>${where ? `<p class="qwhere">${no ? `<b class="pn">${no}</b>` : ''}${where}</p>` : ''}</li>`; };
   document.addEventListener('click', e => { const b = e.target.closest('.qopen'); if (!b) return; const li = b.closest('.qr'), on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); li.querySelector('.qv')?.remove(); if (on) li.insertAdjacentHTML('beforeend', FA.qview(FA.q(+li.dataset.q), { head: true })); });
   document.addEventListener('change', e => { const c = e.target.closest('.qr > .check'); if (!c) return; FA.setDone(+c.value, c.checked); c.closest('.qr').classList.toggle('done', c.checked); document.dispatchEvent(new CustomEvent('fa-done')); });
 
   // people standing together become one stop on the map
-  FA.stops = (qs, side, z) => { const g = []; for (const q of qs) { const s = q.st.find(p => p.length > 3 && zid(p) === z) || FA.qstart(q, side); if (!s || zid(s) !== z) continue; let h = g.find(x => Math.hypot(x.x - s[2], (x.y - s[3]) / 1.5) < 4.2); if (!h) g.push(h = { x: s[2], y: s[3], q: [], who: new Set(), n: 0 }); h.q.push([q, s]); h.who.add(s[0]); h.x = (h.x * h.n + s[2]) / (h.n + 1); h.y = (h.y * h.n + s[3]) / (h.n + 1); h.n++; } g.forEach(h => { const p = FA.zinfo[z].p.map(p => [p, Math.hypot(p[1] - h.x, (p[2] - h.y) / 1.5)]).sort((a, b) => a[1] - b[1])[0]; h.name = p && p[1] < 5.5 ? p[0][0] : [...h.who].slice(0, 2).join(' and '); h.x = +h.x.toFixed(1); h.y = +h.y.toFixed(1); }); return g.sort((a, b) => b.q.length - a.q.length); };
+  const walk = g => { if (g.length < 3) return g; const D = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) / 1.5), left = g.slice(1), r = [g[0]]; while (left.length) { let k = 0; left.forEach((h, i) => { if (D(r[r.length - 1], h) < D(r[r.length - 1], left[k])) k = i; }); r.push(...left.splice(k, 1)); }
+    for (let n = 0, better = true; better && n < 40; n++) { better = false; for (let i = 1; i < r.length - 1; i++) for (let k = i + 1; k < r.length; k++) { const a = D(r[i - 1], r[i]) + (r[k + 1] ? D(r[k], r[k + 1]) : 0), b = D(r[i - 1], r[k]) + (r[k + 1] ? D(r[i], r[k + 1]) : 0); if (b < a - .01) { r.splice(i, k - i + 1, ...r.slice(i, k + 1).reverse()); better = true; } } } return r; };
+  FA.stops = (qs, side, z) => { const g = []; for (const q of qs) { const s = q.st.find(p => p.length > 3 && zid(p) === z) || FA.qstart(q, side); if (!s || zid(s) !== z) continue; let h = g.find(x => Math.hypot(x.x - s[2], (x.y - s[3]) / 1.5) < 4.2); if (!h) g.push(h = { x: s[2], y: s[3], q: [], who: new Set(), n: 0 }); h.q.push([q, s]); h.who.add(s[0]); h.x = (h.x * h.n + s[2]) / (h.n + 1); h.y = (h.y * h.n + s[3]) / (h.n + 1); h.n++; } g.forEach(h => { const p = FA.zinfo[z].p.map(p => [p, Math.hypot(p[1] - h.x, (p[2] - h.y) / 1.5)]).sort((a, b) => a[1] - b[1])[0]; h.name = p && p[1] < 5.5 ? p[0][0] : [...h.who].slice(0, 2).join(' and '); h.x = +h.x.toFixed(1); h.y = +h.y.toFixed(1); }); return walk(g.sort((a, b) => b.q.length - a.q.length)); };
 
   // the map of one zone on the left, the stops with their quests on the right
   FA.questMap = (el, { z, qs, side, L, over = '', under = '' }) => {
     const S = FA.stops(qs, side, z), used = new Set(S.flatMap(s => s.q.map(x => x[0].id))), loose = qs.filter(q => !used.has(q.id));
-    el.innerHTML = `<div class="maprow"><div class="stick">${over}${FA.zmap({ z, pins: S.map((s, i) => ({ x: s.x, y: s.y, n: i + 1, i, t: s.name })) })}${under}</div>
+    el.innerHTML = `<div class="maprow"><div class="stick">${over}${FA.zmap({ z, path: S.map(s => [s.x, s.y]), pins: S.map((s, i) => ({ x: s.x, y: s.y, n: i + 1, i, t: s.name })) })}${S.length > 2 ? '<p class="key">The line is a short walk through all givers. Start at 1, where the most quests are.</p>' : ''}${under}</div>
       <div class="stops half">${S.map((s, i) => `<section class="stop" data-i="${i}"><header><b>${i + 1}</b><h3>${s.name}</h3><small>${s.q.length} ${s.q.length === 1 ? 'quest' : 'quests'}</small>${FA.xy(z, s.x, s.y, s.name)}</header><ul class="qlist">${s.q.sort((a, b) => b[0].l - a[0].l || b[0].xp - a[0].xp).map(([q]) => FA.qrow(q, { side, L })).join('')}</ul></section>`).join('')}
       ${loose.length ? `<section class="stop"><header><h3>Without a fixed place</h3><small>From an item, or the place is not known yet</small></header><ul class="qlist">${loose.map(q => FA.qrow(q, { side, L })).join('')}</ul></section>` : ''}${S.length || loose.length ? '' : '<p>No quests here for this choice.</p>'}</div></div>`;
   };

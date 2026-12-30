@@ -75,11 +75,22 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 | Frakcie a prečo sa ich oplatí robiť | `factions.js` |
 | Knihy, tašky zadarmo, skryté veci | `treasure-data.js` |
 | Kúzla, zvieratá pre huntera, tréneri na stránke triedy | `class-more.js` |
+| Hľadač vecí a surovín | `items.js`, dáta v `db/items.js` |
+| Zoznam receptov v profesiách | `recview.js`, dáta v `db/recipes.js` |
+| Vzácne potvory | `zones.js`, dáta v `db/rares.js` |
+| Rasy, ich schopnosti a mounty | `races-data.js` |
+| Legacy body: vetvy a výzvy | `legacy.js` |
+| Kalendár: dátumy udalostí a čo na nich robiť | `calendar-data.js` |
+| Hardcore | `hardcore.js` |
+| Prvý večer, nastavenia, makrá, slovník | `start.js` |
+| Čo Blizzard zmenil | `changes-data.js` |
+| Prehľad všetkých návodov | `guides.js` |
+| Questy, ktoré čakajú na neotvorený raid | `atlas.js`, zoznam `LATER` |
 | Veľké dáta: questy, ceny, farmy, reputácie, súradnice | priečinok `db` |
 | Obrázky máp zón | priečinok `img/zones` |
 | Vzhľad všetkých guidov (dungeony, questy, triedy...) | `guide.css` |
 | Farba svetla pre jednotlivé dungeony | `dungeon.js`, zoznam `TINT` |
-| Obrázky hrdinov (9 tried) | `heroes.js` |
+| Obrázky tried a rás (maľby od Blizzardu) | priečinok `img/class` |
 | Obrázky miest | priečinok `img`, vyrábajú sa v `art-src` |
 | Úvod: výber postavy a plán pre level | `home.js` |
 | Menu, tlačidlá, písmo a úvodná stránka | `style.css` |
@@ -99,7 +110,11 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 
 Prvé slovo je zóna (rovnaké meno ako obrázok v `img/zones`), potom dve čísla a meno.
 
-**Ceny v zlate** sú z 23. decembra 2026 zo súboru `db/money.js`. Keď chceš novšie, napíš mi a obnovím ich.
+**Nová zmena od Blizzardu** je jeden riadok v `changes-data.js`: dátum, trieda (alebo iná téma) a krátka veta.
+
+**Keď Blizzard otvorí nový raid** (napríklad Molten Core), vymaž jeho riadok zo zoznamu `LATER` v `atlas.js`. Jeho questy sa hneď ukážu v pláne. Veci z neho treba znova vygenerovať, na to mi napíš.
+
+**Ceny v zlate** sú z 23. decembra 2026 (`db/money.js`), ceny surovín z 31. decembra 2026 (`db/items.js`). Keď chceš novšie, napíš mi a obnovím ich.
 
 **Skutočné fotky z hry** sú v `img/photo` a zoznam je v `base.js` pri `FA.photos`. Keď z neho meno vymažeš, stránka ukáže pôvodnú kresbu. Fotky patria Blizzardu, preto na webe nesmú byť reklamy ani predaj.
 

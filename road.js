@@ -25,7 +25,7 @@
   document.querySelectorAll('.jump').forEach(b => b.addEventListener('click', jump));
 
   // ---------- raids, classes, countdown ----------
-  $('wall').innerHTML = classes.map(c => `<a href="class.html#${c.id}" style="--c:${c.color}"><img src="img/${c.id}-s.webp" alt="" loading="lazy"><svg viewBox="-260 -800 520 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${FA.hero(c.id)}</svg><div>${FA.crest(c.id, 60)}<strong>${c.name}</strong>${c.specs.map(s => `<span>${s}</span>`).join('')}</div></a>`).join('');
+  $('wall').innerHTML = classes.map(c => `<a href="class.html#${c.id}" style="--c:${c.color};--fx:-${FA.faceAt[c.id]}%"><img src="img/class/${c.id}-bg.webp" alt="" loading="lazy">${FA.figure(c.id)}<div><img class="emblem" src="img/class/${c.id}-crest.webp" alt=""><strong>${c.name}</strong>${c.specs.map(s => `<span>${s}</span>`).join('')}</div></a>`).join('');
   const now = new Date(), days = Math.round((new Date(2027, 1, 4) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
   $('days').textContent = days > 1 ? `${days} days to go` : days === 1 ? 'Tomorrow' : days === 0 ? 'Today' : 'Live now';
 }

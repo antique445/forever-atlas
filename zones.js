@@ -16,7 +16,7 @@
     $('rows').innerHTML = `${best.length ? `<h2>Most to do at level ${m.lvl}</h2><div class="dcards">${best.map(card).join('')}</div>` : ''}${PART.map(([t, f]) => `<h2>${t}</h2><div class="dcards">${IDS.filter(i => f(Z[i]) && (!Z[i].s || only !== 'mine' || Z[i].s === m.side)).sort((a, b) => Z[a].lo - Z[b].lo || Z[a].hi - Z[b].hi).map(card).join('')}</div>`).join('')}`;
   };
   const gallery = () => {
-    cur = null; document.title = 'Zone maps'; $('bar').innerHTML = FA.meBar(`<label class="tick"><input type="checkbox" class="check" name="only" ${only === 'mine' ? 'checked' : ''}> Hide zones of the other side</label>`); list(); travel(); FA.face('list');
+    cur = null; document.title = 'Zone maps'; $('bar').innerHTML = FA.meBar(`<label class="tick"><input type="checkbox" class="check" name="only" ${only === 'mine' ? 'checked' : ''}> Hide zones of the other side</label>`); list(); travel(); rares(); FA.face('list');
     FA.banner({ img: 'zones', tint: '#7aa8d0', title: 'Zones', html: `<p class="lead">${IDS.length} maps with every quest, herb, vein, rare and trainer at its exact place.</p>` });
   };
 
@@ -27,6 +27,14 @@
     const fl = IDS.flatMap(i => Z[i].f.filter(f => f[3] === s || f[3] === 'N').map(f => [i, f])).sort((a, b) => Z[a[0]].c.localeCompare(Z[b[0]].c) || Z[a[0]].n.localeCompare(Z[b[0]].n)), tbl = c => `<div><h3>${c === 'E' ? 'Eastern Kingdoms' : 'Kalimdor'}</h3><div class="scrollx"><table><tbody>${fl.filter(x => Z[x[0]].c === c).map(([i, f]) => `<tr><td>${A(i, Z[i].n)}</td><td>${f[0]}</td><td>${FA.xy(i, f[1], f[2], f[0])}</td></tr>`).join('')}</tbody></table></div></div>`;
     $('travel').innerHTML = `<h2>Boats, zeppelins and the tram</h2><div class="even"><div><h3>${s === 'A' ? 'For the Alliance' : 'For the Horde'}</h3><ul class="routes">${SEA[s].map(x => `<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul></div><div><h3>For everyone</h3><ul class="routes">${SEA.N.map(x => `<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul><ul class="ticks gap"><li>The guard next to a boat or a zeppelin tells you where it goes.</li><li>Nobody can fly on a mount in Forever. Flight masters and ships are the fast ways.</li><li>Talk to every flight master you pass. You can only fly to places you have visited.</li></ul></div></div><h2>Flight masters of the ${s === 'A' ? 'Alliance' : 'Horde'}</h2><div class="even">${tbl('E')}${tbl('K')}</div>`;
   };
+
+  // ---------- every rare in one list ----------
+  const RF = { near: true, z: '', loot: false, tame: false, t: '', sel: 0, n: 40 };
+  const rares = () => { const el = $('rares'); if (!FA.rares) { el.innerHTML = '<h2>Rare creatures</h2><p>Loading…</p>'; return FA.load('rares').then(rares, () => { el.innerHTML = ''; }); }
+    const m = FA.me(), tame = new Set(FA.pets.map(p => p[7])), dead = new Set(FA.store.get('rares', [])), L = FA.rares.map((r, i) => [r, i]).filter(([r]) => (!RF.near || Math.abs((r[1] || 60) - m.lvl) <= 5) && (!RF.z || r[4] === RF.z) && (!RF.loot || r[8].length) && (!RF.tame || tame.has(r[6])) && (!RF.t || r[0].toLowerCase().includes(RF.t.toLowerCase()))); if (!L.some(x => x[1] === RF.sel)) RF.sel = L[0]?.[1]; const s = FA.rares[RF.sel], it = r => r[8].map(([i, p]) => `<a class="${['poor', 'common', 'uncommon', 'rare', 'epic'][FA.rareItems[i][1]]}" href="items.html#i${i}">${FA.rareItems[i][0]}</a>${p ? ` ${p}%` : ''}`).join(', ');
+    const zs = [...new Set(FA.rares.map(r => r[4]))].sort((a, b) => Z[a].n.localeCompare(Z[b].n));
+    el.innerHTML = `<h2>${FA.rares.length} rare creatures</h2><p>They have a silver dragon around the picture, come back after some hours and drop better things. Forever gave many of them new loot.</p><div class="filters">${FA.meBar()}<label class="tick"><input type="checkbox" class="check" name="rnear" ${RF.near ? 'checked' : ''}> Only close to my level</label><label class="tick"><input type="checkbox" class="check" name="rloot" ${RF.loot ? 'checked' : ''}> With named loot</label><label class="tick"><input type="checkbox" class="check" name="rtame" ${RF.tame ? 'checked' : ''}> Hunters can tame it</label><label class="lvlbox">Zone <select name="rz"><option value="">all</option>${zs.map(z => `<option value="${z}" ${z === RF.z ? 'selected' : ''}>${Z[z].n}</option>`).join('')}</select></label></div>${s && L.length ? `<div class="maprow"><div class="stick">${FA.zmap({ z: s[4], pins: s[5].slice(0, 1).map(p => ({ x: p[0], y: p[1], n: '★', t: s[0] })), dots: [{ c: '#ffd24a', p: s[5], r: 9 }] })}<p class="key"><b>${s[0]}</b> in <a href="#${s[4]}/rare">${Z[s[4]].n}</a>. ${s[5].length > 1 ? 'The dots are its other known places. ' : ''}<a href="https://www.wowhead.com/forever/npc=${s[6]}">Wowhead</a></p></div><div class="stops"><ul class="dotlist one rares rlist2">${L.slice(0, RF.n).map(([r, i]) => `<li class="${dead.has(r[6]) ? 'dead' : ''}"><input class="check" type="checkbox" name="rdead" value="${r[6]}" ${dead.has(r[6]) ? 'checked' : ''} aria-label="Killed ${r[0].replace(/"/g, '')}"><button type="button" class="pt" data-rare="${i}" aria-pressed="${i === RF.sel}"><b>${r[1] || '?'}</b><span><strong>${r[0]}</strong><small>${[Z[r[4]].n, r[3] ? 'elite' : '', tame.has(r[6]) ? `tameable${r[7] ? ` ${r[7].toLowerCase()}` : ''}` : ''].filter(Boolean).join(', ')}</small></span></button>${r[8].length ? `<p>${it(r)}</p>` : ''}</li>`).join('')}</ul>${L.length > RF.n ? '<p class="moreline"><button type="button" class="go ghost" data-rmore>Show more</button></p>' : ''}</div></div>` : '<p>No rare fits. Take a tick away.</p>'}`; FA.layout(); };
+  $('rares').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const y = scrollY; if (b.dataset.rare) { RF.sel = +b.dataset.rare; rares(); scrollTo(0, y); const r = document.querySelector('#rares .stick').getBoundingClientRect(); if (r.bottom < 90) document.querySelector('#rares .stick').scrollIntoView({ behavior: 'smooth', block: 'start' }); } else if (b.dataset.rmore !== undefined) { RF.n += 60; rares(); scrollTo(0, y); } });
 
   // ---------- one zone ----------
   const LOOK = { snow: '#9ac0e8', E: '#8ab070', K: '#d0a050' };
@@ -91,15 +99,17 @@
   document.addEventListener('change', e => {
     const n = e.target.name, one = document.body.dataset.face === 'one';
     if (n === 'only') { only = e.target.checked ? 'mine' : 'all'; FA.store.set('zone-only', only); return list(); }
+    if (/^r(near|loot|tame|z)$/.test(n)) { if (n === 'rz') { RF.z = e.target.value; if (RF.z) RF.near = false; } else RF[n.slice(1)] = e.target.checked; RF.n = 40; const y = scrollY; rares(); return scrollTo(0, y); }
+    if (n === 'rdead') { const d = new Set(FA.store.get('rares', [])), v = +e.target.value; d[e.target.checked ? 'add' : 'delete'](v); FA.store.set('rares', [...d]); return e.target.closest('li').classList.toggle('dead', e.target.checked); }
     if (n === 'fit') { fit = e.target.value; FA.store.set('zone-fit', fit); return draw(); }
     if (n === 'hide') { hide = e.target.checked; return draw(); }
-    if (FA.meRead(e)) one ? (draw(), info()) : (list(), travel());
+    if (FA.meRead(e)) one ? (draw(), info()) : (list(), travel(), rares());
   });
   $('explore').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.tab) { tab = d.tab; pick = null; draw(); } else if (d.dot) { off[off.has(+d.dot) ? 'delete' : 'add'](+d.dot); draw(); } else if (d.all) { const n = db().herb.length + db().ore.length + db().chest.length; off = new Set(+d.all ? [] : [...Array(n).keys()]); draw(); }
     else if (d.kind) { kind = d.kind; pick = null; draw(); } else if (d.mob) { pick = +d.mob; draw(); } else if (d.who) { who = d.who; pick = null; draw(); }
   });
-  const route = async () => { const h = decodeURIComponent(location.hash.slice(1)); if (!Z[h.split('/')[0]]) { gallery(); if (h !== 'travel') scrollTo(0, 0); } else { open(h); scrollTo(0, 0); } };
+  const route = async () => { const h = decodeURIComponent(location.hash.slice(1)); if (!Z[h.split('/')[0]]) { gallery(); if (h !== 'travel' && h !== 'rares') scrollTo(0, 0); else { let n = 0; const go = () => { FA.goTo(h, false); if (n++ < 6) setTimeout(go, 150); }; go(); } } else { open(h); scrollTo(0, 0); } };
   route(); addEventListener('hashchange', route);
 }

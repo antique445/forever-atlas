@@ -23,10 +23,10 @@
     ] },
     { id: 'camp', name: 'Camping', h: 'Camp like you mean it', p: 'Camps are new in Forever. A minute of sitting is worth an hour of buffs.', tips: [
       ['Learn Cooking first', 'Skill 1 is enough for a Basic Campfire. You need Flint and Tinder and Simple Wood, both sold by vendors.', G2],
-      ['Know your slots', 'A basic fire holds 3 camp objects. Journeyman needs Cooking 140 and Star Wood for 5. Expert needs 220 and Thick Logs for 10.', G1],
+      ['Know your slots', 'A basic fire holds 3 camp objects. Journeyman needs Cooking 90 and Star Wood for 5. Expert needs 220 and Thick Logs for 10.', G1],
       ['One object each', 'Every player can place one, once an hour. Four friends with four professions make a real camp.', B],
       ['Sit for one minute', 'That is when the buffs land. The fire burns for about 10 minutes, so sit down first and sort bags after.', B],
-      ['Do not double up', 'A camp buff replaces the same buff from a class. If your priest gives stamina, bring something other than a first aid kit.', B],
+      ['Camp buffs wait for you', 'Since 18 December the same buff from a class only pauses your camp buff. It comes back when the class buff runs out.', B],
       ['Camp at the dungeon door', 'Everyone is standing there anyway, and you walk in buffed.', O],
       ['The tent is the best one', 'It gives rested experience, up to 5% of a level, again every hour, and it survives death.', G3],
       ['Two Legacy perks help campers', 'Field Guide shortens the wait for the next object. Permanence makes camp buffs last 50% longer.', B]

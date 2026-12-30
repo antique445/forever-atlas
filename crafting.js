@@ -23,7 +23,7 @@
       <div class="even"><div><h2>How skill works</h2><table><thead><tr><th>Rank</th><th>Skill</th><th>From skill</th><th>Your level</th></tr></thead><tbody><tr><td>Apprentice</td><td>1 to 75</td><td></td><td>1 or 5</td></tr><tr><td>Journeyman</td><td>75 to 150</td><td>50</td><td>10</td></tr><tr><td>Expert</td><td>150 to 225</td><td>125</td><td>20</td></tr><tr><td>Artisan</td><td>225 to 300</td><td>200</td><td>35</td></tr></tbody></table>
         <p class="key">Gathering can start at level 1, crafting at level 5. Cooking, First Aid and Fishing need 225 for Artisan.</p></div>
         <div><h2>Cheaper leveling</h2><ul class="ticks"><li>Orange recipes always give a point, yellow often, green rarely, grey never.</li><li>Legacy talent <b>Working Overtime</b> gives more points from green recipes. Take it before you level a crafting profession.</li><li><b>Bartering</b> lowers vendor prices, and <b>Dedicated Study</b> gives one free point a day.</li><li>Learn the next rank before you hit the cap, or the crafts are wasted.</li></ul></div></div>
-      <h2>What each one adds to a camp</h2><p class="key">Every player can place one object. Camp buffs do not stack with the class buff they copy.</p><div class="scrollx"><table><thead><tr><th>Profession</th><th>Skill 20, 140 and 300</th><th>Buff</th></tr></thead><tbody>${Object.values(P).map(p => `<tr><td><b>${p.name}</b></td><td>${p.camp.join(', ')}</td><td>${p.buff}</td></tr>`).join('')}</tbody></table></div>`;
+      <h2>What each one adds to a camp</h2><p class="key">Every player can place one object. A camp buff waits while the same buff from a class is on you.</p><div class="scrollx"><table><thead><tr><th>Profession</th><th>Skill 20, 140 and 300</th><th>Buff</th></tr></thead><tbody>${Object.values(P).map(p => `<tr><td><b>${p.name}</b></td><td>${p.camp.join(', ')}</td><td>${p.buff}</td></tr>`).join('')}</tbody></table></div>`;
   };
 
   // ---------- one profession ----------
@@ -86,6 +86,9 @@
     $('lootlist').innerHTML = `<ul class="cardflow">${l.map(([id, n, q, i, lvl, st, fx, wp, sl, sd, w]) => `<li class="rq${q}">${ic(i, 46)}<div><a class="${Q[q]}" href="${wh(id)}">${n}</a><p>${sl}, level ${lvl}${sd ? `, ${sd === 'A' ? 'Alliance' : 'Horde'} only` : ''}</p><p class="st">${[wp, st].filter(Boolean).join('. ')}</p>${fx ? `<p class="fx">${fx}</p>` : ''}<p class="wanted">${w[0][1] ? 'Good for ' : 'Best for '}${w.filter(x => w[0][1] || !x[1]).slice(0, 3).map(x => spec(x[0])).join(', ')}${w.length > 3 ? ` and ${w.length - 3} more` : ''}</p></div></li>`).join('')}</ul>`;
   };
 
+  // ---------- every recipe ----------
+  const recipes = id => { const el = $('recipes'), has = !/herbalism|skinning|fishing/.test(id); el.classList.toggle('none', !has); if (!has) return; el.innerHTML = '<h2>All recipes</h2><p>Loading…</p>'; Promise.all([FA.recipes || FA.load('recipes'), FA.reps || FA.load('reps')]).then(() => { if (cur === id && FA.recipes[id]) FA.recipeList(el, id); }).catch(() => { el.innerHTML = '<h2>All recipes</h2><p>The list did not load. Try again.</p>'; }); };
+
   // ---------- consumables ----------
   let consAt = 0;
   const cons = () => {
@@ -97,7 +100,7 @@
   $('conslist').addEventListener('click', e => { const b = e.target.closest('[data-cons]'); if (b) { consAt = +b.dataset.cons; cons(); } });
   const open = id => {
     if (!P[id]) return false;
-    if (id !== cur) rank = 0; cur = id; const p = P[id]; FA.store.set('craft', id); FA.face('one'); tsel = 0; allWrits = false; over(p); path(p); shop(p); earn(p); gather(); made(p); FA.layout();
+    if (id !== cur) rank = 0; cur = id; const p = P[id]; FA.store.set('craft', id); FA.face('one'); tsel = 0; allWrits = false; over(p); path(p); shop(p); earn(p); gather(); made(p); recipes(id); FA.layout();
     document.title = `${p.name}, profession guide`;
     return true;
   };
@@ -110,6 +113,6 @@
   });
   document.addEventListener('click', e => { const b = e.target.closest('.xy[data-xy]'); if (!b) return; const t = '/way ' + b.dataset.xy; navigator.clipboard?.writeText(t).then(() => FA.notice(`Copied ${t}`), () => FA.notice(t)); });
 
-  const route = () => { open(location.hash.slice(1)) || all(); scrollTo(0, 0); };
+  const route = () => { const [id, part] = location.hash.slice(1).split('/'); open(id) || all(); scrollTo(0, 0); if (part) { let n = 0; const go = () => { FA.goTo(part, false); if (n++ < 6) setTimeout(go, 120); }; go(); } };
   route(); addEventListener('hashchange', route);
 }

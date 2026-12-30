@@ -8,7 +8,7 @@
   // ---------- who you are ----------
   const top = () => {
     const m = me(), c = FA.classes.find(x => x.id === m.cls); FA.setClass(m.cls);
-    FA.banner({ img: m.cls, tint: c.color, side: `<svg class="fig" viewBox="-440 -800 880 850" aria-hidden="true">${FA.party(m.cls)}</svg>`, title: `${FA.crest(m.cls, 72)}Level ${m.lvl} ${c.name}`,
+    FA.banner({ img: `class/${m.cls}-bg`, tint: c.color, side: FA.figure(m.cls), credit: FA.artBy(m.cls), title: `${FA.crest(m.cls, 72)}Level ${m.lvl} ${c.name}`,
       over: `<span class="faces">${FA.classes.map(x => `<button type="button" data-cls="${x.id}" title="${x.name}" ${x.id === m.cls ? 'aria-current="true"' : ''}>${FA.crest(x.id, 44)}<span class="sr">${x.name}</span></button>`).join('')}</span>`,
       html: `<div class="mebox"><span class="stepper"><button type="button" data-step="-1" aria-label="One level down">−</button><label><span class="sr">My level</span><input type="number" name="lvl" min="1" max="60" value="${m.lvl}" inputmode="numeric"></label><button type="button" data-step="1" aria-label="One level up">+</button></span>
         <div class="seg" role="group" aria-label="Faction"><label><input type="radio" name="side" value="A" ${m.side === 'A' ? 'checked' : ''}><span>Alliance</span></label><label><input type="radio" name="side" value="H" ${m.side === 'H' ? 'checked' : ''}><span>Horde</span></label></div>${FA.profBar()}</div>` });
