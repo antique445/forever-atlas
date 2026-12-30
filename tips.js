@@ -24,7 +24,7 @@
       ['Spend the blue bar on kills', 'Rested experience does nothing for quest hand-ins. While the bar is blue, do kill quests and dungeons, and hand in later.', G2],
       ['Run every dungeon once with all its quests', 'Collect the quests first. A full run with quests beats running the same place again.', G3],
       ['Dungeon enemies pay 50% more now', 'Blizzard raised it in the 8 November hotfix. Older advice to skip dungeons is out of date.', G2],
-      ['Get the sleeping bag at 14', `Up to 3% more experience for the whole way. ${go('sleepingbag', 'Open the trail')}`, G3],
+      ['Get the sleeping bag at 14', `Up to 3% more experience for the whole way. ${go('sleepingbag', 'Open the questline')}`, G3],
       ['Eat before you fight', 'Many cooked meals give 5% more experience from kills for about 15 minutes. You lose the buff when you die.', G2],
       ['Leave gray quests behind', 'More than five levels below you, a quest loses 10 to 20% of its experience for every extra level.', G1],
       ['Change zones before you run dry', 'No single zone fills a whole ten levels. Keep two zones open and move when quests turn orange.', G2],
