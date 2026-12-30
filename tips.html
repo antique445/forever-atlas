@@ -8,20 +8,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Skranji:wght@400;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230a1e29'/%3E%3Cpath d='M20 3l4 17-4 17-4-17z' fill='%23f48cba'/%3E%3Cpath d='M3 20l17-3 17 3-17 3z' fill='%23f0ecdc'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/tips.webp"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="guide.css">
 </head>
 <body data-page="tips">
 <header id="rail"></header>
-<main class="strip">
-  <h1 class="sr">Tips for World of Warcraft: Forever</h1>
+<main class="flow">
+  <header id="top" class="banner"></header>
+  <nav id="dock" aria-label="On this page"></nav>
   <div id="tips"></div>
-  <footer class="about pad" id="about" data-name="Sources">
+  <footer class="about" id="about" data-name="Sources">
     <p><strong>Checked on 30 December 2026.</strong> The small line under each tip says how: Blizzard's own posts, how many guides agree, or our own advice.</p>
     <p>Main sources: <a href="https://news.blizzard.com/en-us/article/24307383/">Blizzard on Legacy</a>, <a href="https://warcraft.wiki.gg/wiki/World_of_Warcraft:_Forever">Warcraft Wiki</a>, Warcraft Tavern on <a href="https://www.warcrafttavern.com/forever/guides/experience/">experience</a>, <a href="https://www.warcrafttavern.com/forever/guides/camping/">camping</a> and <a href="https://www.warcrafttavern.com/forever/guides/inventory/">bags</a>, <a href="https://space4games.com/en/games-en/wow-forever-leveling-guide/">space4games</a> and <a href="https://mein-mmo.de/en/wow-forever-level-guide-all-important-information-for-the-path-to-level-60,1594067/3/">MeinMMO</a>.</p>
     <p>Forever Atlas is a fan site and is not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
   </footer>
+
 </main>
-<nav id="dock" aria-label="Sections of this page"></nav>
-<script src="data.js"></script><script src="quests-data.js"></script><script src="base.js"></script><script src="tips.js"></script><script src="site.js"></script><script>FA.fitTips();addEventListener("load",FA.fitTips);addEventListener("resize",FA.fitTips);document.fonts?.ready.then(FA.fitTips)</script>
+<script src="data.js"></script><script src="quests-data.js"></script><script src="base.js"></script><script src="tips.js"></script><script src="site.js"></script><script>FA.banner({ img: 'tips', tint: '#5a80b0', title: 'Tips', html: '<p class="lead">Small things that save hours, from the first night to level 60.</p>' })</script>
 </body>
 </html>

@@ -12,15 +12,19 @@
   const PIC = FA.questPic;
   const pic = (id, s) => `<img src="https://wow.zamimg.com/images/wow/icons/large/${PIC[id] || 'inv_misc_note_01'}.jpg" width="${s}" height="${s}" alt="" loading="lazy">`;
 
-  // ---------- all questlines, one column for each kind ----------
+  // ---------- all questlines, one box for each kind ----------
   const list = () => {
     $('groups').innerHTML = Object.entries(FA.groups).map(([g, [label, color]]) => {
       const l = FA.quests.filter(q => q.g === g && (!q.side || q.side === side)).sort((a, b) => pick(a.lvl) - pick(b.lvl));
-      return `<div class="qgroup" style="--g:${color}"><h2>${label}</h2>${l.map(q => {
+      return `<section class="qgroup" style="--g:${color}"><h2>${label}</h2>${l.map(q => {
         const all = stepsOf(q).length, c = count(q);
-        return `<button type="button" data-id="${q.id}" class="${q === cur ? 'on' : ''}">${pic(q.id, 48)}<span><strong>${q.name}</strong><small>From level ${pick(q.lvl)}${c ? `, ${c} of ${all} done` : ''}</small></span>${c ? `<u style="width:${c / all * 100}%"></u>` : ''}</button>`;
-      }).join('')}</div>`;
+        return `<a href="#${q.id}">${pic(q.id, 52)}<span><strong>${q.name}</strong><small>From level ${pick(q.lvl)}${c ? `, ${c} of ${all} done` : ''}</small></span>${c ? `<u style="width:${c / all * 100}%"></u>` : ''}</a>`;
+      }).join('')}</section>`;
     }).join('');
+  };
+  const shelf = () => {
+    cur = null; document.title = 'Questline guides'; FA.face('list'); list();
+    FA.banner({ img: 'quests', tint: '#c8a040', title: 'Questlines', html: '<p class="lead">Pick one. You get it step by step, with a map.</p>' });
   };
 
   // ---------- where each step happens ----------
@@ -65,54 +69,50 @@
   const xy = t => t.replace(/(\d{1,2}(?:\.\d)?), (\d{1,2}(?:\.\d)?)(?![\d.]*%)/g, '<button type="button" class="xy" data-xy="$1 $2" title="Copy as /way for TomTom">$1, $2</button>');
   const plan = q => {
     const r = q.reward, dun = GUIDE[q.id] && FA.dungeons.find(d => d.id === GUIDE[q.id]);
-    $('plan').innerHTML = `<div class="what"><h1>${q.name}</h1><p class="how">${q.why}</p>
-        <div class="prize">${pic(q.id, 84)}<div><small>You get</small><b class="${r[1]}">${r[0]}</b><p>${r[2]}</p></div></div>
-        <dl class="big3"><div><dt>From level</dt><dd>${pick(q.lvl)}</dd></div><div><dt>Steps</dt><dd>${stepsOf(q).length}</dd></div><div class="w"><dt>Time</dt><dd>${pick(q.time)}</dd></div><div class="w"><dt>Players</dt><dd>${q.group}</dd></div></dl>
-        <p class="jumps"><button type="button" class="go" id="start">${count(q) ? 'Continue' : 'Start'} step by step</button>${dun ? `<a class="go ghost" href="dungeon.html#${dun.id}">${dun.name}</a>` : ''}</p></div>
-      <div class="bring"><h2>Before you go</h2><ul>${q.need.map(x => `<li>${xy(x)}</li>`).join('')}</ul></div>
-      <div class="care"><h2>Watch out</h2><ul>${pick(q.tips).map(t => `<li>${t}</li>`).join('')}</ul><details><summary>How sure we are</summary><p>${q.check}</p><p>${pick(q.src).map(s => `<a href="${s[1]}">${s[0]}</a>`).join(', ')}</p></details></div>`;
+    FA.banner({ img: dun ? dun.id : 'quests', tint: '#c8a040', over: '<a href="quests.html">All questlines</a>', title: q.name, html: `<p class="lead">${q.why}</p><dl class="facts"><div><dt>From level</dt><dd>${pick(q.lvl)}</dd></div><div><dt>Steps</dt><dd>${stepsOf(q).length}</dd></div><div><dt>Time</dt><dd>${pick(q.time)}</dd></div><div><dt>Players</dt><dd>${q.group}</dd></div></dl>` });
+    $('plan').innerHTML = `<div class="two"><div><h2>Bring with you</h2><ul class="ticks">${q.need.map(x => `<li>${xy(x)}</li>`).join('')}</ul>
+        <h2>Watch out</h2><ul class="danger">${pick(q.tips).map(t => `<li>${t}</li>`).join('')}</ul></div>
+      <aside class="box"><h3>You get</h3><div class="prize">${pic(q.id, 64)}<div><b class="${r[1]}">${r[0]}</b><p>${r[2]}</p></div></div>
+        <p><button type="button" class="go" id="start" data-to="steps">${count(q) ? 'Continue' : 'Start'} step by step</button></p>${dun ? `<p><a href="dungeon.html#${dun.id}">${dun.name} guide</a></p>` : ''}
+        <h3>How sure we are</h3><p class="key">${q.check}</p><p class="key">${pick(q.src).map(s => `<a href="${s[1]}">${s[0]}</a>`).join(', ')}</p></aside></div>`;
   };
 
   // ---------- one step at a time ----------
   const lines = t => t.split(/(?<=[a-z0-9)][.!?]) (?=[A-Z"])/);
   const steps = q => {
     const l = stepsOf(q), d = doneOf(q), s = l[at], last = at === l.length - 1, ok = d.has(s[0]);
-    $('steps').innerHTML = `<div class="now"><nav class="dots" aria-label="Steps">${l.map((x, i) => `<button type="button" data-at="${i}" class="${d.has(x[0]) ? 'done' : ''}" ${i === at ? 'aria-current="step"' : ''} title="${esc(x[0])}">${i + 1}</button>`).join('')}</nav>
-        <article><p class="kindof">Step ${at + 1} of ${l.length}${s[3] ? `<em class="${s[3].toLowerCase()}">${s[3]}</em>` : ''}</p><h2>${s[0]}</h2>
+    $('steps').innerHTML = `<h2>Step by step</h2><div class="walkin"><div class="now"><nav class="dots" aria-label="Steps">${l.map((x, i) => `<button type="button" data-at="${i}" class="${d.has(x[0]) ? 'done' : ''}" ${i === at ? 'aria-current="step"' : ''} title="${esc(x[0])}">${i + 1}</button>`).join('')}</nav>
+        <article><p class="kindof">Step ${at + 1} of ${l.length}${s[3] ? `<em class="${s[3].toLowerCase()}">${s[3]}</em>` : ''}</p><h3>${s[0]}</h3>
           <p class="where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7zm0 4a3 3 0 100 6 3 3 0 000-6z"/></svg><span>${xy(s[1])}</span></p>
           <ul class="todo">${lines(s[2]).map(x => `<li>${xy(x)}</li>`).join('')}</ul></article>
         <footer><button type="button" class="go ghost" data-go="-1" ${at ? '' : 'disabled'}>Back</button><button type="button" class="go" data-done>${ok ? (last ? 'All done' : 'Next step') : last ? 'Done, finish' : 'Done, next step'}</button></footer></div>
       <div id="map"></div>
-      <div class="whole"><h2>The whole way</h2><p><b>${count(q)} of ${l.length}</b> done ${count(q) ? '<button type="button" class="link" id="again">Start over</button>' : ''}</p>
-        <ol>${l.map((x, i) => `<li class="${d.has(x[0]) ? 'done' : ''}"><button type="button" data-at="${i}" ${i === at ? 'aria-current="step"' : ''}><b>${i + 1}</b><span>${x[0]}</span>${x[3] ? `<em class="${x[3].toLowerCase()}">${x[3]}</em>` : ''}</button></li>`).join('')}</ol></div>`;
+      <div class="whole"><h3>The whole way</h3><p><b>${count(q)} of ${l.length}</b> done ${count(q) ? '<button type="button" class="link" id="again">Start over</button>' : ''}</p>
+        <ol>${l.map((x, i) => `<li class="${d.has(x[0]) ? 'done' : ''}"><button type="button" data-at="${i}" ${i === at ? 'aria-current="step"' : ''}><b>${i + 1}</b><span>${x[0]}</span>${x[3] ? `<em class="${x[3].toLowerCase()}">${x[3]}</em>` : ''}</button></li>`).join('')}</ol></div></div>`;
     $('map').innerHTML = route(q);
   };
-  const go = i => { const keep = document.querySelector('.whole ol')?.scrollTop; at = Math.max(0, Math.min(stepsOf(cur).length - 1, i)); steps(cur); const o = document.querySelector('.whole ol'); if (o) o.scrollTop = keep || 0; };
+  const go = i => { at = Math.max(0, Math.min(stepsOf(cur).length - 1, i)); steps(cur); const n = document.querySelector('.now'), y = n.getBoundingClientRect().top; if (y < 0 || y > innerHeight * .6) n.scrollIntoView({ block: 'start' }); };
   const first = q => { const d = doneOf(q), i = stepsOf(q).findIndex(s => !d.has(s[0])); return i < 0 ? 0 : i; };
 
-  const open = (id, to) => {
+  const open = id => {
     const q = FA.quests.find(x => x.id === id); if (!q) return false;
     if (q.side && q.side !== side) { side = q.side; $('side-' + side.toLowerCase()).checked = true; }
-    cur = q; at = first(q); FA.store.set('quest', id); list(); plan(q); steps(q);
+    cur = q; at = first(q); FA.store.set('quest', id); FA.face('one'); plan(q); steps(q); FA.layout();
     document.title = `${q.name}, questline guide`;
-    if (to !== undefined && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
-    requestAnimationFrame(FA.layout); if (to) FA.goTo(to);
     return true;
   };
 
   $(side === 'H' ? 'side-h' : 'side-a').checked = true;
   document.querySelectorAll('[name=side]').forEach(r => r.addEventListener('change', () => {
     side = r.value; FA.store.set('hero', { ...FA.store.get('hero', {}), side });
-    open(cur.side && cur.side !== side ? FA.quests.find(q => !q.side).id : cur.id);
+    list();
   }));
-  $('groups').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id, 'plan'); });
-  $('plan').addEventListener('click', e => { if (e.target.id === 'start') FA.goTo('steps'); });
   $('steps').addEventListener('click', e => {
     const a = e.target.closest('[data-at]'), g = e.target.closest('[data-go]');
     if (a) return go(+a.dataset.at);
     if (g) return go(at - 1);
-    if (e.target.closest('[data-done]')) { const d = doneOf(cur); d.add(stepsOf(cur)[at][0]); FA.store.set(key(cur), [...d]); go(at + 1); list(); document.querySelector('[data-done]').focus(); }
-    if (e.target.id === 'again') { FA.store.set(key(cur), []); go(0); list(); }
+    if (e.target.closest('[data-done]')) { const d = doneOf(cur); d.add(stepsOf(cur)[at][0]); FA.store.set(key(cur), [...d]); go(at + 1); document.querySelector('[data-done]').focus({ preventScroll: true }); }
+    if (e.target.id === 'again') { FA.store.set(key(cur), []); go(0); }
   });
   document.addEventListener('click', e => {
     const b = e.target.closest('.xy'); if (!b) return;
@@ -120,13 +120,9 @@
   });
 
   // ---------- class quests ----------
-  $('cq').innerHTML = FA.classes.map(c => `<section style="--c:${c.color}"><svg viewBox="-170 -720 340 300" aria-hidden="true">${FA.hero(c.id)}</svg><h3>${FA.crest(c.id, 44)}${c.name}</h3><ol>${FA.classQuests[c.id].map(q => `<li><b>${q[0]}</b><strong>${q[1]}</strong><span>${q[2]}</span></li>`).join('')}</ol></section>`).join('');
+  $('cq').innerHTML = FA.classes.map(c => `<section style="--c:${c.color}"><header style="background-image:url(img/${c.id}-s.webp)"><svg viewBox="-210 -720 420 330" aria-hidden="true">${FA.hero(c.id)}</svg><h3>${FA.crest(c.id, 44)}${c.name}</h3></header><ol>${FA.classQuests[c.id].map(q => `<li><b>${q[0]}</b><div><strong>${q[1]}</strong><p>${q[2]}</p></div></li>`).join('')}</ol></section>`).join('');
 
-  const hash = () => location.hash.slice(1), known = () => FA.quests.some(q => q.id === hash());
-  open(hash()) || open(FA.store.get('quest', 'sleepingbag')) || open('sleepingbag');
-  addEventListener('hashchange', () => known() && open(hash(), 'plan'));
-  addEventListener('load', () => { if (known()) FA.goTo('plan', false); });
-  let last = FA.strip.clientHeight + FA.strip.clientWidth;
-  const size = new ResizeObserver(() => { const n = FA.strip.clientHeight + FA.strip.clientWidth; if (n !== last) { last = n; steps(cur); FA.layout(); } });
-  size.observe(FA.strip);
+  const route2 = () => { open(location.hash.slice(1)) || shelf(); scrollTo(0, 0); };
+  route2(); addEventListener('hashchange', route2);
+  let wide = innerWidth; addEventListener('resize', () => { if (cur && innerWidth !== wide) { wide = innerWidth; $('map').innerHTML = route(cur); } });
 }

@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><canvas id=c></canvas><script>
+const say=(p,b)=>fetch(p,{method:'POST',body:b});
+(async()=>{const jobs=await(await fetch('/jobs')).json();const cv=document.getElementById('c'),gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
+if(!gl){await say('/log','no webgl2');return say('/done')}
+const e=gl.getExtension('WEBGL_debug_renderer_info');await say('/log','gpu '+(e&&gl.getParameter(e.UNMASKED_RENDERER_WEBGL)));
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x).slice(0,700);return x};
+for(const j of jobs){try{const t0=performance.now();const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,j.src));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);const t1=performance.now();
+gl.useProgram(p);const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+const W=j.w*j.ss,H=j.h*j.ss,T=240;cv.width=T;cv.height=T;gl.viewport(0,0,T,T);gl.uniform2f(gl.getUniformLocation(p,'R'),W,H);const O=gl.getUniformLocation(p,'O');
+const big=new OffscreenCanvas(j.w,j.h),x=big.getContext('2d');x.imageSmoothingQuality='high';const px=new Uint8Array(4);
+const full=new OffscreenCanvas(W,H),fx=full.getContext('2d');
+for(let ty=0;ty<H;ty+=T)for(let tx=0;tx<W;tx+=T){gl.uniform2f(O,tx,ty);gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);fx.drawImage(cv,tx,H-ty-T)}
+x.drawImage(full,0,0,j.w,j.h);const b=await big.convertToBlob({type:'image/webp',quality:j.q});await say('/img/'+j.name,b);if(j.thumb){const c=new OffscreenCanvas(480,288),y=c.getContext('2d');y.imageSmoothingQuality='high';const cw=j.h*480/288;y.drawImage(big,(j.w-cw)/2,0,cw,j.h,0,0,480,288);await say('/img/'+j.name+'-s',await c.convertToBlob({type:'image/webp',quality:.74}))}await say('/log',j.name+' compile '+(t1-t0|0)+'ms render '+(performance.now()-t1|0)+'ms '+(b.size>>10)+'KB');gl.deleteProgram(p)}catch(err){await say('/log',j.name+' ERROR '+err)}}
+say('/done')})()</script>

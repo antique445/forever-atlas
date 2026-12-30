@@ -67,11 +67,12 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 | PvP: ceny a staty odmien | `pvp-data.js` |
 | Ako hrať každú classu (rotácia, rady, rasy) | `know-data.js` |
 | Gear, staty, talenty, enchanty | `gear-data.js` |
-| Farby sekcií a tried | začiatok časti „a world of its own" v `guide.css` |
+| Vzhľad všetkých guidov (dungeony, questy, triedy...) | `guide.css` |
+| Farba svetla pre jednotlivé dungeony | `dungeon.js`, zoznam `TINT` |
 | Obrázky hrdinov (9 tried) | `heroes.js` |
-| Obrázky brán do dungeonov | `gates.js` |
+| Obrázky miest | priečinok `img`, vyrábajú sa v `art-src` |
 | Úvod: výber postavy a plán pre level | `home.js` |
-| Rám ako v hre, menu, XP lišta, tlačidlá, písmo | `style.css` |
+| Menu, tlačidlá, písmo a úvodná stránka | `style.css` |
 | Ikonky v menu | `site.js`, zoznam `NAV` |
 
 **Nová rada** je jeden riadok v `tips.js`, v zozname `tips` pri správnej téme:
@@ -79,6 +80,10 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 ```js
 ['Title of the tip', 'One or two sentences.', 'One guide'],
 ```
+
+**Vlastný obrázok dungeonu**, napríklad tvoj screenshot z hry: ulož ho do priečinka `img` pod rovnakým menom, aké tam už je. Veľký je `ubrs.webp` (1600 × 760), malý pre zoznam je `ubrs-s.webp` (480 × 288).
+
+**Úprava 3D scény:** v `art-src/scenes.mjs` zmeň farbu alebo číslo a spusti `node art-src/render.mjs ubrs`. Potrebuješ na to Chrome.
 
 **Nový krok questlinky** je jeden riadok v `quests-data.js`. Posledná hodnota môže byť `Dungeon`, `Group`, `Raid`, `Optional` alebo prázdna:
 

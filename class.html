@@ -12,26 +12,24 @@
 </head>
 <body data-page="classes" class="data">
 <header id="rail"></header>
-<main class="strip">
-  <section class="hero" id="over" data-name="Overview"></section>
-  <section class="kitp" id="gear" data-name="Gear">
-    <div class="gearbar"><h2>Gear</h2>
-      <fieldset class="seg"><legend class="sr">Where from</legend><label><input type="radio" name="kind" id="k-all" value=""><span>All</span></label><label><input type="radio" name="kind" id="k-d" value="d"><span>Dungeons</span></label><label><input type="radio" name="kind" id="k-c" value="c"><span>Crafted</span></label><label><input type="radio" name="kind" id="k-q" value="q"><span>Quests</span></label><label><input type="radio" name="kind" id="k-v" value="v"><span>Vendors</span></label></fieldset>
-      <fieldset class="seg"><legend class="sr">Faction</legend><label><input type="radio" name="side" id="side-a" value="A"><span>Alliance</span></label><label><input type="radio" name="side" id="side-h" value="H"><span>Horde</span></label></fieldset></div>
-    <div class="kitrow"><div id="doll"></div><div id="picked"></div></div>
-  </section>
-  <section class="playp" id="play" data-name="Rotation"></section>
-  <section class="field" id="prepare" data-name="Stats"></section>
-  <section class="field alt" id="talents" data-name="Talents"></section>
-  <section class="field" id="farm" data-name="Farming"></section>
-  <section class="levelp" id="level" data-name="Leveling"></section>
-  <footer class="about pad" id="about" data-name="Sources">
+<main class="flow">
+  <header id="top" class="banner"></header>
+  <nav id="dock" aria-label="On this page"></nav>
+  <section id="over" data-name="Overview"></section>
+  <section id="gear" data-name="Gear"><h2>Gear</h2><div class="filters"><fieldset class="seg"><legend class="sr">Where from</legend><label><input type="radio" name="kind" id="k-all" value=""><span>All</span></label><label><input type="radio" name="kind" id="k-d" value="d"><span>Dungeons</span></label><label><input type="radio" name="kind" id="k-c" value="c"><span>Crafted</span></label><label><input type="radio" name="kind" id="k-q" value="q"><span>Quests</span></label><label><input type="radio" name="kind" id="k-v" value="v"><span>Vendors</span></label></fieldset>
+      <fieldset class="seg"><legend class="sr">Faction</legend><label><input type="radio" name="side" id="side-a" value="A"><span>Alliance</span></label><label><input type="radio" name="side" id="side-h" value="H"><span>Horde</span></label></fieldset></div><div class="kitrow"><div id="doll"></div><div id="picked"></div></div></section>
+  <section id="play" data-name="Rotation"></section>
+  <section id="prepare" data-name="Stats"></section>
+  <section id="talents" data-name="Talents"></section>
+  <section id="farm" data-name="Farming"></section>
+  <section id="level" data-name="Leveling"></section>
+  <footer class="about" id="about" data-name="Sources">
     <p><strong>How the gear order is made.</strong> We give points for every place an item takes in three lists: <a href="https://wowforeverbislist.com/">WoW Forever BiS List</a>, <a href="https://foreverwow.gg/">ForeverWoW.gg</a> and <a href="https://www.method.gg/wow-forever/class-guides">Method</a>. Each item says how many of them name it. Built on 30 December 2026.</p>
     <p>Item stats and drop chances: <a href="https://www.wowhead.com/forever">Wowhead</a>. Talents, stat values and enchants: WoW Forever BiS List. How to play: our summary of Method's guide for this specialization, updated <span id="upd"></span>.</p>
     <p>Forever Atlas is a fan site and is not affiliated with Blizzard Entertainment. World of Warcraft, its item names and icons belong to Blizzard Entertainment.</p>
   </footer>
+
 </main>
-<nav id="dock" aria-label="Sections of this page"></nav>
 <script src="data.js"></script><script src="quests-data.js"></script><script src="gear-data.js"></script><script src="know-data.js"></script><script src="base.js"></script><script src="site.js"></script><script src="heroes.js"></script><script src="class.js"></script>
 <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script><script async src="https://wow.zamimg.com/js/tooltips.js"></script>
 </body>

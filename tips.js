@@ -6,20 +6,8 @@
   const go = (id, t) => `<a href="quests.html#${id}">${t}</a>`;
   const G3 = 'Three guides agree', G2 = 'Two guides agree', G1 = 'One guide', B = 'Blizzard', W = 'Forever data', O = 'Our own advice';
 
-  const ART = {
-    level: '<path d="M10 120L48 50l22 34 20-28 40 64z" fill="currentColor" opacity=".3"/><path d="M20 126q40-34 56-8t52-44" fill="none" stroke="currentColor" stroke-width="7" stroke-dasharray="12 9" stroke-linecap="round"/><path d="M118 74V34l24 10-24 10" fill="currentColor"/>',
-    camp: '<path d="M75 20c6 22 34 32 34 64 0 20-15 34-34 34S41 104 41 84c0-20 14-26 16-46 10 5 15 14 15 22 7-12 8-26 3-40z" fill="currentColor"/><path d="M22 122l106 14M22 136l106-14" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>',
-    quest: '<path d="M62 12h28l-5 78H67z" fill="currentColor"/><circle cx="76" cy="118" r="15" fill="currentColor"/>',
-    dungeon: '<path fill-rule="evenodd" d="M14 138V62l36-46h50l36 46v76h-26V74l-22-30H62L40 74v64zM58 138V88l12-16h10l12 16v50z" fill="currentColor"/>',
-    travel: '<circle cx="75" cy="75" r="56" fill="none" stroke="currentColor" stroke-width="8"/><path d="M75 10l14 65-14 65-14-65z" fill="currentColor"/><path d="M10 75l65-10 65 10-65 10z" fill="currentColor" opacity=".55"/>',
-    gold: '<path d="M52 44h46l-10-26H62z" fill="currentColor"/><path d="M48 50h54c26 24 34 48 24 74-4 10-12 14-22 14H46c-10 0-18-4-22-14-10-26-2-50 24-74z" fill="currentColor"/>',
-    sixty: '<path d="M18 124L8 44l36 26 31-50 31 50 36-26-10 80z" fill="currentColor"/>',
-    legacy: '<path d="M75 10l52 18v42c0 36-22 58-52 70-30-12-52-34-52-70V28z" fill="none" stroke="currentColor" stroke-width="9"/><path d="M75 40l10 24 26 2-20 17 6 25-22-14-22 14 6-25-20-17 26-2z" fill="currentColor"/>',
-    argue: '<path d="M8 28h84v56H48L26 106V84H8z" fill="currentColor"/><path d="M104 56h38v52h-14v20l-20-20H64V96h40z" fill="currentColor" opacity=".55"/>'
-  };
-
   const PAGES = [
-    { id: 'level', name: 'Leveling', bg: '#24493d', fg: '#f0ecdc', h: 'Get to 60 sooner', p: 'What really moves the bar, from the first night to the last level.', tips: [
+    { id: 'level', name: 'Leveling', h: 'Get to 60 sooner', p: 'What really moves the bar, from the first night to the last level.', tips: [
       ['Always log out in an inn or a city', 'You bank 5% of a level every 8 hours, up to one and a half levels. It doubles experience from kills.', G3],
       ['Spend the blue bar on kills', 'Rested experience does nothing for quest hand-ins. While the bar is blue, do kill quests and dungeons, and hand in later.', G2],
       ['Run every dungeon once with all its quests', 'Collect the quests first. A full run with quests beats running the same place again.', G3],
@@ -33,7 +21,7 @@
       ['Park your alts in an inn', 'They collect rested experience while you play your main.', G1],
       ['Level 25 opens the Legacy tree', 'Your first Legacy point usually comes there. Put early points into Well Rested.', B]
     ] },
-    { id: 'camp', name: 'Camping', bg: '#8a4326', fg: '#fff3e2', h: 'Camp like you mean it', p: 'Camps are new in Forever. A minute of sitting is worth an hour of buffs.', tips: [
+    { id: 'camp', name: 'Camping', h: 'Camp like you mean it', p: 'Camps are new in Forever. A minute of sitting is worth an hour of buffs.', tips: [
       ['Learn Cooking first', 'Skill 1 is enough for a Basic Campfire. You need Flint and Tinder and Simple Wood, both sold by vendors.', G2],
       ['Know your slots', 'A basic fire holds 3 camp objects. Journeyman needs Cooking 140 and Star Wood for 5. Expert needs 220 and Thick Logs for 10.', G1],
       ['One object each', 'Every player can place one, once an hour. Four friends with four professions make a real camp.', B],
@@ -43,7 +31,7 @@
       ['The tent is the best one', 'It gives rested experience, up to 5% of a level, again every hour, and it survives death.', G3],
       ['Two Legacy perks help campers', 'Field Guide shortens the wait for the next object. Permanence makes camp buffs last 50% longer.', B]
     ], tall: ['What each profession brings', [['Leatherworking', 'Tent: rested experience'], ['Blacksmithing', 'Sharpening wheel: strength'], ['Mining', 'Lodestone: attack power'], ['Herbalism', 'Incense: intellect'], ['Alchemy', 'Mana well: mana regeneration'], ['Enchanting', 'Lute: all stats and resistances'], ['Fishing', 'Fish bowl: primary stats'], ['First Aid', 'Kit: stamina'], ['Engineering', 'Later on, a repair vendor']], G1] },
-    { id: 'quest', name: 'Quests', bg: '#d8d0ae', fg: '#0b202b', h: 'How to do long questlines', p: 'Habits that save an evening on every chain in this book.', tips: [
+    { id: 'quest', name: 'Quests', h: 'How to do long questlines', p: 'Habits that save an evening on every chain in this book.', tips: [
       ['Read the last step first', 'If the end needs a raid key or 20 of something, start on that today.', O],
       ['Buy materials early', `Mooncloth and Arcanite Bars take time to collect, so buy a little every week. ${go('tier05', 'Tier 0.5')} and the ${go('charger', 'Charger')} both want them.`, O],
       ['Talk until the lines repeat', 'Many quests only finish after you click through the whole conversation. Goretooth, Eitrigg, Thrall and Kharan all do this.', G2],
@@ -57,7 +45,7 @@
       ['Elite quests are for groups', 'They pay more, but one failed solo attempt costs more than finding a friend.', G2],
       ['If a guide is from September, be careful', 'It was written during the beta, which stopped at level 30.', G2]
     ] },
-    { id: 'dungeon', name: 'Dungeons', bg: '#0a1e29', fg: '#f0ecdc', h: 'Dungeons and keys', p: 'What to carry, who needs it and what to pick up at the door.', tips: [
+    { id: 'dungeon', name: 'Dungeons', h: 'Dungeons and keys', p: 'What to carry, who needs it and what to pick up at the door.', tips: [
       ['Kill every boss', 'In Forever each dungeon boss drops at least one rare item. Skipping one skips a blue.', G1],
       ['One key per group is enough', `That holds for the ${go('seal', 'Seal of Ascension')}, the ${go('dalaran', 'Dalaran Sewer Key')} and the ${go('brooch', 'Brooch of the Wardens')}.`, G2],
       ['Bring the key, get the invite', 'Every group needs one holder. Being that person is the easiest way in.', O],
@@ -69,7 +57,7 @@
       ['Alliance and Ruins of Lordaeron', 'Captain Truman waits inside the door, so you do not need to visit Undercity for quests.', G1],
       ['Keep bosses above 55 for a daily loop', 'The first kill of each boss every day gives Undermine Reals.', G2]
     ] },
-    { id: 'travel', name: 'Travel', bg: '#1d5b6b', fg: '#f4f1e2', h: 'Getting around', p: 'There is no flying in Forever. Good planning is your mount until 40, and after it too.', tips: [
+    { id: 'travel', name: 'Travel', h: 'Getting around', p: 'There is no flying in Forever. Good planning is your mount until 40, and after it too.', tips: [
       ['Take every flight point you pass', 'Long routes only work when the stops between are open.', G1],
       ['Set your hearthstone to the quest hub', 'Not to the capital. You leave the capital once and return to the hub ten times.', G1],
       ['First mount at 40', '90 gold for riding. Save another 50 for dual specialization at the same level.', 'Warcraft Wiki'],
@@ -81,7 +69,7 @@
       ['Skyborne airships', 'From Zephras Isle the Alliance flies to Dalaran, the Horde to Mulgore.', 'Warcraft Wiki'],
       ['Frequent Flier', 'This Legacy perk halves flight prices and makes the birds 20% faster.', B]
     ] },
-    { id: 'gold', name: 'Gold', bg: '#c9a552', fg: '#1d1608', h: 'Gold and bags', p: 'Space is money. Get the free bags first.', tips: [
+    { id: 'gold', name: 'Gold', h: 'Gold and bags', p: 'Space is money. Get the free bags first.', tips: [
       ['Free 6-slot bag', 'Every starting zone has a quest for one.', G1],
       ['Free 12-slot bag at 14', `Halfway through the ${go('sleepingbag', 'sleeping bag chain')}.`, G2],
       ['Free 14-slot bag at 37', `The prize for ${go('cortello', "Cortello's Riddle")}.`, G2],
@@ -93,7 +81,7 @@
       ['Sell what others need for chains', 'Thorium Bars, Runecloth, Enchanted Leather, Large Brilliant Shards. Every Tier 0.5 player buys them.', O],
       ['Mail yourself the rest', 'One letter holds 12 items. Unopened mail comes back after 30 days, so a letter is spare bank space.', G1]
     ] },
-    { id: 'sixty', name: 'At 60', bg: '#3b2f63', fg: '#f3eefc', h: 'Your first weeks at 60', p: 'An order that avoids doing the same dungeon twice.', tips: [
+    { id: 'sixty', name: 'At 60', h: 'Your first weeks at 60', p: 'An order that avoids doing the same dungeon twice.', tips: [
       ['1. Start at 58', `${go('tier05', 'Tier 0.5')} opens with only your bracers, 15 samples and 20 gold.`, G2],
       ['2. Lower Spire with a list', `The ${go('seal', 'Seal')}, the Horde ${go('onyxia', 'Onyxia chain')} and Ogre Warbeads all need Lower Blackrock Spire.`, G2],
       ['3. Depths with a list', `Marshal Windsor, ${go('kharan', 'Kharan')} and the ${go('shadowforge', 'Shadowforge Key')} fit into one or two Blackrock Depths runs.`, G2],
@@ -105,7 +93,7 @@
       ['Spend Reals on the slot you hate', 'Rings and cloaks cost 75, class belts 100, trinkets 125. Only one Undermine trinket can be worn.', G2],
       ['Two raids need no attunement', 'Barrow Deeps and Hyjal Summit let you in at 60.', G3]
     ] },
-    { id: 'legacy', name: 'Legacy', bg: '#e9e4d0', fg: '#0b202b', h: 'Legacy points', p: 'Account-wide progress. Every character you play adds to it.', tips: [
+    { id: 'legacy', name: 'Legacy', h: 'Legacy points', p: 'Account-wide progress. Every character you play adds to it.', tips: [
       ['How to open it', 'Reach level 25, or 150 in a crafting profession, or explore the whole map. Then press Y.', B],
       ['65 points exist, 16 can be spent', 'So choose. You can earn up to 29 on a single character.', B],
       ['Easy points', '150 skill in a crafting profession, level 25 on a second class, and PvP rank 3.', B],
@@ -127,16 +115,7 @@
   ];
 
   const card = t => `<article class="tip"><h3>${t[0]}</h3>${t[1]}<small>${t[2]}</small></article>`;
-  $('tips').outerHTML = PAGES.map(p => `<section class="tips-in" id="${p.id}" data-name="${p.name}" style="--bg:${p.bg};--fg:${p.fg}"><header><h2>${p.h}</h2><p>${p.p}</p><svg viewBox="0 0 150 150" aria-hidden="true">${ART[p.id]}</svg></header><div class="board">${p.tips.map(card).join('')}${p.tall ? `<article class="tip tall"><h3>${p.tall[0]}</h3><ul>${p.tall[1].map(r => `<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}</ul><small>${p.tall[2]}</small></article>` : ''}</div></section>`).join('') +
-    `<section class="tips-in" id="argue" data-name="Open questions" style="--bg:var(--accent);--fg:#0b202b"><header><h2>Where guides disagree</h2><p>We looked, and could not settle these. If you know, trust your own screen.</p><svg viewBox="0 0 150 150" aria-hidden="true">${ART.argue}</svg></header><div class="board">${ARGUE.map(a => `<article class="tip"><h3>${a[0]}</h3><p><b>Some:</b> ${a[1]}.</p><p><b>Others:</b> ${a[2]}.</p></article>`).join('')}</div></section>`;
-
-  // As many rows as fit the height, so the page only ever grows sideways
-  const fit = () => {
-    const H = document.querySelector('.strip').clientHeight;
-    document.querySelectorAll('.board').forEach(b => {
-      for (let r = 6; r > 0; r--) { b.style.setProperty('--rows', r); if (b.scrollHeight <= H + 1) break; }
-    });
-    FA.layout?.();
-  };
-  FA.fitTips = fit;
+  const block = (id, name, h, p, cards) => `<section id="${id}" data-name="${name}"><h2>${h}</h2><p class="key">${p}</p><div class="board">${cards}</div></section>`;
+  $('tips').outerHTML = PAGES.map(p => block(p.id, p.name, p.h, p.p, p.tips.map(card).join('') + (p.tall ? `<article class="tip"><h3>${p.tall[0]}</h3><ul>${p.tall[1].map(r => `<li><b>${r[0]}</b> ${r[1]}</li>`).join('')}</ul><small>${p.tall[2]}</small></article>` : ''))).join('') +
+    block('argue', 'Open questions', 'Where guides disagree', 'We looked, and could not settle these. If you know, trust your own screen.', ARGUE.map(a => `<article class="tip"><h3>${a[0]}</h3><p><b>Some:</b> ${a[1]}.</p><p><b>Others:</b> ${a[2]}.</p></article>`).join(''));
 }

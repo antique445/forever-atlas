@@ -1,7 +1,7 @@
 // Tiny local server for the site. Start it with start.cmd or: node serve.js
 const http = require('http'), fs = require('fs'), path = require('path');
 const PORT = Number(process.env.PORT) || 4173;
-const TYPE = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const TYPE = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const server = http.createServer((req, res) => {
   let name;
   try { name = decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'); } catch { res.writeHead(400); return res.end(); }

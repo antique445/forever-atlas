@@ -8,29 +8,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Skranji:wght@400;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230a1e29'/%3E%3Cpath d='M20 3l4 17-4 17-4-17z' fill='%23f48cba'/%3E%3Cpath d='M3 20l17-3 17 3-17 3z' fill='%23f0ecdc'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="guide.css">
+<link rel="preload" as="image" href="img/quests.webp"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="guide.css">
 </head>
 <body data-page="quests" class="data">
 <header id="rail"></header>
-<main class="strip">
-  <section class="shelfq" id="list" data-name="All questlines">
-    <header><h1>Questlines</h1><p>Pick one. You get it step by step, with a map.</p>
-      <fieldset class="seg"><legend class="sr">Faction</legend><label><input type="radio" name="side" id="side-a" value="A" checked><span>Alliance</span></label><label><input type="radio" name="side" id="side-h" value="H"><span>Horde</span></label></fieldset></header>
-    <div id="groups"></div>
-  </section>
-  <section class="quest" id="plan" data-name="The quest"></section>
-  <section class="walk" id="steps" data-name="Step by step"></section>
-  <section class="cqs" id="class-quests" data-name="Class quests">
-    <header><h2>Quests your class should not skip</h2><p>They unlock spells, pets, forms and free mounts. The number is the level you need.</p></header>
-    <div id="cq"></div>
-  </section>
-  <footer class="about pad" id="about" data-name="About">
+<main class="flow">
+  <header id="top" class="banner"></header>
+  <nav id="dock" aria-label="On this page"></nav>
+  <section class="list" id="list" data-name="All questlines" data-v="list"><div class="filters"><fieldset class="seg"><legend class="sr">Faction</legend><label><input type="radio" name="side" id="side-a" value="A" checked><span>Alliance</span></label><label><input type="radio" name="side" id="side-h" value="H"><span>Horde</span></label></fieldset></div><div id="groups"></div></section>
+  <section id="plan" data-name="Before you go" data-v="one"></section>
+  <section id="steps" class="walk" data-name="Step by step" data-v="one"></section>
+  <section id="class-quests" data-name="Class quests" data-v="list"><h2>Quests your class should not skip</h2><p class="key">They unlock spells, pets, forms and free mounts. The number is the level you need.</p><div id="cq"></div></section>
+  <footer class="about" id="about" data-name="About">
     <p><strong>Checked on 30 December 2026.</strong> We compared guides with each other and looked up the quests in Wowhead's Forever data. Every questline says how sure we are.</p>
     <p>Class quests come from <a href="https://www.method.gg/wow-forever/all-class-quests-in-wow-forever-and-all-class-quest-rewards">Method</a>, updated in November 2026.</p>
     <p>Forever Atlas is a fan site and is not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
   </footer>
+
 </main>
-<nav id="dock" aria-label="Sections of this page"></nav>
 <script src="data.js"></script><script src="quests-data.js"></script><script src="base.js"></script><script src="site.js"></script><script src="mapbase.js"></script><script src="heroes.js"></script><script src="quests.js"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Skranji:wght@400;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230a1e29'/%3E%3Cpath d='M20 3l4 17-4 17-4-17z' fill='%23f48cba'/%3E%3Cpath d='M3 20l17-3 17 3-17 3z' fill='%23f0ecdc'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/stone.webp"><link rel="stylesheet" href="style.css">
 </head>
 <body data-page="map">
 <header id="rail"></header>
@@ -31,14 +31,14 @@
   </section>
   <section class="wall" id="classes" data-name="Classes"><div id="wall"></div></section>
   <section class="gates" id="raids" data-name="Raids">
-    <a href="raids.html#barrow"><svg data-raid="barrow" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div><b>10</b><h3>Barrow Deeps</h3>Nine bosses under Mount Hyjal</div></a>
-    <a href="raids.html#hyjal"><svg data-raid="hyjal" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div><b>20</b><h3>Hyjal Summit</h3>Thirteen bosses, no key needed</div></a>
-    <a href="raids.html#onyxia"><svg data-raid="onyxia" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div><b>40</b><h3>Onyxia's Lair</h3>One dragon, and everyone needs the amulet</div></a>
+    <a href="raids.html#barrow"><img src="img/barrow.webp" alt=""><div><b>10</b><h3>Barrow Deeps</h3>Nine bosses under Mount Hyjal</div></a>
+    <a href="raids.html#hyjal"><img src="img/hyjal.webp" alt=""><div><b>20</b><h3>Hyjal Summit</h3>Thirteen bosses, no key needed</div></a>
+    <a href="raids.html#onyxia"><img src="img/onyxia.webp" alt=""><div><b>40</b><h3>Onyxia's Lair</h3>One dragon, and everyone needs the amulet</div></a>
   </section>
 
   <section class="road pan" id="road" data-name="Road">
     <div class="plate"><h2>The road to 60</h2><button type="button" class="go jump">Go to level <span class="lvl">28</span></button></div>
-    <svg id="land" preserveAspectRatio="xMinYMax meet" aria-hidden="true"></svg>
+    <div id="land" aria-hidden="true"></div>
     <div class="you" id="you"><b>You, <span class="lvl">28</span></b></div>
     <div id="signs"></div>
     <div id="soils"></div>
@@ -54,6 +54,6 @@
   </footer>
 </main>
 <nav id="dock" aria-label="Sections of this page"></nav>
-<script src="data.js"></script><script src="quests-data.js"></script><script src="base.js"></script><script src="site.js"></script><script src="art.js"></script><script src="heroes.js"></script><script src="gates.js"></script><script src="road.js"></script><script src="mapbase.js"></script><script src="home.js"></script><script src="map.js"></script>
+<script src="data.js"></script><script src="quests-data.js"></script><script src="base.js"></script><script src="site.js"></script><script src="heroes.js"></script><script src="road.js"></script><script src="mapbase.js"></script><script src="home.js"></script><script src="map.js"></script>
 </body>
 </html>
