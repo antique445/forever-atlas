@@ -11,7 +11,7 @@
   $('signs').innerHTML = dungeons.map(d => {
     let row = ends.findIndex(e => e <= d.lo); if (row < 0) row = ends.length;
     ends[row] = d.lo + 2.4;
-    return `<a class="gatepost" data-lo="${d.lo}" data-hi="${d.hi}" style="--lo:${d.lo};--row:${row}" href="${d.page}"><img src="img/${d.id}-s.webp" alt="" loading="lazy"><b>${d.lo}</b><strong>${d.name.replace(/^.*Monastery: /, 'SM ').replace(/^Dire Maul: (\w+).*/, 'DM $1').replace(/^Stratholme: /, 'Strat ').replace('Blackrock Spire', 'Spire').replace('Excavation Site: ', 'Excavation ')}</strong></a>`;
+    return `<a class="gatepost" data-lo="${d.lo}" data-hi="${d.hi}" style="--lo:${d.lo};--row:${row}" href="${d.page}"><img src="${FA.img(d.id, '-s')}" alt="" loading="lazy"><b>${d.lo}</b><strong>${d.name.replace(/^.*Monastery: /, 'SM ').replace(/^Dire Maul: (\w+).*/, 'DM $1').replace(/^Stratholme: /, 'Strat ').replace('Blackrock Spire', 'Spire').replace('Excavation Site: ', 'Excavation ')}</strong></a>`;
   }).join('');
   $('road').style.setProperty('--rows', ends.length);
 

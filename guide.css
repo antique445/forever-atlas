@@ -195,3 +195,9 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:700;color:var(--hi);p
 @media(max-width:1180px){.maprow.secret{grid-template-columns:minmax(0,1fr)}}
 .lead+.cardflow{margin-top:20px}
 @media(max-width:760px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--side)*-1);padding:3px var(--side)}.tabs button{flex:none}}
+/* official screenshots */
+.banner .bg.photo{object-position:50% 50%}.credit{position:absolute;z-index:2;right:14px;bottom:10px;font-size:14px;color:#f3ead8;opacity:.85;text-shadow:0 1px 2px #000,0 0 6px #000}.bgpic{display:block;width:calc(100% + 44px);height:auto;aspect-ratio:16/8;object-fit:cover;margin:-20px -22px 18px;border-bottom:2px solid #000;border-radius:4px 4px 0 0}
+.banner:has(.photo){min-height:clamp(360px,62vh,640px)}.banner:has(.photo)::before{background:linear-gradient(#0000 52%,#0a070699 82%,#0a0706d9),linear-gradient(90deg,#0a070680,#0000 46%)}
+.dcard img[src*="/photo/"]{object-position:50% 40%}.dcard img[src*="/photo/"]~span{background:linear-gradient(#0000,#000b 70%)}
+.flow .bgs .bgpic{margin-top:-20px}
+@media(max-width:760px){.credit{top:8px;bottom:auto;right:10px}}

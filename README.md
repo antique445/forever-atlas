@@ -8,7 +8,7 @@ Fan-made guides for World of Warcraft: Forever. A static site with no build step
 
 **Data:** `db/` holds facts about the game (quest places, levels, rewards, prices). Main source: Forever Wiki, which builds on QuestieDB and CMaNGOS. Every page names its sources at the bottom. Texts are written in our own words.
 
-**Pictures:** every place in `img/` is our own 3D scene, rendered from the shaders in `art-src/` with `node art-src/render.mjs [name]` (needs Chrome). The zone maps in `img/zones/` are our own drawings too: coordinates are exact, coasts and hills are only close to the real ones.
+**Pictures:** `img/photo/` holds official screenshots from the [Blizzard Press Center](https://blizzard.gamespress.com/), only made smaller. © Blizzard Entertainment, Inc. All rights reserved. They are used on this non-commercial fan site only and are not free to reuse. To stop using one, take its name out of `FA.photos` in `base.js`. Every other place in `img/` is our own 3D scene, rendered from the shaders in `art-src/` with `node art-src/render.mjs [name]` (needs Chrome). The zone maps in `img/zones/` are our own drawings too: coordinates are exact, coasts and hills are only close to the real ones.
 
 **Update GitHub:** double-click `update.cmd`. Full instructions in Slovak: [NAVOD.md](NAVOD.md).
 

@@ -42,7 +42,7 @@
   const step = (id, f) => { const y = scrollY; f(); scrollTo(0, y); FA.layout(); };
   document.addEventListener('change', e => { if (e.target.name === 'book') { const d = have(), v = +e.target.value; d[e.target.checked ? 'add' : 'delete'](v); FA.store.set('books', [...d]); step('books', books); } });
   document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.bz) { zone = d.bz; step('books', books); const r = document.querySelector('#books .stick').getBoundingClientRect(); if (r.bottom < 80 || r.top > innerHeight * .8) document.querySelector('#books .stick').scrollIntoView({ behavior: 'smooth', block: 'start' }); } else if (d.sg !== undefined) { group = d.sg; secrets(); } else if (d.sec) { cur = d.sec; step('secrets', secrets); const r = $('sbox').getBoundingClientRect(); if (r.top > innerHeight * .7 || r.top < 0) $('sbox').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
-  FA.banner({ img: 'tips', tint: '#a878d0', title: 'Treasures', html: '<p class="lead">Books, free bags, hidden items and small wonders of Forever, each with its place on the map.</p>' });
+  FA.banner({ img: 'treasures', tint: '#a878d0', title: 'Treasures', html: '<p class="lead">Books, free bags, hidden items and small wonders of Forever, each with its place on the map.</p>' });
   books(); bags(); secrets();
   const route = () => { const h = location.hash.slice(1); if (FA.secrets.some(s => s[0] === h)) { cur = h; group = ''; secrets(); setTimeout(() => FA.goTo('secrets', false), 60); } }; route(); addEventListener('hashchange', route);
 }

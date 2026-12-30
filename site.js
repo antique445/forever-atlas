@@ -67,7 +67,7 @@
     FA.goTo = (id, smooth = true) => { const el = $(id); if (!el || !main.contains(el) || !seen(el)) return false; el.scrollIntoView({ behavior: smooth && !calm ? 'smooth' : 'auto', block: 'start' }); return true; };
     // the picture on top: name of the scene, small line above the title, title, and whatever goes below it
     FA.banner = ({ img, over = '', title, html = '', side = '', tint }) => {
-      $('top').innerHTML = `<img class="bg" src="img/${img}.webp" alt="" width="1280" height="608" fetchpriority="high">${side}<div class="bin">${over ? `<p class="crumb">${over}</p>` : ''}<h1>${title}</h1>${html}</div>`;
+      $('top').innerHTML = `<img class="bg ${FA.isPhoto(img) ? 'photo' : ''}" src="${FA.img(img)}" alt="" width="1600" height="900" fetchpriority="high">${FA.isPhoto(img) ? '<small class="credit">Screenshot © Blizzard Entertainment</small>' : ''}${side}<div class="bin">${over ? `<p class="crumb">${over}</p>` : ''}<h1>${title}</h1>${html}</div>`;
       if (tint) document.body.style.setProperty('--t', tint);
     };
     // one page, two faces: the list of everything, or the one you opened
@@ -151,6 +151,9 @@
     const watch = new ResizeObserver(FA.layout); watch.observe(strip); panels.forEach(p => watch.observe(p));
 
   };
+
+  // whose pictures these are
+  document.querySelector('footer.about')?.insertAdjacentHTML('beforeend', '<p>Game screenshots: <a href="https://blizzard.gamespress.com/">Blizzard Press Center</a>, only made smaller. © Blizzard Entertainment, Inc. All rights reserved. World of Warcraft, Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. in the U.S. and other countries. The other scenes and all maps are our own drawings.</p>');
 
   here === 'map' ? sideways() : flow();
   const byHash = smooth => location.hash.length > 1 && FA.goTo(location.hash.slice(1), smooth);

@@ -101,7 +101,9 @@ Prvé slovo je zóna (rovnaké meno ako obrázok v `img/zones`), potom dve čís
 
 **Ceny v zlate** sú z 23. decembra 2026 zo súboru `db/money.js`. Keď chceš novšie, napíš mi a obnovím ich.
 
-**Vlastný obrázok dungeonu**, napríklad tvoj screenshot z hry: ulož ho do priečinka `img` pod rovnakým menom, aké tam už je. Veľký je `ubrs.webp` (1600 × 760), malý pre zoznam je `ubrs-s.webp` (480 × 288).
+**Skutočné fotky z hry** sú v `img/photo` a zoznam je v `base.js` pri `FA.photos`. Keď z neho meno vymažeš, stránka ukáže pôvodnú kresbu. Fotky patria Blizzardu, preto na webe nesmú byť reklamy ani predaj.
+
+**Vlastný screenshot** ulož do `img/photo` ako `ubrs.webp` (1600 × 900) a malý ako `ubrs-s.webp` (480 × 270) a pridaj `ubrs` do `FA.photos`. Zóna má pred menom `z-`, napríklad `z-tanaris`. Ak ti to nejde zmenšiť, daj mi obrázok a spravím to.
 
 **Úprava 3D scény:** v `art-src/scenes.mjs` zmeň farbu alebo číslo a spusti `node art-src/render.mjs ubrs`. Potrebuješ na to Chrome.
 

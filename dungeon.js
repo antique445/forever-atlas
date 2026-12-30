@@ -5,7 +5,7 @@
   let cur = null, age = '', side = hero().side || 'A';
   FA.setClass(hero().cls || 'paladin');
   // the light of each place colours its page
-  const TINT = { rfc: '#e8703a', thanes: '#d8a050', dm: '#d08a40', lordaeron: '#5fb88a', wc: '#7ab850', sfk: '#6a8ad8', stocks: '#7a98c8', bfd: '#3ab0b8', excavation: '#a0a850', dalaran: '#a870e0', kraul: '#c07a40', gnomer: '#80c850', smgy: '#c87a70', downs: '#90a850', smlib: '#c05a48', uldaman: '#c89a50', smarm: '#c04a40', drowned: '#4a90d0', smcath: '#d0a060', kroldok: '#c08048', zf: '#dca048', mara: '#b068d8', alcaz: '#5a9a9a', st: '#88b850', brd: '#d8602c', lbrs: '#d07838', ubrs: '#d8502c', dmeast: '#88a848', dmwest: '#4a98d8', dmnorth: '#d09840', blackmaw: '#6a90c8', shaper: '#4aa870', stratlive: '#d85a30', stratud: '#78b850', scholo: '#8a70d0' };
+  const TINT = { rfc: '#e8703a', thanes: '#6a8ab8', dm: '#d08a40', lordaeron: '#5fb88a', wc: '#7ab850', sfk: '#6a8ad8', stocks: '#7a98c8', bfd: '#5a80d8', excavation: '#8a88c8', dalaran: '#b088d0', kraul: '#c07a40', gnomer: '#50a898', smgy: '#c87a70', downs: '#90a850', smlib: '#c05a48', uldaman: '#c89a50', smarm: '#c04a40', drowned: '#5ab0b0', smcath: '#d0a060', kroldok: '#8aa0b8', zf: '#dca048', mara: '#b068d8', alcaz: '#90a850', st: '#88b850', brd: '#d8602c', lbrs: '#d07838', ubrs: '#d8502c', dmeast: '#88a848', dmwest: '#4a98d8', dmnorth: '#d09840', blackmaw: '#4aa0b0', shaper: '#6ab060', stratlive: '#d85a30', stratud: '#78b850', scholo: '#8a70d0' };
   const TAG = { R: 'Rare', S: 'Event', O: 'Optional', Q: 'Quest boss' };
   const level = () => Math.min(60, Math.max(10, +$('lvl').value || 28));
   const specOf = i => { const s = FA.lootSpecs[i], c = FA.classes.find(c => s.startsWith(c.id + '-')); return [s.slice(c.id.length + 1).replace(/-/g, ' ').replace(/^./, x => x.toUpperCase()), c, s]; };
@@ -14,7 +14,7 @@
   const PART = [['Your first dungeons', 0, 23], ['The middle levels', 23, 40], ['Getting close to 60', 40, 54], ['For level 60', 54, 99]];
   const list = () => {
     const L = level(), show = D.filter(d => age === 'new' ? d.isNew : age === 'fit' ? d.lo <= L && L <= d.hi : true);
-    const card = d => `<a class="dcard ${d.lo <= L && L <= d.hi ? 'fit' : ''}" href="#${d.id}"><img src="img/${d.id}-s.webp" alt="" width="480" height="288" loading="lazy"><b>${d.lo}–${d.hi}</b>${d.isNew ? '<em>New</em>' : ''}<span><strong>${d.name}</strong><small>${d.zone}</small></span></a>`;
+    const card = d => `<a class="dcard ${d.lo <= L && L <= d.hi ? 'fit' : ''}" href="#${d.id}"><img src="${FA.img(d.id, '-s')}" alt="" width="480" height="288" loading="lazy"><b>${d.lo}–${d.hi}</b>${d.isNew ? '<em>New</em>' : ''}<span><strong>${d.name}</strong><small>${d.zone}</small></span></a>`;
     $('rows').innerHTML = PART.map(([t, a, b]) => { const l = show.filter(d => d.lo >= a && d.lo < b); return l.length ? `<h2>${t}</h2><div class="dcards">${l.map(card).join('')}</div>` : ''; }).join('') || '<p>No dungeon for this level.</p>';
   };
   const gallery = () => {

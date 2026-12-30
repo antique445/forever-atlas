@@ -7,11 +7,11 @@
   const ROLES = [['Tank', 'tank', 'Tank'], ['Healer', 'heal', 'Healer'], ['Damage', 'dps', 'Damage']];
   const xy = t => t.replace(/(\d{1,2}\.\d), (\d{1,2}\.\d)/g, '<button type="button" class="xy" data-xy="$1 $2" title="Copy as /way for TomTom">$1, $2</button>');
 
-  const TINT = { barrow: '#4ab090', hyjal: '#5a9ab8', onyxia: '#e0602c' };
+  const TINT = { barrow: '#5a90c8', hyjal: '#d088b0', onyxia: '#e0602c' };
   const gates = () => {
     cur = null; document.title = 'Raid guides'; FA.face('list'); tier();
-    FA.banner({ img: 'hyjal', tint: '#5a9ab8', title: 'Raids', html: '<p class="lead">Three raids at level 60. Bosses, your job in each fight, loot and Tier 1.</p>' });
-    $('all').innerHTML = `<div class="raidgates">${R.map(x => `<a class="dcard" href="#${x.id}"><img src="img/${x.id}.webp" alt="" width="1600" height="760"><b>${x.size} players</b><span><strong>${x.name}</strong><small>${x.b.length} ${x.b.length > 1 ? 'bosses' : 'boss'}. ${x.where}</small></span></a>`).join('')}</div>`;
+    FA.banner({ img: 'hyjal', tint: '#d088b0', title: 'Raids', html: '<p class="lead">Three raids at level 60. Bosses, your job in each fight, loot and Tier 1.</p>' });
+    $('all').innerHTML = `<div class="raidgates">${R.map(x => `<a class="dcard" href="#${x.id}"><img src="${FA.img(x.id)}" alt="" width="1600" height="760"><b>${x.size} players</b><span><strong>${x.name}</strong><small>${x.b.length} ${x.b.length > 1 ? 'bosses' : 'boss'}. ${x.where}</small></span></a>`).join('')}</div>`;
   };
   const know = r => {
     const line = FA.quests.find(q => q.id === r.line);
