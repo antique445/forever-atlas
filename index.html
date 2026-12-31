@@ -6,9 +6,8 @@
 <title>Forever Atlas</title>
 <meta name="description" content="Fan-made guides for World of Warcraft: Forever: dungeons, gear, leveling and classes.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Skranji:wght@400;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230a1e29'/%3E%3Cpath d='M20 3l4 17-4 17-4-17z' fill='%23f48cba'/%3E%3Cpath d='M3 20l17-3 17 3-17 3z' fill='%23f0ecdc'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="img/stone.webp"><link rel="stylesheet" href="style.css">
+<script src="look.js" data-css="home"></script>
 </head>
 <body data-page="map">
 <header id="rail"></header>
@@ -17,6 +16,7 @@
     <div class="stage" id="stage"></div>
     <form onsubmit="return false">
       <h1><small>Forever Atlas</small>Choose your hero</h1>
+      <nav class="quick" aria-label="While you play"><a href="map.html" data-map><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_map_01.jpg" width="34" height="34" alt=""><span>Map <kbd>M</kbd></span></a><a href="route.html"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_note_01.jpg" width="34" height="34" alt=""><span>Step by step</span></a><a href="plan.html"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_scroll_03.jpg" width="34" height="34" alt=""><span>My plan <kbd>L</kbd></span></a><a href="mylist.html"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_bag_08.jpg" width="34" height="34" alt=""><span>My list <kbd>B</kbd></span></a></nav>
       <fieldset class="roster frame"><legend class="sr">Class</legend><div id="cls"></div></fieldset>
       <div class="hud"><p id="who"></p>
         <div class="level"><button type="button" id="less" aria-label="One level down">−</button><b class="lvl" aria-hidden="true">28</b><button type="button" id="more" aria-label="One level up">+</button><label class="sr" for="lvl">Level</label><input type="range" id="lvl" min="1" max="60" value="28"></div>
@@ -25,9 +25,9 @@
     </form>
   </section>
   <section class="today" id="today" data-name="Your plan"></section>
-  <section class="world pan" id="map" data-name="Map">
-    <div class="mapsign frame"><h2>Level <span class="lvl">28</span></h2><p>Gold zones fit you now. Click a zone or a dungeon to open it.</p></div>
-    <svg id="chart" viewBox="40 46 1130 630" role="img" aria-label="Map of Azeroth with quest zones and dungeons for the chosen level"></svg>
+  <section class="world" id="map" data-name="Map">
+    <div class="wsign"><h2>Level <span class="lvl">28</span> on the map</h2><div id="wlist"></div><button type="button" class="go" id="wbig">Open the big map</button><p class="key">Gold zones fit you. Click one to see its quests, herbs and people. The key M opens the map on every page.</p></div>
+    <div id="chart"></div>
   </section>
   <section class="wall" id="classes" data-name="Classes"><div id="wall"></div></section>
   <section class="gates" id="raids" data-name="Raids">
@@ -49,11 +49,11 @@
   </section>
 
   <footer class="about pad" id="about" data-name="About">
-    <p>Dungeon levels come from Warcraft Wiki. Zone levels were checked against two Forever guides on 30 December 2026. Pins and borders on the map are approximate.</p>
+    <p>Dungeon levels come from Warcraft Wiki. Zone levels were checked against two Forever guides on 30 December 2026. Borders of zones on the map are worked out from the places of quests and creatures, so they are close, not exact.</p>
     <p>Forever Atlas is a fan site and is not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
   </footer>
 </main>
 <nav id="dock" aria-label="Sections of this page"></nav>
-<script src="data.js"></script><script src="zones-info.js"></script><script src="quests-data.js"></script><script src="base.js"></script><script src="site.js"></script><script src="road.js"></script><script src="mapbase.js"></script><script src="calendar-data.js"></script><script src="home.js"></script><script src="map.js"></script>
+<script src="data.js"></script><script src="zones-info.js"></script><script src="quests-data.js"></script><script src="base.js"></script><script src="site.js"></script><script src="road.js"></script><script src="db/zmap.js"></script><script src="db/ways.js"></script><script src="atlas.js"></script><script src="maps.js"></script><script src="calendar-data.js"></script><script src="home.js"></script><script src="map.js"></script>
 </body>
 </html>

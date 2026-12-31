@@ -111,7 +111,7 @@
     else { const d = new Set(FA.store.get('craft-' + cur, [])); d[e.target.checked ? 'add' : 'delete'](e.target.value); FA.store.set('craft-' + cur, [...d]); }
     path(P[cur]);
   });
-  document.addEventListener('click', e => { const b = e.target.closest('.xy[data-xy]'); if (!b) return; const t = '/way ' + b.dataset.xy; navigator.clipboard?.writeText(t).then(() => FA.notice(`Copied ${t}`), () => FA.notice(t)); });
+  document.addEventListener('click', e => { const b = e.target.closest('.xy[data-xy]'); if (!b) return; const t = '/way ' + b.dataset.xy; FA.copy(t, `Copied ${t}`); });
 
   const route = () => { const [id, part] = location.hash.slice(1).split('/'); open(id) || all(); scrollTo(0, 0); if (part) { let n = 0; const go = () => { FA.goTo(part, false); if (n++ < 6) setTimeout(go, 120); }; go(); } };
   route(); addEventListener('hashchange', route);

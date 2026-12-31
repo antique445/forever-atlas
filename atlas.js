@@ -28,38 +28,40 @@
   const dun = {}; FA.qdungeon = id => { if (!FA.dunq) return ''; if (!dun.ok) { dun.ok = 1; Object.entries(FA.dunq).forEach(([d, l]) => l.forEach(x => dun[x[0]] ??= d)); } return dun[id] || ''; };
   // experience goes down when a quest is far below you
   FA.qxp = (q, L) => { if (q.later) return 0; const d = L - q.l; return Math.round(q.xp * (d <= 5 ? 1 : d === 6 ? .8 : d === 7 ? .6 : d === 8 ? .4 : d === 9 ? .2 : .1)); };
+  // experience from one level to the next, the same as in Classic: Warcraft Tavern, Forever guide, December 2026
+  FA.xpTo = [0, 400, 900, 1400, 2100, 2800, 3600, 4500, 5400, 6500, 7600, 8800, 10100, 11400, 12900, 14400, 16000, 17700, 19400, 21300, 23200, 25200, 27300, 29400, 31700, 34000, 36400, 38900, 41400, 44300, 47400, 50800, 54500, 58600, 62800, 67100, 71600, 76100, 80800, 85700, 90700, 95800, 101000, 106300, 111800, 117500, 123200, 129100, 135100, 141200, 147500, 153900, 160400, 167100, 173900, 180800, 187900, 195000, 202300, 209800];
+  // how many levels some experience is worth, from the start of your level
+  FA.levels = (xp, L) => { let n = 0; while (L < 60 && xp > 0) { const need = FA.xpTo[L]; if (xp < need) return n + xp / need; xp -= need; n++; L++; } return n; };
+  FA.levelsText = (xp, L) => { const n = FA.levels(xp, L); return L >= 60 || !n ? '' : n < 1 ? `${Math.max(1, Math.round(n * 100))}% of a level` : `${n.toFixed(1)} levels`; };
   const zid = p => typeof p[1] === 'number' ? FA.qzones[p[1]] : '';
   FA.qstart = (q, side) => { const s = q.st.filter(p => p.length > 3); return s.find(p => FA.zinfo[zid(p)].s === side) || s.find(p => !FA.zinfo[zid(p)].s) || s[0] || q.st[0] || null; };
   FA.zof = zid;
-  const done = () => new Set(FA.store.get('done', [])); FA.isDone = id => done().has(id);
+  let dset, dturn = -1; const done = () => { if (dturn !== FA.store.turn) { dset = new Set(FA.store.get('done', [])); dturn = FA.store.turn; } return dset; }; FA.isDone = id => done().has(id);
   FA.setDone = (id, on) => { const d = done(); d[on ? 'add' : 'delete'](id); FA.store.set('done', [...d]); };
 
   // ---------- coordinates you can copy ----------
   FA.xy = (z, x, y, name = '') => `<button type="button" class="xy" data-way="#${FA.zinfo[z].m} ${(+x).toFixed(1)} ${(+y).toFixed(1)}${name ? ' ' + esc(name) : ''}" title="Copy as /way for TomTom">${(+x).toFixed(1)}, ${(+y).toFixed(1)}</button>`;
   FA.at = (p, link = true) => { const z = zid(p); if (!z) return p[1] ? `<b>${esc(p[0])}</b>, ${esc(p[1])}` : `<b>${esc(p[0])}</b>`; return `<b>${esc(p[0])}</b> in ${link ? `<a href="zones.html#${z}">${FA.zinfo[z].n}</a>` : FA.zinfo[z].n} ${FA.xy(z, p[2], p[3], p[0])}`; };
-  document.addEventListener('click', e => { const b = e.target.closest('.xy[data-way]'); if (!b) return; e.preventDefault(); const t = '/way ' + b.dataset.way; navigator.clipboard?.writeText(t).then(() => FA.notice(`Copied ${t}`), () => FA.notice(t)); });
+  document.addEventListener('click', e => { const b = e.target.closest('.xy[data-way]'); if (!b) return; e.preventDefault(); const t = '/way ' + b.dataset.way; FA.copy(t, `Copied ${t}`); });
 
-  // ---------- the map of a zone ----------
-  // pins: {x, y, n, t, k, i}; areas: [x, y, r, text]; dots: {c, p: [[x, y]], t}
-  FA.zmap = ({ z, pins = [], areas = [], dots = [], path = [], names = true, small = false, note = '' }) => {
-    const Z = FA.zinfo[z], X = x => (x * 10.8).toFixed(0), Y = y => (y * 7.2).toFixed(0);
-    // names never lie over each other or over a pin: right of the dot, left of it, or only the dot
-    const W = small ? 440 : 570, taken = pins.map(p => [p.x * W / 100 - 17, p.y * W / 150 - 17, p.x * W / 100 + 17, p.y * W / 150 + 17]).concat(Z.p.filter(p => !small || p[4] === 't').map(p => [p[1] * W / 100 - 3, p[2] * W / 150 - 3, p[1] * W / 100 + 3, p[2] * W / 150 + 3]));
-    const side = p => { const px = p[1] * W / 100, py = p[2] * W / 150, w = p[0].length * (p[4] === 'm' ? 7.1 : 7.7) + 6; for (const l of [0, 1]) { const b = l ? [px - 13 - w, py - 9, px - 4, py + 9] : [px + 4, py - 9, px + 13 + w, py + 9]; if (b[0] > 2 && b[2] < W - 2 && !taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])) { taken.push(b); return l ? 'l' : ''; } } return 'off'; };
+  // ---------- the map of a zone: the real one from the game, with our pins on top ----------
+  // pins: {x, y, n, t, k, i}; areas: [x, y, r, text]; dots: {c, p: [[x, y]], r}
+  FA.DOTS = ['#e8362b', '#2f86ff', '#17a34a', '#c22fd0', '#ff8a1f', '#0fb5c9', '#7a4be8', '#ffe14d', '#ffffff', '#1f2328', '#9be22d', '#ff7fb8']; const maps = [];
+  // points are lines without a length, so they stay the same size on every map
+  FA.dotsSvg = l => l.filter(d => d.p.length).map(d => { const p = d.p.map(([x, y]) => `M${(x * 10.02).toFixed(1)} ${(y * 6.68).toFixed(1)}h.01`).join(''), r = (d.r || 7) * 1.55; return `<path class="mdot" d="${p}" stroke="${d.c === '#ffffff' || d.c === '#ffe14d' ? '#1a0f06' : '#fff'}" stroke-width="${r + 4}"/><path class="mdot" d="${p}" stroke="${d.c}" stroke-width="${r}"/>`; }).join('');
+  FA.zmap = ({ z, pins = [], areas = [], dots = [], path = [], small = false, note = '' }) => {
+    const Z = FA.zinfo[z], X = x => (x * 10.02).toFixed(1), Y = y => (y * 6.68).toFixed(1), id = maps.push({ z, pins, areas, dots, path }) - 1;
     // places of creatures that lie close together share one label
     const what = []; areas.filter(a => a[3]).forEach(a => { const g = what.find(g => Math.abs(g.x - a[0]) < 20 && Math.abs(g.y - a[1]) < 14); if (g) { if (!g.t.includes(a[3]) && g.t.length < 3) g.t.push(a[3]); } else what.push({ x: a[0], y: a[1], t: [a[3]] }); });
-    what.forEach(g => taken.push([g.x * W / 100 - 62, g.y * W / 150 - 9 * g.t.length, g.x * W / 100 + 62, g.y * W / 150 + 9 * g.t.length]));
-    const lab = names ? [...Z.p].filter(p => !small || p[4] === 't').sort((a, b) => 'tcm'.indexOf(a[4]) - 'tcm'.indexOf(b[4])).map(p => `<span class="zlab ${p[4]} s${p[3]}" style="left:${p[1]}%;top:${p[2]}%" title="${esc(p[0])}"><i></i><em class="${side(p)}">${p[0]}</em></span>`).join('') : '';
-    return `<figure class="zmap ${small ? 'small' : ''}" data-z="${z}"><div class="zpic"><img src="img/zones/${z}.webp" alt="Map of ${esc(Z.n)}" width="1080" height="720" loading="lazy">
-      <svg viewBox="0 0 1080 720" aria-hidden="true">${path.length > 2 ? `<polyline class="zroute0" points="${path.map(p => `${X(p[0])},${Y(p[1])}`).join(' ')}"/><polyline class="zroute" points="${path.map(p => `${X(p[0])},${Y(p[1])}`).join(' ')}"/>` : ''}${areas.map(a => `<circle class="zarea" cx="${X(a[0])}" cy="${Y(a[1])}" r="${Math.max(20, a[2] * 10.8 + 10).toFixed(0)}"/>`).join('')}${dots.map(d => `<g fill="${d.c}" class="zdots">${d.p.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${d.r || 6}"/>`).join('')}</g>`).join('')}</svg>
-      ${lab}${what.map(g => `<span class="zwhat" style="left:${Math.min(88, Math.max(12, g.x))}%;top:${g.y}%">${g.t.map(esc).join('<br>')}</span>`).join('')}${pins.map(p => `<button type="button" class="zpin ${p.k || ''}" style="left:${p.x}%;top:${p.y}%" ${p.i !== undefined ? `data-i="${p.i}"` : ''} title="${esc(p.t || '')}${p.t ? ', ' : ''}${(+p.x).toFixed(1)}, ${(+p.y).toFixed(1)}"><b>${p.n ?? ''}</b></button>`).join('')}</div>
-      <figcaption><b>${Z.n}</b><span class="zxy"></span>${note ? `<span>${note}</span>` : ''}<button type="button" class="link zbig">Larger map</button></figcaption></figure>`;
+    const line = path.length > 2 ? path.map((p, i) => `${i ? 'L' : 'M'}${X(p[0])} ${Y(p[1])}`).join('') : '';
+    return `<figure class="zmap ${small ? 'small' : ''}" data-z="${z}" data-m="${id}"><div class="zpic"><img loading="lazy" src="${FA.img('zones/' + z, small ? '-map-s' : '-map')}" srcset="${FA.img('zones/' + z, '-map-s')} 600w, ${FA.img('zones/' + z, '-map')} 1002w" sizes="auto, ${small ? 420 : 680}px" alt="Map of ${esc(Z.n)}" width="1002" height="668">
+      <svg viewBox="0 0 1002 668" aria-hidden="true">${line ? `<path class="mway0" d="${line}"/><path class="mway" d="${line}"/>` : ''}${areas.map(a => `<circle class="marea" cx="${X(a[0])}" cy="${Y(a[1])}" r="${Math.max(18, a[2] * 10.02 + 9).toFixed(0)}"/>`).join('')}${FA.dotsSvg(dots)}</svg>
+      ${what.map(g => `<span class="zwhat" style="left:${Math.min(86, Math.max(14, g.x))}%;top:${g.y}%${g.y < 24 ? ';--wy:20px' : ''}">${g.t.map(esc).join('<br>')}</span>`).join('')}${pins.map(p => `<button type="button" class="zpin ${p.k || ''}" style="left:${p.x}%;top:${p.y}%" ${p.i !== undefined ? `data-i="${p.i}"` : ''} title="${esc(p.t || '')}${p.t ? ', ' : ''}${(+p.x).toFixed(1)}, ${(+p.y).toFixed(1)}"><b>${p.n ?? ''}</b></button>`).join('')}</div>
+      <figcaption><b>${Z.n}</b><span class="zxy"></span>${note ? `<span>${note}</span>` : ''}<small>${small ? '© Blizzard' : 'Map © Blizzard Entertainment'}</small><button type="button" class="link zbig">Large map</button></figcaption></figure>`;
   };
   document.addEventListener('pointermove', e => { const p = e.target.closest?.('.zpic'); if (!p) return; const r = p.getBoundingClientRect(), o = p.parentElement.querySelector('.zxy'); if (o) o.textContent = `${((e.clientX - r.left) / r.width * 100).toFixed(1)}, ${((e.clientY - r.top) / r.height * 100).toFixed(1)}`; });
-  document.addEventListener('click', e => {
-    const b = e.target.closest('.zbig'); if (!b) return; const d = document.createElement('dialog'); d.className = 'zdlg'; const f = b.closest('.zmap').cloneNode(true); f.classList.remove('small'); f.querySelector('.zbig').outerHTML = '<button type="button" class="go zclose">Close</button>'; d.append(f); document.body.append(d); d.showModal();
-    d.addEventListener('click', x => { if (x.target === d || x.target.closest('.zclose')) d.close(); }); d.addEventListener('close', () => d.remove());
-  });
+  // the large one can zoom and has everything else of the zone as well
+  document.addEventListener('click', e => { const b = e.target.closest('.zbig,.zpic'); if (!b || e.target.closest('.zpin')) return; const m = maps[+b.closest('.zmap')?.dataset.m]; if (m) FA.openMap(m.z, m.pins.length || m.areas.length || m.dots.length ? m : null); });
 
   // ---------- one quest: before, steps, reward and maps ----------
   const from = (n, t) => { const i = n.replace(/^Collect \d* ?/, ''), m = t.match(/^(?:Found in|From) (.+?)((?:, \d+%)?)( and (\d+) more)?$/); if (!m) return esc(t); return m[1] === i ? `Lies on the ground${m[4] ? `, or drops from ${m[4]} kinds of creatures` : ''}` : esc(t).replace(/ and (\d+) more$/, ' and $1 others'); };
@@ -131,7 +133,6 @@
   // small line where you set who you are: level, side and what you want
   FA.meBar = (extra = '') => { const m = FA.me(); return `<label class="lvlbox">My level <input type="number" name="lvl" min="1" max="60" value="${m.lvl}" inputmode="numeric"></label><div class="seg" role="group" aria-label="Faction"><label><input type="radio" name="side" value="A" ${m.side === 'A' ? 'checked' : ''}><span>Alliance</span></label><label><input type="radio" name="side" value="H" ${m.side === 'H' ? 'checked' : ''}><span>Horde</span></label></div>${extra}`; };
   FA.meRead = e => { const t = e.target; if (t.name === 'lvl') { FA.setMe({ lvl: Math.min(60, Math.max(1, +t.value || 1)) }); return true; } if (t.name === 'side') { FA.setMe({ side: t.value }); return true; } if (t.name === 'p1' || t.name === 'p2') { FA.setMe({ [t.name]: t.value }); return true; } if (t.name === 'mycls') { FA.setMe({ cls: t.value }); FA.setClass(t.value); return true; } return false; };
-  FA.PROFS = { alchemy: 'Alchemy', blacksmithing: 'Blacksmithing', enchanting: 'Enchanting', engineering: 'Engineering', herbalism: 'Herbalism', leatherworking: 'Leatherworking', mining: 'Mining', skinning: 'Skinning', tailoring: 'Tailoring' };
   FA.profBar = () => { const m = FA.me(), sel = k => `<select name="${k}" aria-label="${k === 'p1' ? 'First' : 'Second'} profession"><option value="">${k === 'p1' ? 'First profession' : 'Second profession'}</option>${Object.entries(FA.PROFS).map(([i, n]) => `<option value="${i}" ${m[k] === i ? 'selected' : ''}>${n}</option>`).join('')}</select>`; return `<span class="lvlbox pp">${sel('p1')}${sel('p2')}</span>`; };
   FA.clsBar = () => { const m = FA.me(); return `<label class="lvlbox">Class <select name="mycls">${FA.classes.map(c => `<option value="${c.id}" ${m.cls === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}</select></label>`; };
 }

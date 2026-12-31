@@ -4,7 +4,7 @@
   const LW = 74, X = L => 30 + (L - 1) * LW;
 
   // ---------- one landscape for every ten levels, each fading into the next ----------
-  $('land').innerHTML = ['z-forest', 'z-plain', 'z-marsh', 'z-dune', 'z-ash', 'z-snow'].map((n, i) => `<img src="img/${n}.webp" alt="" loading="lazy" style="left:${i ? X(i * 10 + 1) - 190 : 0}px;width:${LW * 10 + (i ? 190 : 30)}px;z-index:${i}">`).join('') + `<img src="img/hyjal.webp" alt="" loading="lazy" style="left:${X(61) - 190}px;right:0;width:800px;z-index:6">`;
+  $('land').innerHTML = ['z-elwynn', 'z-westfall', 'z-ashenvale', 'z-stranglethorn', 'z-ungoro', 'z-epl'].map((n, i) => `<img src="img/photo/${n}.webp" alt="" loading="lazy" style="left:${i ? X(i * 10 + 1) - 190 : 0}px;width:${LW * 10 + (i ? 190 : 30)}px;z-index:${i}">`).join('') + `<img src="img/photo/z-hyjal.webp" alt="" loading="lazy" style="left:${X(61) - 190}px;right:0;width:800px;z-index:6">`;
 
   // ---------- the gate of every dungeon stands where you can first enter it ----------
   const ends = [];

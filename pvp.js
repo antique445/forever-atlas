@@ -67,6 +67,6 @@
   document.addEventListener('click', e => { const b = e.target.closest('.picks button'); if (!b) return; if (b.dataset.shop) shopAt = +b.dataset.shop; else if (b.dataset.rep) repAt = +b.dataset.rep; else return; draw(); });
 
   $('top').addEventListener('change', e => { if (e.target.name === 'side') { side = e.target.value; FA.store.set('hero', { ...hero(), side }); draw(); } });
-  document.addEventListener('click', e => { const b = e.target.closest('.xy'); if (!b) return; const t = '/way ' + b.dataset.xy; navigator.clipboard?.writeText(t).then(() => FA.notice(`Copied ${t}`), () => FA.notice(t)); });
+  document.addEventListener('click', e => { const b = e.target.closest('.xy[data-xy]'); if (!b) return; const t = '/way ' + b.dataset.xy; FA.copy(t, `Copied ${t}`); });
   draw();
 }

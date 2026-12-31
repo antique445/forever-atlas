@@ -61,7 +61,7 @@
   // remember the role before the boss view draws itself again
   $('bosses').addEventListener('change', e => { if (e.target.name === 'role') { role = e.target.value; FA.store.set('role', role); } }, true);
   $('tier').addEventListener('change', e => { if (e.target.id !== 'tcls') return; cls = e.target.value; FA.store.set('hero', { ...hero(), cls }); FA.setClass(cls); tier(); });
-  document.addEventListener('click', e => { const b = e.target.closest('.xy[data-xy]'); if (!b) return; const t = '/way ' + b.dataset.xy; navigator.clipboard?.writeText(t).then(() => FA.notice(`Copied ${t}`), () => FA.notice(t)); });
+  document.addEventListener('click', e => { const b = e.target.closest('.xy[data-xy]'); if (!b) return; const t = '/way ' + b.dataset.xy; FA.copy(t, `Copied ${t}`); });
 
   const route = () => { open(location.hash.slice(1)) || gates(); scrollTo(0, 0); };
   route(); addEventListener('hashchange', route);

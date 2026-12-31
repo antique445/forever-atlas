@@ -1,6 +1,8 @@
 @echo off
 rem Sends your changes to GitHub: add, commit, pull, push
 cd /d "%~dp0"
+rem the calm look is made from style.css and guide.css
+where node >nul 2>nul && node look\calm.mjs
 git add -A
 git diff --cached --quiet && echo Nothing changed since the last update. && goto push
 git status --short

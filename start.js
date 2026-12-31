@@ -18,7 +18,7 @@
   const words = () => { const t = word.toLowerCase(), l = WORDS.filter(w => !t || (w[0] + ' ' + w[1]).toLowerCase().includes(t)); $('gl').innerHTML = l.length ? `<ul class="gloss">${l.map(w => `<li id="w-${w[0].split(/[ ,]/)[0].toLowerCase()}"><b>${w[0]}</b> ${w[1]}</li>`).join('')}</ul>` : '<p>No such word here.</p>'; };
   $('words').innerHTML = `<h2>What are they talking about?</h2><div class="ifind"><label class="big">Find a word<input type="search" name="gw" autocomplete="off"></label></div><div id="gl"></div>`;
   document.addEventListener('input', e => { if (e.target.name === 'gw') { word = e.target.value.trim(); words(); FA.layout(); } });
-  document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.mc) { cls = b.dataset.mc; const y = scrollY; macros(); scrollTo(0, y); FA.layout(); } else if (b.dataset.copy) navigator.clipboard?.writeText(b.dataset.copy).then(() => FA.notice('Copied. Paste it into /macro.'), () => FA.notice('Copying did not work. Mark the text by hand.')); });
+  document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.mc) { cls = b.dataset.mc; const y = scrollY; macros(); scrollTo(0, y); FA.layout(); } else if (b.dataset.copy) FA.copy(b.dataset.copy, 'Copied. Paste it into /macro.'); });
   FA.banner({ img: 'z-elwynn', tint: '#6fb04a', title: 'First steps', html: '<p class="lead">New here, or back after years? The first evening, good settings, macros to copy and all the strange words.</p>' });
   macros(); words(); FA.layout();
 }

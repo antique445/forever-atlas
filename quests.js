@@ -30,39 +30,24 @@
   // ---------- where each step happens ----------
   const CITY = { "Morgan's Vigil": 'Burning Steppes', 'Flame Crest': 'Burning Steppes', Lakeshire: 'Redridge Mountains', Redridge: 'Redridge Mountains', Stormwind: 'Elwynn Forest', Cathedral: 'Elwynn Forest', 'Dwarven District': 'Elwynn Forest', 'Lord Grayson': 'Elwynn Forest', Ironforge: 'Dun Morogh', Darnassus: 'Teldrassil', Orgrimmar: 'Durotar', Grommash: 'Durotar', 'Thunder Bluff': 'Mulgore', 'Skywatcher Plateau': 'Mulgore', Undercity: 'Tirisfal Glades', Bulwark: 'Tirisfal Glades', Brill: 'Tirisfal Glades', 'Bandarion Keep': 'Tirisfal Glades', 'Danitha Morr': 'Tirisfal Glades', 'Chillwind Camp': 'Western Plaguelands', Arbington: 'Western Plaguelands', Dithers: 'Tirisfal Glades', Andorhal: 'Western Plaguelands', 'Sorrow Hill': 'Western Plaguelands', Hearthglen: 'Western Plaguelands', "Uther's Tomb": 'Western Plaguelands', 'Caer Darrow': 'Western Plaguelands', Northdale: 'Eastern Plaguelands', Undercroft: 'Eastern Plaguelands', Darrowshire: 'Eastern Plaguelands', "Light's Hope": 'Eastern Plaguelands', Tirion: 'Eastern Plaguelands', Plaguelands: 'Eastern Plaguelands', Gadgetzan: 'Tanaris', 'Caverns of Time': 'Tanaris', Mux: 'Tanaris', 'Grim Batol': 'Wetlands', Menethil: 'Wetlands', Deathstalker: 'Wetlands', "Marshal's Refuge": "Un'Goro Crater", 'Fire Plume': "Un'Goro Crater", "Un'Goro": "Un'Goro Crater", Everlook: 'Winterspring', Darkwhisper: 'Winterspring', Mazthoril: 'Winterspring', "Kel'Theril": 'Winterspring', Keeneye: 'Winterspring', Theramore: 'Dustwallow Marsh', 'Alcaz Island': 'Dustwallow Marsh', Emberstrife: 'Dustwallow Marsh', 'Sentry Point': 'Dustwallow Marsh', 'Booty Bay': 'Stranglethorn Vale', "Grom'gol": 'Stranglethorn Vale', "Kin'weelay": 'Stranglethorn Vale', "Aggro'gosh": 'Stranglethorn Vale', 'Rebel Camp': 'Stranglethorn Vale', 'Vile Reef': 'Stranglethorn Vale', Kargath: 'Badlands', 'Tarren Mill': 'Hillsbrad Foothills', Southshore: 'Hillsbrad Foothills', Hillsbrad: 'Hillsbrad Foothills', Dalaran: 'Alterac Mountains', Modera: 'Alterac Mountains', Crossroads: 'The Barrens', Barrens: 'The Barrens', Ratchet: 'The Barrens', Stonetalon: 'Stonetalon Mountains', 'The same camp': 'Stonetalon Mountains', 'Sentinel Hill': 'Westfall', Moonbrook: 'Westfall', Farholde: 'Riverglades', "Rog'mar": 'Riverglades', Sunnyglade: 'Riverglades', "Twilight's Shroud": 'Riverglades', Ursolan: 'Azshara', Eldarath: 'Azshara', 'Summit of Eternity': 'Mount Hyjal', Sebelia: 'Mount Hyjal', 'Tainted Foothills': 'Mount Hyjal', Elderwild: 'Mount Hyjal', Nordrassil: 'Mount Hyjal', 'Thisalee Crow': 'Mount Hyjal', 'Barrow Deeps': 'Mount Hyjal', Hammerfall: 'Arathi Highlands', Sepulcher: 'Silverpine Forest', "Deliana": 'Dun Morogh', Mokvar: 'Durotar', Gorzeeki: 'Burning Steppes', "Mor'zul": 'Burning Steppes', Bodley: 'Burning Steppes', Rexxar: 'Desolace', 'Loremaster Dibbs': 'Hillsbrad Foothills' };
   const DUN = { 'Blackrock Depths': 'brm', Spire: 'brm', 'Blackrock Mountain': 'brm', 'Ring of Law': 'brm', Kharan: 'brm', Omokk: 'brm', Voone: 'brm', Wyrmthalak: 'brm', Fineous: 'brm', Loregrain: 'brm', Stratholme: 'strat', 'Scarlet Bastion': 'strat', Anthion: 'strat', Scholomance: 'scholo', 'Dire Maul': 'diremaul', Falrin: 'diremaul', Deadmines: 'dm', 'Wailing Caverns': 'wc', 'Blackmaw Hold': 'blackmaw' };
-  const HOME = { ruins: 'lordaeron', excavation: 'excavation', dalaran: 'dalaran', drowned: 'drowned', kroldok: 'kroldok', alcaz: 'alcaz', blackmaw: 'blackmaw', shaper: 'shaper' };
-  const spot = (q, s) => {
-    const seek = t => {
-      const z = FA.zones.find(z => t.includes(z[0])); if (z) return [z[1], z[2], z[0]];
-      const c = Object.keys(CITY).find(c => t.includes(c)); if (c) { const w = FA.zones.find(z => z[0] === CITY[c]); return [w[1], w[2], w[0]]; }
-    };
-    const d = Object.keys(DUN).find(d => s[1].includes(d)); if (d) { const p = FA.places[DUN[d]]; return [p[0], p[1], p[3]]; }
-    const z = seek(s[1]); if (z) return z;
-    if (/Dungeon|Raid/.test(s[3]) && HOME[q.id]) { const p = FA.places[HOME[q.id]]; return [p[0], p[1], p[3]]; }
-    return null;
-  };
+  const HOME = { ruins: 'lordaeron', excavation: 'excavation', dalaran: 'dalaran', drowned: 'drowned', kroldok: 'kroldok', alcaz: 'alcaz', blackmaw: 'blackmaw', shaper: 'shaper' }, DOOR = { brm: 'brd', strat: 'stratlive', diremaul: 'dmwest' };
   const GUIDE = { onyxia: 'ubrs', seal: 'lbrs', skeleton: 'scholo', shadowforge: 'brd', defias: 'dm', fang: 'wc', ruins: 'lordaeron', excavation: 'excavation', dalaran: 'dalaran', drowned: 'drowned', kroldok: 'kroldok', alcaz: 'alcaz', blackmaw: 'blackmaw', shaper: 'shaper' };
+  const TOWN = { Stormwind: 'stormwind', Ironforge: 'ironforge', Darnassus: 'darnassus', Orgrimmar: 'orgrimmar', 'Thunder Bluff': 'thunderbluff', Undercity: 'undercity' }, CO = /(\d{1,2}(?:\.\d)?), (\d{1,2}(?:\.\d)?)(?![\d.]*%)/;
+  const ZID = Object.fromEntries(Object.entries(FA.zinfo).map(([i, z]) => [z.n, i])), zoneIn = t => { const z = FA.zones.find(z => t.includes(z[0])); return ZID[z ? z[0] : CITY[Object.keys(CITY).find(c => t.includes(c))]] || ''; };
+  // the place of a step on its continent: the exact spot, the door of the dungeon or the middle of the zone
+  const spot = (q, s) => {
+    const at = (z, x, y, n) => { const p = FA.toCont(z, x, y); return p && { z: n ? '' : z, c: p[0], x: p[1], y: p[2], n: n || FA.zinfo[z].n }; }, door = k => { const d = ((FA.ways[DOOR[k] || k] || {}).d || [])[0]; return d ? at(d[0], d[1], d[2], FA.places[k][3]) : null; };
+    const d = Object.keys(DUN).find(d => s[1].includes(d)); if (d) return door(DUN[d]);
+    const z = zoneIn(s[1]), t = Object.keys(TOWN).find(t => s[1].includes(t)), m = s[1].match(CO); if (m && (t || z)) return at(t ? TOWN[t] : z, +m[1], +m[2]);
+    if (FA.zmid[z]) return { z, c: FA.zrect[z][0], x: FA.zmid[z][0], y: FA.zmid[z][1], n: FA.zinfo[z].n };
+    return /Dungeon|Raid/.test(s[3]) && HOME[q.id] ? door(HOME[q.id]) : null;
+  };
   const placesOf = q => { let last = null; return stepsOf(q).map(s => last = spot(q, s) || last); };
-  // Close to the place of this step, with the whole world in the corner
+  // the whole way on the real continents, with a ring around this step
   const route = q => {
     const P = placesOf(q), here = P[at] || P.find(Boolean); if (!here) return '';
-    const path = []; P.forEach(p => { if (p && (!path.length || path[path.length - 1][2] !== p[2])) path.push(p); });
-    const stops = [...new Map(P.filter(Boolean).map(p => [p[2], p])).values()], names = new Set(stops.map(p => p[2]));
-    const box = $('map').getBoundingClientRect(), W = Math.max(280, box.width), H = Math.max(240, box.height);
-    const w = Math.max(250, 250 * W / H), h = w * H / W, x = here[0] - w / 2, y = here[1] - h * .46, u = w / W, { coast, allLand, cells } = FA.map;
-    const line = path.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join('');
-    const boxes = [];
-    const free = (px, py, text, size, dy) => { const hw = text.length * size * .3 + 6, X = (px - x) / u, Y = (py - y) / u + dy, b = [X - hw, Y - size, X + hw, Y + 5]; if (b[0] < 4 || b[2] > W - 4 || b[1] < 4 || b[3] > H - 4 || boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) return false; boxes.push(b); return true; };
-    free(here[0], here[1], here[2], 20, 62); boxes.push([W / 2 - 36, H * .46 - 36, W / 2 + 36, H * .46 + 36], [W * .52, H - W * .3, W, H]);
-    const named = new Set(stops.filter(p => p[2] !== here[2] && free(p[0], p[1], p[2], 15, 29)).map(p => p[2]));
-    const near = FA.zones.filter(z => !names.has(z[0]) && free(z[1], z[2], z[0], 14, 0));
-    const land = `<path d="${allLand}" fill="none" stroke="#1f6478" stroke-width="18" stroke-linejoin="round"/><path d="${allLand}" fill="#8d9a80"/>`;
-    return `<svg viewBox="${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" style="--u:${u.toFixed(3)}" role="img" aria-label="Map. This step is in ${here[2]}.">
-      <defs>${Object.entries(coast).map(([k, d]) => `<clipPath id="land${k}"><path d="${d}"/></clipPath>`).join('')}</defs>${land}<g class="cells">${cells}</g><path d="${allLand}" fill="none" stroke="#0a1e29" stroke-width="1.500"/>
-      <path d="${line}" class="way"/>${near.map(z => `<g transform="translate(${z[1]} ${z[2]}) scale(${u.toFixed(3)})"><text class="zfar" text-anchor="middle">${z[0]}</text></g>`).join('')}
-      ${stops.filter(p => p[2] !== here[2]).map(p => `<g class="stop" transform="translate(${p[0]} ${p[1]}) scale(${u.toFixed(3)})"><circle class="dot" r="9"/>${named.has(p[2]) ? `<text class="zn" y="29">${p[2]}</text>` : ''}</g>`).join('')}
-      <g class="stop now" transform="translate(${here[0]} ${here[1]}) scale(${u.toFixed(3)})"><circle class="ring" r="36"/><circle class="dot" r="22"/><text y="8">${at + 1}</text><text class="zn" y="62">${here[2]}</text></g></svg>
-      <svg class="mini" viewBox="40 46 1130 630" aria-hidden="true">${land}<path d="${line}" fill="none" stroke="#fff" stroke-width="7" opacity=".7"/><circle cx="${here[0]}" cy="${here[1]}" r="34" fill="#d3331b" stroke="#fff" stroke-width="10"/></svg>`;
+    const on = p => FA.onTwo(p.c, p.x, p.y).map(v => v.toFixed(1)), path = P.filter((p, i) => p && (!i || !P[i - 1] || P[i - 1].x !== p.x || P[i - 1].y !== p.y)), line = path.map((p, i) => (i ? 'L' : 'M') + on(p).join(' ')).join(''), stops = [...new Map(path.map(p => [on(p).join(), p])).values()];
+    return `${FA.twoMaps({ only: new Set(path.map(p => p.c)).size === 1 ? here.c : '', label: `Map. This step is in ${here.n}.`, over: `<path class="mway0" d="${line}"/><path class="mway" d="${line}"/>${stops.map(p => `<circle class="mstop" cx="${on(p)[0]}" cy="${on(p)[1]}" r="6"><title>${p.n}</title></circle>`).join('')}<g class="mnow" transform="translate(${on(here).join(' ')})"><circle r="25"/><circle class="in" r="14"/><text y="6">${at + 1}</text></g>` })}<p class="mcap">Step ${at + 1} is in <b>${here.n}</b></p>`;
   };
 
   // ---------- the exact place of a step, from the quest database ----------
@@ -70,10 +55,9 @@
   const WORD = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 }, base = n => n.toLowerCase().replace(/\(.*?\)/g, '').replace(/,? (part )?(\d+|one|two|three|four|five|six)( to \d+)?$/, '').replace(/[^a-z0-9]/g, ''), part = n => { const m = n.toLowerCase().match(/,? (?:part )?(\d+|one|two|three|four|five|six)(?: to \d+)?$/); return m ? WORD[m[1]] || +m[1] : 1; };
   const names = {}; FA.qall().forEach(x => (names[base(x.n)] ??= []).push(x));
   const known = (q, s) => { const a = ALIAS[q.id]?.[s[0]]; if (a) return FA.q(a); const l = (names[base(s[0])] || []).filter(x => !x.d || x.d === side); return l.find(x => part(x.n) === part(s[0])) || l[0] || null; };
-  const TOWN = { Stormwind: 'stormwind', Ironforge: 'ironforge', Darnassus: 'darnassus', Orgrimmar: 'orgrimmar', 'Thunder Bluff': 'thunderbluff', Undercity: 'undercity' };
   const zoneMaps = (q, s) => {
     const k = known(q, s); if (k) { const m = FA.qmaps(k, side); if (m.length) return { k, html: m.slice(0, 2).map(x => FA.zmap(x)).join('') }; }
-    const p = (s[1] + ' ' + s[2]).match(/(\d{1,2}(?:\.\d)?), (\d{1,2}(?:\.\d)?)(?![\d.]*%)/), t = Object.keys(TOWN).find(t => s[1].includes(t)), w = spot(q, s), z = t ? TOWN[t] : w && Object.keys(FA.zinfo).find(i => FA.zinfo[i].n === w[2]);
+    const p = (s[1] + ' ' + s[2]).match(/(\d{1,2}(?:\.\d)?), (\d{1,2}(?:\.\d)?)(?![\d.]*%)/), t = Object.keys(TOWN).find(t => s[1].includes(t)), w = spot(q, s), z = t ? TOWN[t] : w && w.z;
     return { k, html: p && z ? FA.zmap({ z, pins: [{ x: +p[1], y: +p[2], n: at + 1, k: 'start', t: s[0] }] }) : '' };
   };
 
@@ -128,7 +112,7 @@
   });
   document.addEventListener('click', e => {
     const b = e.target.closest('.xy[data-xy]'); if (!b) return;
-    const t = '/way ' + b.dataset.xy; navigator.clipboard?.writeText(t).then(() => FA.notice(`Copied ${t}`), () => FA.notice(t));
+    const t = '/way ' + b.dataset.xy; FA.copy(t, `Copied ${t}`);
   });
 
   // ---------- find any quest ----------
@@ -164,10 +148,9 @@
   };
   $('cq').innerHTML = FA.classes.map(c => `<section style="--c:${c.color}"><header style="background-image:url(img/class/${c.id}-bg.webp)">${FA.figure(c.id, '-s')}<h3>${FA.crest(c.id, 44)}${c.name}</h3></header><ol>${FA.classQuests[c.id].map(q => `<li><b>${q[0]}</b><div><strong>${q[1]}</strong><p>${q[2]}</p></div></li>`).join('')}</ol></section>`).join('');
 
-  const route2 = () => { const h = location.hash.slice(1), n = h.match(/^q(\d+)$/); (n ? one(+n[1]) : open(h)) || shelf(); if (!$(h) || document.body.dataset.face !== 'list') scrollTo(0, 0); };
+  const route2 = () => { const h = location.hash.slice(1), n = h.match(/^q(\d+)$/), f = h.match(/^find=(.*)$/); if (f) { F.t = decodeURIComponent(f[1]); F.n = 40; shelf(); return setTimeout(() => FA.goTo('find', false), 60); } (n ? one(+n[1]) : open(h)) || shelf(); if (!$(h) || document.body.dataset.face !== 'list') scrollTo(0, 0); };
   let wait; $('find').addEventListener('input', e => { if (e.target.name !== 'qt') return; F.t = e.target.value; F.n = 25; clearTimeout(wait); wait = setTimeout(hits, 160); });
   document.addEventListener('click', e => { if (e.target.closest('[data-moreq]')) { F.n += 40; hits(); } });
   document.addEventListener('change', e => { const t = e.target; if (t.name === 'qdone') FA.setDone(+t.value, t.checked); else if (t.name === 'qz') { F.z = t.value; F.n = 25; hits(); } else if (t.name === 'qf') { F.fit = t.checked; hits(); } else if (t.name === 'qi') { F.item = t.checked; hits(); } else if (document.body.dataset.face === 'list' && t.closest('#find,#mycq') && FA.meRead(e)) { side = FA.me().side; $(side === 'H' ? 'side-h' : 'side-a').checked = true; list(); find(); classq(); } });
   route2(); addEventListener('hashchange', route2);
-  let wide = innerWidth; addEventListener('resize', () => { if (cur && innerWidth !== wide) { wide = innerWidth; $('map').innerHTML = route(cur); } });
 }

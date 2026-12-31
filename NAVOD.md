@@ -55,6 +55,11 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 | Chcem zmeniť | Súbor |
 |---|---|
 | Rady | `tips.js` |
+| Ktorý vzhľad uvidí nový návštevník (`calm` alebo `stone`) | `look.js`, slovo `FIRST` |
+| Skutočné mapy a ich ovládanie, lode, vrstvy | `maps.js`, obrázky v `img/map` |
+| Krok za krokom: ako sa počíta trasa | `routing.js`, stránka je `route.js` |
+| Môj zoznam a nákup surovín | `mylist.js` |
+| Načítanie postavy z hry | `import.js` |
 | Questlinky, kroky, odmeny | `quests-data.js` |
 | Dungeony, zóny, ich levely | `data.js` |
 | Bossovia, rady a questy v dungeonoch | `dungeon-data.js` |
@@ -68,7 +73,7 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 | Ako hrať každú classu (rotácia, rady, rasy) | `know-data.js` |
 | Gear, staty, talenty, enchanty | `gear-data.js` |
 | Môj plán: čo robiť na tvojom leveli | `plan.js` |
-| Mapa zóny, body na mape, detail questu (spoločné pre všetky stránky) | `atlas.js` |
+| Malá mapa v návodoch, detail questu (spoločné pre všetky stránky) | `atlas.js` |
 | Popis zón, názvy miest na mapách, ako sa tam dostať | `zones-info.js` |
 | Stránka zón: čo sa ukazuje na mape, lode a zeppeliny | `zones.js` |
 | Zlato: farmenie, výroba, zákazky, týždenná úloha | `gold.js` a `market.js` |
@@ -87,14 +92,15 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 | Prehľad všetkých návodov | `guides.js` |
 | Questy, ktoré čakajú na neotvorený raid | `atlas.js`, zoznam `LATER` |
 | Veľké dáta: questy, ceny, farmy, reputácie, súradnice | priečinok `db` |
-| Obrázky máp zón | priečinok `img/zones` |
-| Vzhľad všetkých guidov (dungeony, questy, triedy...) | `guide.css` |
+| Kamenný vzhľad guidov (dungeony, questy, triedy...) | `guide.css` |
 | Farba svetla pre jednotlivé dungeony | `dungeon.js`, zoznam `TINT` |
 | Obrázky tried a rás (maľby od Blizzardu) | priečinok `img/class` |
 | Obrázky miest | priečinok `img`, vyrábajú sa v `art-src` |
 | Úvod: výber postavy a plán pre level | `home.js` |
-| Menu, tlačidlá, písmo a úvodná stránka | `style.css` |
-| Ikonky v menu | `site.js`, zoznam `NAV` |
+| Kamenný vzhľad: menu, tlačidlá, písmo a úvodná stránka | `style.css` |
+| Pokojný vzhľad | `look/calm-layer.css`, potom `node look/calm.mjs` (`update.cmd` to spraví sám) |
+| Časti spoločné pre oba vzhľady (mapa, krok za krokom, zoznam) | `extra.css` |
+| Menu v oboch vzhľadoch | `site.js`, zoznamy `NAV` a `MENU` |
 
 **Nová rada** je jeden riadok v `tips.js`, v zozname `tips` pri správnej téme:
 
@@ -108,7 +114,7 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 {duskwood 18.1 55.2 Night Watch Guard}
 ```
 
-Prvé slovo je zóna (rovnaké meno ako obrázok v `img/zones`), potom dve čísla a meno.
+Prvé slovo je zóna (rovnaké meno ako obrázok v `img/map`), potom dve čísla a meno.
 
 **Nová zmena od Blizzardu** je jeden riadok v `changes-data.js`: dátum, trieda (alebo iná téma) a krátka veta.
 
@@ -116,7 +122,7 @@ Prvé slovo je zóna (rovnaké meno ako obrázok v `img/zones`), potom dve čís
 
 **Ceny v zlate** sú z 23. decembra 2026 (`db/money.js`), ceny surovín z 31. decembra 2026 (`db/items.js`). Keď chceš novšie, napíš mi a obnovím ich.
 
-**Skutočné fotky z hry** sú v `img/photo` a zoznam je v `base.js` pri `FA.photos`. Keď z neho meno vymažeš, stránka ukáže pôvodnú kresbu. Fotky patria Blizzardu, preto na webe nesmú byť reklamy ani predaj.
+**Skutočné fotky z hry** sú v `img/photo` a zoznam je v `base.js` pri `FA.photos`. Keď z neho meno vymažeš, stránka ukáže pôvodnú kresbu. Fotky aj mapy (`img/map`) patria Blizzardu. Smú sa ukazovať len na nekomerčnom webe pre fanúšikov, preto na webe nesmú byť reklamy ani predaj a obrázky sa nemajú prekresľovať.
 
 **Vlastný screenshot** ulož do `img/photo` ako `ubrs.webp` (1600 × 900) a malý ako `ubrs-s.webp` (480 × 270) a pridaj `ubrs` do `FA.photos`. Zóna má pred menom `z-`, napríklad `z-tanaris`. Ak ti to nejde zmenšiť, daj mi obrázok a spravím to.
 
