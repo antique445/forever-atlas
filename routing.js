@@ -2,7 +2,7 @@
 {
   const NEAR = 170, REACH = 130, CARRY = 20;
   // a spot in yards on its continent, so zones fit together: [x, y, zone, x %, y %, radius, radius %]
-  const at = (z, x, y, r = 0) => { const p = FA.toCont(z, x, y); if (!p) return [x * 35, y * 23.3, z, x, y, r * 35, r]; const c = FA.zcont[p[0]], w = (FA.zrect[z][3] - FA.zrect[z][1]) / 100 * c[0]; return [p[1] / 100 * c[0], p[2] / 100 * c[1], z, x, y, r * w / 100, r]; };
+  const at = (z, x, y, r = 0) => { const p = FA.toCont(z, x, y); if (!p) return [x * 55.6, y * 37.1, z, x, y, r * 55.6, r]; /* Zephras Isle, a map of its own */ const c = FA.zcont[p[0]], w = (FA.zrect[z][3] - FA.zrect[z][1]) / 100 * c[0]; return [p[1] / 100 * c[0], p[2] / 100 * c[1], z, x, y, r * w / 100, r]; };
   FA.spotYards = at;
   const D = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 

@@ -73,6 +73,12 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 | Ako hrať každú classu (rotácia, rady, rasy) | `know-data.js` |
 | Gear, staty, talenty, enchanty | `gear-data.js` |
 | Môj plán: čo robiť na tvojom leveli | `plan.js` |
+| Môj plán: najlepší gear, talenty, ako bojovať | `planx.js`, výpočet gearu `gearing.js`, boj `fight-data.js` |
+| Môj plán: jedlo, potiony, šípy, jedy, tašky | `supply.js`, ceny v `db/supplies.js` |
+| Môj plán: zoznam, čo už máš mať | `check.js` |
+| Ako spraviť quest (krátke rady) | `db/qnotes.js`, kroky oddeľuje znak `\|` |
+| Detail questu: vzdialenosti, nepriatelia, najlepšia odmena | `questmore.js` |
+| Cestovný plánovač: lety, lode, portály | `travel.js`, lety v `db/flights.js` |
 | Malá mapa v návodoch, detail questu (spoločné pre všetky stránky) | `atlas.js` |
 | Popis zón, názvy miest na mapách, ako sa tam dostať | `zones-info.js` |
 | Stránka zón: čo sa ukazuje na mape, lode a zeppeliny | `zones.js` |

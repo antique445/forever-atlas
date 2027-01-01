@@ -16,7 +16,7 @@
     Naxxramas: [9121, 9122, 9123, 9250, 9251, 9257, 9269, 9270, 9271],
     'the green dragons in the open world': [8446, 8447]
   }, later = {}; for (const k in LATER) LATER[k].forEach(i => later[i] = k);
-  let map; const all = () => map ??= new Map(FA.qdb.map(r => [r[0], { id: r[0], n: r[1], l: r[2] || r[3] || 0, r: r[3] || 0, d: r[4] || '', c: (r[5] || []).map(i => CL[i]), race: r[6] || '', st: r[7] || [], do: r[8] || [], en: r[9] || 0, xp: r[10] || 0, g: r[11] || 0, it: r[12] || [], rep: r[13] || [], pre: r[14] || [], ch: r[15] || [], nx: r[16] || [], pl: FA.qplaces[r[17] || 0] || '', ar: r[18] || [], later: later[r[0]] || '' }]));
+  let map; const all = () => map ??= new Map(FA.qdb.map(r => [r[0], { id: r[0], n: r[1], l: r[2] || r[3] || 0, r: r[3] || 0, d: r[4] || '', c: (r[5] || []).map(i => CL[i]), race: r[6] || '', st: r[7] || [], do: r[8] || [], en: r[9] || 0, xp: r[10] || 0, g: r[11] || 0, it: r[12] || [], rep: r[13] || [], pre: r[14] || [], ch: r[15] || [], nx: r[16] || [], pl: FA.qplaces[r[17] || 0] || '', ar: r[18] || [], seen: !!r[19], later: later[r[0]] || '' }]));
   FA.q = id => all().get(id); FA.qall = () => [...all().values()];
   FA.qfits = (q, m) => (!q.d || q.d === m.side) && (!q.c.length || q.c.includes(m.cls));
   // from three levels above you to seven below, where a quest still pays more than half of its experience
@@ -75,16 +75,21 @@
     for (const m of Object.values(by)) { const seen = new Set(); m.areas.forEach(a => { if (seen.has(a[3])) a[3] = ''; seen.add(a[3]); }); }
     return Object.entries(by).map(([z, m]) => ({ z, ...m }));
   };
-  FA.qview = (q, { side = FA.me().side, head = false, big = false } = {}) => {
+  // how to do a quest, our own notes from db/qnotes.js: {q12} is a link to a quest, {zone x y name} a place, ~ a step we only know from Classic
+  FA.howto = id => { let n = FA.qnotes?.[id]; if (typeof n === 'number') n = FA.qnotes[n]; if (!n) return ''; const old = n[0] === '^', l = (old ? n.slice(1) : n).split('|'), line = t => esc(t.replace(/^~ ?/, '')).replace(/\{q(\d+)\}/g, (_, i) => { const o = FA.q(+i); return o ? `<a href="quests.html#q${i}">${esc(o.n)}</a>` : 'an earlier quest'; }).replace(/\{([a-z]+) ([\d.]+) ([\d.]+) ([^}]+)\}/g, (_, z, x, y, w) => FA.xy(z, x, y, w.replace(/&quot;/g, ''))) + (t[0] === '~' && !old ? ' <i class="cls">Classic</i>' : '');
+    return (l.length > 1 ? `<ol>${l.map(t => `<li>${line(t)}</li>`).join('')}</ol>` : `<p>${line(l[0])}</p>`) + (old ? '<small>An old quest, described the way it works in Classic.</small>' : l.some(t => t[0] === '~') ? '<small>Steps marked Classic are not confirmed in Forever yet.</small>' : ''); };
+  // the details of an opened quest come in a moment later
+  let lt; const details = () => { clearTimeout(lt); lt = setTimeout(() => { if (document.querySelector('.qx:not([data-on])')) FA.need([['zmap', 'zrect'], ['npcs', 'npcs'], ['qnotes', 'qnotes'], ['ways', 'ways'], ['../questmore', 'questMore']]).then(() => document.querySelectorAll('.qx:not([data-on])').forEach(e => FA.questMore(e)), () => {}); }, 30); };
+  FA.qview = (q, { side = FA.me().side, head = false, big = false } = {}) => { details();
     const s = FA.qstart(q, side), more = q.st.filter(p => p !== s && p.length > 3 && zid(p) !== (s && zid(s))), before = FA.qchain(q, side), nx = q.nx.map(FA.q).filter(x => x && (!x.d || x.d === side))[0], maps = FA.qmaps(q, side);
     const first = before[0], bs = first && FA.qstart(first, side), choose = q.it.filter(i => i[3] === 'c'), sure = q.it.filter(i => i[3] !== 'c');
     return `<div class="qv">${head ? `<p class="qvf">${FA.qfacts(q)}</p>` : ''}${q.later ? `<p class="warn">You cannot finish this yet. It needs ${q.later}, and Forever has not opened that so far.</p>` : ''}<div class="qvt">
       ${before.length ? `<div class="qvb"><b>${before.length === 1 ? 'One quest comes' : `${before.length} quests come`} before this</b><ol>${before.slice(0, 6).map(b => { const p = FA.qstart(b, side); return `<li class="${FA.isDone(b.id) ? 'done' : ''}"><a href="quests.html#q${b.id}">${esc(b.n)}</a>${p ? ` <small>${esc(p[0])}${zid(p) ? `, ${FA.zinfo[zid(p)].n}` : ''}</small>` : ''}</li>`; }).join('')}</ol>${before.length > 6 ? `<p><a href="quests.html#q${q.id}">${before.length - 6} more in the whole story</a></p>` : ''}${bs && zid(bs) ? `<p>Start with ${FA.at(bs)}</p>` : ''}</div>` : ''}
-      <ol class="qsteps">${s ? `<li class="a">Pick it up from ${FA.at(s)}${more.length ? `<small>Also from ${more.map(p => FA.at(p)).join('; ')}</small>` : ''}</li>` : ''}
-        ${q.do.map(d => `<li>${d[2] ? `<a href="https://www.wowhead.com/forever/item=${d[2]}">${esc(d[0])}</a>` : esc(d[0])}${d[1] ? `<small>${from(d[0], d[1])}</small>` : ''}</li>`).join('')}
-        ${q.en ? `<li class="z">Hand it in to ${FA.at(q.en)}</li>` : ''}</ol>
+      <ol class="qsteps">${s ? `<li class="a" data-do="start">Pick it up from ${FA.at(s)}${more.length ? `<small>Also from ${more.map(p => FA.at(p)).join('; ')}</small>` : ''}</li>` : ''}
+        ${q.do.map((d, i) => `<li data-do="${i}">${d[2] ? `<a href="https://www.wowhead.com/forever/item=${d[2]}">${esc(d[0])}</a>` : esc(d[0])}${d[1] ? `<small>${from(d[0], d[1])}</small>` : ''}</li>`).join('')}
+        ${q.en ? `<li class="z" data-do="end">Hand it in to ${FA.at(q.en)}</li>` : ''}</ol>
       ${choose.length ? `<div class="qvr"><b>Choose one</b><ul>${choose.map(item).join('')}</ul></div>` : ''}${sure.length ? `<div class="qvr"><b>${sure.some(i => i[3] === '?') ? 'Rewards' : 'You get'}</b><ul>${sure.map(item).join('')}</ul></div>` : ''}
-      ${q.rep.length ? `<p class="key">${q.rep.map(r => `${r[1] > 0 ? '+' : ''}${r[1]} ${esc(r[0])}`).join(', ')}</p>` : ''}${nx ? `<p>Next: <a href="quests.html#q${nx.id}">${esc(nx.n)}</a></p>` : ''}</div>
+      ${q.rep.length ? `<p class="key">${q.rep.map(r => `${r[1] > 0 ? '+' : ''}${r[1]} ${esc(r[0])}`).join(', ')}</p>` : ''}${nx ? `<p>Next: <a href="quests.html#q${nx.id}">${esc(nx.n)}</a></p>` : ''}<div class="qx" data-qx="${q.id}" data-side="${side}"></div></div>
       <div class="qvm">${maps.slice(0, 3).map(m => FA.zmap({ ...m, small: !big })).join('') || '<p class="key">Nobody has published the exact place yet.</p>'}</div></div>`;
   };
   // a line in a list; the details open under it
