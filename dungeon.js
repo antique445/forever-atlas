@@ -69,9 +69,13 @@
     $('quests').innerHTML = `<h2>Pick these up first</h2><div class="filters">${FA.meBar(FA.clsBar())}</div><p class="lead">${l.length} ${l.length === 1 ? 'quest' : 'quests'} for you${xp ? `, together about <b>${FA.znum(xp)}</b> experience at level ${m.lvl}` : ''}.${n ? ` ${n} done.` : ''}</p><p class="key">Sorted by the place where you begin. Click a quest for its steps, reward and map. Long stories start early, so begin those first.</p><div class="stops">${FA.dunView(d.id, m)}</div>`;
   };
 
+  // ---------- what this character wants from here ----------
+  const forme = d => { const el = $('forme'); if (!FA.bestGear) el.innerHTML = '<h2>Loot for you</h2><p>Loading…</p>'; FA.lootReady().then(() => { if (cur !== d) return; el.innerHTML = FA.lootView(d, { ...FA.me(), side }); FA.layout(); }, () => { el.innerHTML = ''; }); };
+  $('forme').addEventListener('change', e => { if (e.target.name === 'lspec') { FA.store.set('spec-' + FA.me().cls, e.target.value); forme(cur); } });
+
   const open = id => {
     const d = D.find(x => x.id === id); if (!d) return false;
-    cur = d; FA.store.set('dungeon', id); FA.face('one'); plan(d); way(d); bosses(d); quests(d); FA.layout();
+    cur = d; FA.store.set('dungeon', id); FA.face('one'); plan(d); way(d); bosses(d); forme(d); quests(d); FA.layout();
     document.title = `${d.name}, dungeon guide`;
     return true;
   };
@@ -79,8 +83,8 @@
   $('lvl').value = hero().lvl || 28;
   $('lvl').addEventListener('input', () => { FA.store.set('hero', { ...hero(), lvl: level() }); list(); });
   document.querySelectorAll('[name=age]').forEach(r => r.addEventListener('change', () => { age = r.value; list(); }));
-  $('quests').addEventListener('change', e => { if (!FA.meRead(e)) return; side = FA.me().side; $('lvl').value = FA.me().lvl; plan(cur); way(cur); quests(cur); });
+  $('quests').addEventListener('change', e => { if (!FA.meRead(e)) return; side = FA.me().side; $('lvl').value = FA.me().lvl; plan(cur); way(cur); forme(cur); quests(cur); });
   document.addEventListener('fa-done', () => { if (cur) setTimeout(() => { const y = scrollY; quests(cur); scrollTo(0, y); }, 450); });
-  const route = () => { open(location.hash.slice(1)) || gallery(); scrollTo(0, 0); };
+  const route = () => { const [id, part] = location.hash.slice(1).split('/'); open(id) || gallery(); scrollTo(0, 0); if (part === 'loot') { let n = 0; const go = () => { FA.goTo('forme', false); if (n++ < 8) setTimeout(go, 150); }; go(); } };
   route(); addEventListener('hashchange', route);
 }

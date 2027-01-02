@@ -79,6 +79,12 @@ Potom stačí `update.cmd` a zmeny sa na webe objavia samy, zvyčajne do pár mi
 | Ako spraviť quest (krátke rady) | `db/qnotes.js`, kroky oddeľuje znak `\|` |
 | Detail questu: vzdialenosti, nepriatelia, najlepšia odmena | `questmore.js` |
 | Cestovný plánovač: lety, lode, portály | `travel.js`, lety v `db/flights.js` |
+| Cesta na level 60 (poradie zón a dungeonov) | `path.js` počíta, `levels.js` kreslí, zabití v `db/pathq.js` |
+| Loot z dungeonu, ktorý ti pomôže | `dungear.js` |
+| Enchanty, armor kity, mená zelených vecí | `enchants.js`, recepty v `db/recipes.js` |
+| Schopnosti petov a démonov | `petview.js`, dáta v `db/petskills.js` |
+| Veci, ktoré si nechať na questy | `keep.js` |
+| Camping | `camping.html`, `camping.js` |
 | Malá mapa v návodoch, detail questu (spoločné pre všetky stránky) | `atlas.js` |
 | Popis zón, názvy miest na mapách, ako sa tam dostať | `zones-info.js` |
 | Stránka zón: čo sa ukazuje na mape, lode a zeppeliny | `zones.js` |

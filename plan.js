@@ -59,8 +59,12 @@
     const [d, l, xp] = ds.find(x => x[0].id === dun), w = FA.ways[d.id] || {}, p = (w.d || [])[0], g = FA.dun[d.id];
     box.innerHTML = `<h2>Dungeons for you</h2><div class="dcards few pick">${ds.map(([x, l]) => `<button type="button" class="dcard" data-dun="${x.id}" aria-pressed="${x.id === dun}"><img src="${FA.img(x.id, '-s')}" alt="" width="480" height="288" loading="lazy"><b>${x.lo}–${x.hi}</b><span><strong>${x.name}</strong><small>${l.length ? `${l.length} ${l.length === 1 ? 'quest' : 'quests'} to take` : 'no open quests'}</small></span></button>`).join('')}</div>
       <div class="two gap"><div><h3>${d.name}: how to get in</h3><p>${m.side === 'H' ? w.H || g.way : w.A || g.way}</p>${w.X ? `<p>${w.X}</p>` : ''}${p ? `<p>Way in: <a href="zones.html#${p[0]}">${Z[p[0]].n}</a> ${FA.xy(p[0], p[1], p[2], d.name)}</p>` : ''}</div><aside class="box"><p><b>${FA.dunList(d.id, m).length}</b> quests, together about <b class="gold">${num(FA.dunList(d.id, m).reduce((a, x) => a + FA.qxp(x.q, m.lvl), 0))}</b> experience at level ${m.lvl}.</p><a class="go" href="dungeon.html#${d.id}">Bosses and loot</a><p><a href="travel.html#~${encodeURIComponent(d.name)}">Plan the way there</a></p></aside></div>
+      <div id="dunloot"></div>
       <h3>Pick up before you go in</h3><p class="key">Sorted by the place where you begin. Some quests are the end of a longer story, so start those early.</p><div class="stops">${FA.dunView(d.id, m)}</div>`;
+    loot(ds, d);
   };
+  // what the chosen dungeon has for you, and how many good things wait in the others
+  const loot = (ds, d) => { if (!FA.itemdb) { FA.load('items').then(() => loot(dunsNow(), FA.dungeons.find(x => x.id === dun) || d), () => {}); return; } const m = me(), el = $('dunloot'); if (el) el.innerHTML = FA.lootView(d, m, { short: true }); document.querySelectorAll('#dungeons [data-dun]').forEach(b => { const x = FA.dungeons.find(y => y.id === b.dataset.dun), n = x ? FA.lootCount(x, m) : 0, s = b.querySelector('small'); if (n && s && !s.dataset.on) { s.dataset.on = 1; s.textContent += `, ${n} good ${n === 1 ? 'drop' : 'drops'}`; } }); FA.layout(); };
 
   // ---------- gold ----------
   const gold = () => {
@@ -79,6 +83,9 @@
     $('spells').innerHTML = `<h2>Spells to learn</h2><div class="thirds">${[...past, ...next].map(list).join('')}</div>${cq.length ? `<h2>Class quests around your level</h2><div class="stop"><ul class="qlist">${cq.map(q => { const s = FA.qstart(q, m.side); return FA.qrow(q, { side: m.side, L: m.lvl, where: s ? `From ${FA.at(s)}` : '' }); }).join('')}</ul></div>` : ''}${m.cls === 'hunter' ? `<p class="tipbox">Looking for a new pet? The <a href="class.html#hunter/pets">pet finder</a> shows every beast you can tame at level ${m.lvl}, with a map.</p>` : ''}`;
   };
 
+  // ---------- the next zones, from the way to 60 ----------
+  const road = () => { const s = { skip: [], d: true, ...FA.store.get('path', {}) }, P = FA.makePath(me(), { from: s.from && Z[s.from] ? s.from : '', group: s.g, dun: s.d, skip: s.skip }).stops.slice(0, 4); return `<div class="dcards few">${P.map(x => x.gap ? '' : `<a class="dcard" href="zones.html#${x.z}"><img src="${FA.img('zones/' + x.z, '-s')}" alt="" width="480" height="288" loading="lazy"><b>${x.from}–${x.to}</b><span><strong>${Z[x.z].n}</strong><small>${x.list.length} quests${x.dun.length ? `, then ${x.dun.map(d => FA.dungeons.find(y => y.id === d.id).name.replace(/^The /, '')).slice(0, 2).join(', ')}` : ''}</small></span></a>`).join('')}</div><p style="margin-top:16px"><a class="go" href="levels.html">Your whole way to 60</a></p>`; };
+
   // ---------- the next ten levels ----------
   const ahead = () => {
     const m = me(), rows = [];
@@ -90,7 +97,7 @@
       const q = FA.qall().filter(q => q.c.length === 1 && q.c[0] === m.cls && FA.qfits(q, m) && q.r === L && !q.ch.length); if (q.length) p.push(`Class quest: ${q.slice(0, 2).map(x => `<a href="quests.html#q${x.id}">${x.n}</a>`).join(', ')}`);
       if (p.length) rows.push(`<li><b>${L}</b><div>${p.map(x => `<p>${x}</p>`).join('')}</div></li>`);
     }
-    $('ahead').innerHTML = m.lvl >= 60 ? `<h2>You are 60</h2><div class="even"><div><ul class="ticks"><li>Farm the <a href="class.html#${m.cls}">best gear for your class</a> in dungeons.</li><li>Do the <a href="gold.html#week">weekly dungeon quest</a> in Booty Bay.</li><li>Get your keys and raid quests: <a href="quests.html">questlines</a>.</li></ul></div><div><ul class="ticks"><li>Join a <a href="raids.html">raid</a>: Barrow Deeps, Hyjal Summit or Onyxia.</li><li>Raise <a href="factions.html">reputation</a> for patterns and gear.</li><li>Play <a href="pvp.html">battlegrounds</a> for honor rewards.</li></ul></div></div>` : `<h2>Coming up next</h2><ol class="ahead">${rows.join('')}</ol>`;
+    $('ahead').innerHTML = m.lvl >= 60 ? `<h2>You are 60</h2><div class="even"><div><ul class="ticks"><li>Farm the <a href="class.html#${m.cls}">best gear for your class</a> in dungeons.</li><li>Do the <a href="gold.html#week">weekly dungeon quest</a> in Booty Bay.</li><li>Get your keys and raid quests: <a href="quests.html">questlines</a>.</li></ul></div><div><ul class="ticks"><li>Join a <a href="raids.html">raid</a>: Barrow Deeps, Hyjal Summit or Onyxia.</li><li>Raise <a href="factions.html">reputation</a> for patterns and gear.</li><li>Play <a href="pvp.html">battlegrounds</a> for honor rewards.</li></ul></div></div>` : `<h2>Where to go next</h2>${road()}<h2>Coming up next</h2><ol class="ahead">${rows.join('')}</ol>`;
   };
 
   const draw = () => { const zs = zonesNow(), ds = dunsNow(); top(); now(zs, ds); quests(zs); dungeons(ds); gold(); spells(); ahead(); FA.planMore?.(); FA.layout(); document.title = `Plan for a level ${me().lvl} ${cname()}`; };

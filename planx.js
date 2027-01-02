@@ -22,8 +22,10 @@
       <h2>Your talents${L < 10 ? ' from level 10' : ` at level ${L}`}</h2><p>${L < 10 ? 'The first point comes at level 10. This is the order after that.' : `You have ${L - 9} ${L === 10 ? 'point' : 'points'}. Spend them in this order.`} Legacy points give you up to five more, so you can be a little faster.</p><ol class="talo">${R.map(r => `<li class="${r.to <= L ? 'have' : r.from <= L + 1 ? 'now' : ''}">${FA.wow(r.x[3], 38)}<span><strong><a href="https://www.wowhead.com/forever/spell=${r.x[4]}">${r.x[0]}</a></strong><small>${r.n} of ${r.x[2]}, ${r.tree}</small></span><b>${r.from === r.to ? r.from : `${r.from}–${r.to}`}</b></li>`).join('')}</ol><p class="key">${o[3] ? 'Our own order, made from the level 60 build of the guides.' : 'Order from the leveling guides of Warcraft Tavern for Forever.'}</p>`; FA.layout();
   };
   // ---------- food, potions, arrows, poisons and bags ----------
-  const carry = () => { if (!FA.itemdb) { FA.load('items').then(carry, () => {}); return; } $('bags').innerHTML = FA.supplyView(); FA.layout(); };
-  FA.planMore = () => { gear(); fight(); carry(); $('have').innerHTML = FA.checkView(); };
-  document.addEventListener('change', e => { if (/^xspec/.test(e.target.name)) { FA.store.set('spec-' + FA.me().cls, e.target.value); const y = scrollY; gear(); fight(); carry(); scrollTo(0, y); } });
+  const carry = () => { if (!FA.itemdb) { FA.load('items').then(carry, () => {}); return; } $('bags').innerHTML = FA.supplyView() + FA.keepView(); FA.layout(); };
+  // ---------- enchants, armor kits and names of green items ----------
+  const ench = () => { if (!FA.itemdb || !FA.recipes) { Promise.all([FA.itemdb || FA.load('items'), FA.recipes || FA.load('recipes')]).then(ench, () => {}); return; } $('enchants').innerHTML = FA.enchantView(); FA.layout(); };
+  FA.planMore = () => { FA.petBox($('pet')); gear(); ench(); fight(); carry(); $('have').innerHTML = FA.checkView(); };
+  document.addEventListener('change', e => { if (/^xspec/.test(e.target.name)) { FA.store.set('spec-' + FA.me().cls, e.target.value); const y = scrollY; gear(); ench(); fight(); carry(); scrollTo(0, y); } });
   document.addEventListener('click', e => { const b = e.target.closest('[data-xk]'); if (b) { kind = b.dataset.xk; const y = scrollY; gear(); scrollTo(0, y); } });
 }
